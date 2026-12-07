@@ -135,11 +135,11 @@
         linked.forEach(function (row) { row.hidden = !visible[row.getAttribute('data-id')]; });
         if (empty) empty.hidden = shown !== 0;
         if (status) status.textContent = list.getAttribute('data-preview') === 'true' ?
-          'Showing ' + Math.min(3, shown) + ' selected datasets from a catalog of ' + rows.length :
+          'Showing ' + Math.min(4, shown) + ' selected datasets from a catalog of ' + rows.length :
           shown === rows.length ? 'Showing all ' + shown + ' datasets' : 'Showing ' + shown + ' of ' + rows.length + ' datasets';
         const more = list.parentElement.querySelector('.home-list-more p');
         if (more) more.textContent = list.getAttribute('data-preview') === 'true' ?
-          'Showing a selection. The full catalog includes every dataset.' :
+          'Showing 4 selected datasets. The full catalog adds search, sorting and a side-by-side table.' :
           'Showing every matching dataset. Search and compare in the full catalog.';
       }
 
@@ -203,11 +203,11 @@
     if (head) {
       const nav = el('nav', 'product-jumps');
       nav.setAttribute('aria-label', 'Dataset sections');
-      [['sample', 'Sample rows'], ['schema', 'Schema'], ['limits', 'Known limits'], ['licence', 'Licence']].forEach(function (item) {
+      [['sample', 'Sample rows'], ['schema', 'Schema'], ['measures', 'Measures'], ['receive', 'Deliverables'], ['how', 'How it works'], ['limits', 'Known limits'], ['licence', 'Licence'], ['questions', 'Questions']].forEach(function (item) {
         if (!document.getElementById(item[0])) return;
         const a = el('a', '', item[1]); a.href = '#' + item[0]; nav.appendChild(a);
       });
-      if (nav.children.length) head.appendChild(nav);
+      if (nav.children.length > 1) head.appendChild(nav);
     }
     document.querySelectorAll('.buy-panel .includes').forEach(function (list) {
       const details = el('details', 'buy-details');
@@ -454,31 +454,38 @@
   }
 
   // ------------------------------------------------------------------
-  // Motion. All of it is decoration: the page is complete without it, and
-  // none of it runs when the visitor asks for reduced motion.
+  // Hero sample inspector tabs: click or arrow keys swap live preview.
   // ------------------------------------------------------------------
-  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const REVEAL_BLOCKS = 'main .section-head h2, main .section-head p, main .section-head > .link-arrow, .feature-list > div, .chart, .steps > li, .cta-band > *, .cta-final > *, .faq > details';
+  function initInspectorTabs() {
+    document.querySelectorAll('[data-inspector-tabs]').forEach(function (root) {
+      const tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+      const filename = root.querySelector('[data-inspector-filename]');
+      if (!tabs.length) return;
 
-  // Blocks that start below the fold fade up once as they scroll in. Blocks already on
-  // screen are never hidden, so nothing blinks while this script loads.
-  function initReveal() {
-    if (REDUCED || document.documentElement.hasAttribute('data-page-build') || !('IntersectionObserver' in window)) return;
-    const fold = window.innerHeight;
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        const node = entry.target;
-        observer.unobserve(node);
-        node.classList.remove('reveal-pending');
-        // The reveal transition would otherwise replace the block's own hover transition.
-        window.setTimeout(function () { node.classList.remove('reveal'); }, 600);
+      function activate(tab, moveFocus) {
+        tabs.forEach(function (t) {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (filename && tab.dataset.filename) filename.textContent = tab.dataset.filename;
+        if (moveFocus) tab.focus();
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+        tab.addEventListener('click', function () { activate(tab, false); });
+        tab.addEventListener('keydown', function (e) {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next !== null) { e.preventDefault(); activate(tabs[next], true); }
+        });
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll(REVEAL_BLOCKS).forEach(function (node) {
-      if (node.hidden || node.getBoundingClientRect().top < fold) return;
-      node.classList.add('reveal', 'reveal-pending');
-      observer.observe(node);
     });
   }
 
@@ -489,12 +496,12 @@
 
   ready(function () {
     initMenu();
+    initInspectorTabs();
     initFilters();
     initCatalogSort();
     initCharts();
     initSamples();
     initRequestForm();
     initReadingTools();
-    initReveal();
   });
 })();

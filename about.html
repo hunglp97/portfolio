@@ -18,33 +18,14 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap"> <!-- taste-skill-ignore: brand type retained; monospace loaded for literal code -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="style.css?v=20261104g">
-  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#080d16" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="assets/swarm-render.5ad254a47f6a.css">
-  <script>
-  // Only an unseen browser gets a blank first frame. Storage failure keeps the page static.
-  try {
-    if (localStorage.getItem('hlpdata:swarm-seen')) {
-      document.documentElement.setAttribute('data-page-build-seen', '');
-    } else if (Element.prototype.animate && window.IntersectionObserver && window.CSS && CSS.supports('mask-size', '100% 100%')) {
-      localStorage.setItem('hlpdata:swarm-seen', '1');
-      window.__pageBuildFirstVisit = true;
-      document.documentElement.setAttribute('data-page-build-boot', '');
-      window.__pageBuildGuard = setTimeout(function () {
-        window.__pageBuildFirstVisit = false;
-        document.documentElement.setAttribute('data-page-build-seen', '');
-        document.documentElement.removeAttribute('data-page-build-boot');
-      }, 3000);
-    }
-  } catch (_) { document.documentElement.setAttribute('data-page-build-seen', ''); }
-  </script>
-  <script defer src="assets/swarm-render.bdf199c420e9.js"></script>
+  <link rel="stylesheet" href="style.css?v=20261207a">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
   <!-- Analytics: Umami Cloud, cookieless (see privacy.html) -->
   <script async src="https://cloud.umami.is/script.js" data-website-id="15652ad1-786f-4ccc-8f8e-29c595f59129"></script>
-  <script defer src="script.js?v=20261104g"></script>
+  <script defer src="script.js?v=20261207a"></script>
   <!-- /site:assets -->
 </head>
 <body data-nav="about">
@@ -52,7 +33,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34">HLP Data</a>
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
       <nav class="site-nav" aria-label="Main">
         <a href="datasets/index.html" data-nav="datasets">Datasets</a>
         <a href="retail-report.html" data-nav="report">Monthly report</a>
@@ -145,37 +126,39 @@
   <!-- site:footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-brand">
-        <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="34" height="34">HLP Data</a>
-        <p>Documented datasets from public websites and official statistics, sold as dated snapshots with a free sample.</p>
-        <a class="footer-mail" href="mailto:sales@hlpdata.com">sales@hlpdata.com</a>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
+          <p>Commercial web datasets and official-statistics packs, shipped as dated CSV and Parquet snapshots with free samples and measured fill rates.</p>
+          <a class="footer-mail" href="mailto:sales@hlpdata.com">sales@hlpdata.com</a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <div>
+            <h3>Products</h3>
+            <ul>
+              <li><a href="datasets/index.html">Dataset catalog</a></li>
+              <li><a href="retail-report.html">Monthly retail report</a></li>
+              <li><a href="custom-data.html">Custom data feeds</a></li>
+              <li><a href="api.html">API and S3 delivery</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <ul>
+              <li><a href="about.html">About HLP Data</a></li>
+              <li><a href="https://explore.hlpdata.com" target="_blank" rel="noopener">Sample explorer</a></li>
+              <li><a href="mailto:sales@hlpdata.com">Contact sales</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="terms.html">Terms and licences</a></li>
+              <li><a href="privacy.html">Privacy policy</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <div>
-          <h2>Products</h2>
-          <ul>
-            <li><a href="datasets/index.html">Datasets</a></li>
-            <li><a href="retail-report.html">Monthly report</a></li>
-            <li><a href="custom-data.html">Custom data</a></li>
-            <li><a href="api.html">API</a></li>
-            <li><a href="index.html#guides">Printable guides</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Company</h2>
-          <ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="mailto:sales@hlpdata.com">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Legal</h2>
-          <ul>
-            <li><a href="terms.html">Terms</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-          </ul>
-        </div>
-      </nav>
       <p class="footer-operator">&copy; 2026 HLP Data. Operated by Lê Phước Hưng &middot; Ho Chi Minh City, Vietnam &middot; <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a></p>
     </div>
   </footer>
