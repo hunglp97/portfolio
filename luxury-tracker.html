@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US Luxury Markdown &amp; Inventory Tracker | HLP Data</title>
+  <meta name="description" content="Daily price, markdown and size-level stockout tracking across 20,599 luxury products and 100,065 SKUs at Bergdorf Goodman. Updated daily from our E0005 feed.">
+  <link rel="canonical" href="https://hlpdata.com/luxury-tracker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hlpdata.com/luxury-tracker.html">
+  <meta property="og:site_name" content="HLP Data">
+  <meta property="og:title" content="US Luxury Markdown &amp; Inventory Tracker | HLP Data">
+  <meta property="og:description" content="45-day daily price, markdown and stockout intelligence across 943 luxury brands at Bergdorf Goodman.">
+  <meta property="og:image" content="https://hlpdata.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- site:assets -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="style.css?v=20261207b">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
+  <!-- Analytics: Umami Cloud, cookieless (see privacy.html) -->
+  <script async src="https://cloud.umami.is/script.js" data-website-id="15652ad1-786f-4ccc-8f8e-29c595f59129"></script>
+  <script defer src="script.js?v=20261207b"></script>
+  <!-- /site:assets -->
+  <script defer src="assets/luxury-tracker.js?v=20261207b"></script>
+</head>
+<body data-nav="tracker">
+  <!-- site:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="datasets/index.html" data-nav="datasets">Datasets</a>
+        <a href="luxury-tracker.html" data-nav="tracker" aria-current="page">Luxury tracker</a>
+        <a href="retail-report.html" data-nav="report">Monthly report</a>
+        <a href="api.html" data-nav="api">API</a>
+        <a href="about.html" data-nav="about">About</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="custom-data.html" data-nav="custom">Request custom data</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span data-menu-label>Menu</span></button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+      <div class="container">
+        <ul>
+          <li><a href="datasets/index.html" data-nav="datasets">Datasets</a></li>
+          <li><a href="luxury-tracker.html" data-nav="tracker" aria-current="page">Luxury tracker</a></li>
+          <li><a href="retail-report.html" data-nav="report">Monthly report</a></li>
+          <li><a href="api.html" data-nav="api">API</a></li>
+          <li><a href="about.html" data-nav="about">About</a></li>
+          <li><a class="btn btn-primary" href="custom-data.html" data-nav="custom">Request custom data</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <!-- /site:header -->
+
+  <main id="main">
+    <nav class="container breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Luxury tracker</li>
+      </ol>
+    </nav>
+
+    <div class="container" id="luxury-tracker-app" data-src="api/luxury-tracker.json">
+      <header class="page-head lt-head">
+        <p class="kicker">
+          <span>Live daily feed</span>
+          <span>Bergdorf Goodman (USA)</span>
+          <span>Latest run <span data-lt="latest-date">2026-12-07</span></span>
+          <span>E0005 size-level schema</span>
+        </p>
+        <h1>US luxury markdown and inventory tracker</h1>
+        <p class="lead">Daily price, discount depth and size-level availability tracking across <strong data-lt="latest-products">20,599</strong> active luxury products and <strong data-lt="latest-skus">100,065</strong> size-level SKUs. Built directly from <span data-lt="days-tracked">45</span> consecutive daily snapshots (<span data-lt="total-obs">4.89M</span> SKU-day observations).</p>
+        <div class="lt-actions">
+          <a class="btn btn-primary btn-lg" href="custom-data.html">Request historical backfill or daily feed</a>
+          <a class="btn btn-secondary btn-lg" href="api/luxury-tracker.json" download>Download aggregated JSON</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span class="label">Catalog on markdown</span>
+            <span class="value" data-lt="md-pct">23.5%</span>
+            <span class="sub" data-lt="md-sub">+7.7 pp vs 30d ago · 4,838 products</span>
+          </div>
+          <div class="metric">
+            <span class="label">Average discount depth</span>
+            <span class="value" data-lt="avg-disc">50.0%</span>
+            <span class="sub">Mean cut across discounted products</span>
+          </div>
+          <div class="metric">
+            <span class="label">7-day size stockouts</span>
+            <span class="value" data-lt="stockouts-7d">2,172</span>
+            <span class="sub" data-lt="stockouts-sub">vs 1,449 restocks · 316 price cuts</span>
+          </div>
+          <div class="metric">
+            <span class="label">Daily coverage</span>
+            <span class="value" data-lt="brands-tracked">943</span>
+            <span class="sub">Luxury houses · <span data-lt="qty-filled">95.8%</span> integer stock fill</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="block" id="trend" aria-labelledby="trend-title">
+        <div class="lt-section-bar">
+          <div>
+            <h2 id="trend-title">Daily change timeline</h2>
+            <p class="block-desc">Full consecutive series from <span data-lt="date-range">2026-10-24 to 2026-12-07 (45 consecutive days)</span>.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Chart metric">
+            <button type="button" data-trend-mode="markdown" aria-pressed="true">Markdown %</button>
+            <button type="button" data-trend-mode="cuts" aria-pressed="false">Price cuts</button>
+            <button type="button" data-trend-mode="stockouts" aria-pressed="false">Stockouts</button>
+          </div>
+        </div>
+        <figure class="lt-chart-card">
+          <p class="lt-readout" id="trend-readout" aria-live="polite">Latest (2026-12-07): 23.49% of 20,599 products on markdown. Peak wave: 3,152 single-day price cuts on 2026-11-24.</p>
+          <div id="trend-svg-wrap" class="lt-svg-wrap">
+            <p class="sample-status">Interactive chart loads when JavaScript is enabled. <a href="api/luxury-tracker.json" download>Download the 45-day JSON series</a>.</p>
+          </div>
+          <figcaption class="chart-source" id="trend-caption">Share of active Bergdorf Goodman products with selling price below original price.</figcaption>
+        </figure>
+      </section>
+
+      <section class="block" id="departments" aria-labelledby="dept-title">
+        <h2 id="dept-title">Markdown and availability by department</h2>
+        <p class="block-desc">Discounting concentrates heavily in Women (44.4%) and Kids (25.9%), while Beauty (0.1%) and Home (0.6%) stay near full price.</p>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Department</th>
+                <th scope="col" class="num">Products</th>
+                <th scope="col">On markdown</th>
+                <th scope="col" class="num">30d shift</th>
+                <th scope="col" class="num">Avg cut</th>
+                <th scope="col" class="num">Median price</th>
+                <th scope="col" class="num">In-stock SKUs</th>
+              </tr>
+            </thead>
+            <tbody id="dept-tbody">
+              <tr><td class="lt-strong">Women</td><td class="num">8,648</td><td>44.4%</td><td class="num lt-up">+13.0 pp</td><td class="num">52.9%</td><td class="num">$600</td><td class="num">48.9%</td></tr>
+              <tr><td class="lt-strong">Men</td><td class="num">3,672</td><td>18.3%</td><td class="num lt-up">+9.8 pp</td><td class="num">40.8%</td><td class="num">$789</td><td class="num">50.5%</td></tr>
+              <tr><td class="lt-strong">Home</td><td class="num">3,251</td><td>0.6%</td><td class="num lt-down">-0.2 pp</td><td class="num">57.6%</td><td class="num">$245</td><td class="num">98.5%</td></tr>
+              <tr><td class="lt-strong">Beauty</td><td class="num">2,369</td><td>0.1%</td><td class="num muted">0.0 pp</td><td class="num">50.1%</td><td class="num">$140</td><td class="num">98.6%</td></tr>
+              <tr><td class="lt-strong">Jewelry</td><td class="num">1,950</td><td>6.0%</td><td class="num lt-up">+4.0 pp</td><td class="num">33.6%</td><td class="num">$2,300</td><td class="num">69.6%</td></tr>
+              <tr><td class="lt-strong">Kids</td><td class="num">706</td><td>25.9%</td><td class="num lt-up">+15.5 pp</td><td class="num">34.0%</td><td class="num">$145</td><td class="num">55.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block" id="brands" aria-labelledby="brands-title">
+        <h2 id="brands-title">Top 25 luxury houses</h2>
+        <p class="block-desc">Houses with at least 80 active products on the latest run. Sort by 30-day markdown surge, stockout velocity or new arrivals.</p>
+        <div class="filters">
+          <label class="search">
+            <span class="visually-hidden">Filter luxury houses</span>
+            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="brand-search" placeholder="Filter by brand (Prada, Valentino, Moncler...)" autocomplete="off">
+          </label>
+          <label class="sort-control" for="brand-sort">Sort by
+            <select id="brand-sort">
+              <option value="markdown_pct">Highest markdown %</option>
+              <option value="markdown_delta_30d_pp">Largest 30d markdown jump</option>
+              <option value="stockouts_7d">Most 7d stockouts</option>
+              <option value="new_products_30d">Most 30d new arrivals</option>
+              <option value="avg_discount_pct">Deepest avg discount</option>
+              <option value="median_price_usd">Highest median price</option>
+              <option value="products">Largest catalog</option>
+            </select>
+          </label>
+          <p class="result-status" id="brand-status" aria-live="polite">Showing top 25 houses (80+ active products)</p>
+        </div>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Brand</th>
+                <th scope="col" class="num">Products</th>
+                <th scope="col">On markdown</th>
+                <th scope="col" class="num">30d shift</th>
+                <th scope="col" class="num">Avg cut</th>
+                <th scope="col" class="num">7d stockouts</th>
+                <th scope="col" class="num">30d new</th>
+                <th scope="col" class="num">Median price</th>
+              </tr>
+            </thead>
+            <tbody id="brands-tbody">
+              <tr><td class="lt-strong">Valentino Garavani</td><td class="num">292</td><td>63.0%</td><td class="num lt-up">+37.4 pp</td><td class="num">51.9%</td><td class="num">68</td><td class="num">47</td><td class="num">$1,250</td></tr>
+              <tr><td class="lt-strong">Saint Laurent</td><td class="num">375</td><td>33.6%</td><td class="num lt-up">+21.2 pp</td><td class="num">45.5%</td><td class="num">36</td><td class="num">71</td><td class="num">$1,000</td></tr>
+              <tr><td class="lt-strong">Moncler</td><td class="num">515</td><td>32.2%</td><td class="num lt-up">+21.4 pp</td><td class="num">43.1%</td><td class="num">88</td><td class="num">40</td><td class="num">$580</td></tr>
+              <tr><td class="lt-strong">Bottega Veneta</td><td class="num">331</td><td>27.2%</td><td class="num lt-up">+14.5 pp</td><td class="num">52.0%</td><td class="num">14</td><td class="num">34</td><td class="num">$1,100</td></tr>
+              <tr><td class="lt-strong">LOEWE</td><td class="num">364</td><td>25.5%</td><td class="num lt-up">+17.3 pp</td><td class="num">45.8%</td><td class="num">44</td><td class="num">90</td><td class="num">$760</td></tr>
+              <tr><td class="lt-strong">Prada</td><td class="num">264</td><td>23.5%</td><td class="num lt-up">+13.1 pp</td><td class="num">42.3%</td><td class="num">87</td><td class="num">14</td><td class="num">$1,067</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block" id="moves" aria-labelledby="moves-title">
+        <div class="lt-section-bar">
+          <div>
+            <h2 id="moves-title">Verified price changes (last 7 days)</h2>
+            <p class="block-desc">Direct day-over-day selling-price moves of 2% or more detected across consecutive daily snapshots.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Price move direction">
+            <button type="button" data-moves-tab="cuts" aria-pressed="true">Price cuts</button>
+            <button type="button" data-moves-tab="hikes" aria-pressed="false">Increases / resets</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col" class="num">Date</th>
+                <th scope="col">Brand</th>
+                <th scope="col">Product</th>
+                <th scope="col">Dept</th>
+                <th scope="col" class="num">Old price</th>
+                <th scope="col" class="num">New price</th>
+                <th scope="col" class="num">Change</th>
+              </tr>
+            </thead>
+            <tbody id="moves-tbody">
+              <tr><td class="num muted">2026-12-06</td><td class="lt-strong">TOM FORD</td><td class="clip">Men's O'Connor Shawl Tuxedo</td><td class="muted">Men</td><td class="num muted">$6,560</td><td class="num">$6,190</td><td class="num lt-down">-5.6%</td></tr>
+              <tr><td class="num muted">2026-12-06</td><td class="lt-strong">Gucci</td><td class="clip">Men's Next Patent Leather Bit Loafers</td><td class="muted">Men</td><td class="num muted">$1,130</td><td class="num">$791</td><td class="num lt-down">-30.0%</td></tr>
+              <tr><td class="num muted">2026-12-06</td><td class="lt-strong">Saint Laurent</td><td class="clip">Men's Leather Thong Sandals</td><td class="muted">Men</td><td class="num muted">$790</td><td class="num">$474</td><td class="num lt-down">-40.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="buy-feed-title">
+        <div class="cta-band">
+          <div>
+            <h2 id="buy-feed-title">Need the full SKU-level archive or daily monitoring?</h2>
+            <p>We deliver the complete daily size-level history (CSV, Parquet or Amazon S3 push) and build custom daily change trackers for luxury, fashion and retail domains on request.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-inverse btn-lg" href="custom-data.html">Request custom monitoring</a>
+            <a class="btn btn-secondary btn-lg" href="mailto:sales@hlpdata.com?subject=Luxury%20time-series%20archive%20inquiry">Email sales@hlpdata.com</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block lt-methodology" id="methodology" aria-labelledby="method-title">
+        <h2 id="method-title">Methodology and known limits</h2>
+        <p class="block-desc">What this tracker measures and what it does not claim.</p>
+        <ul class="limits">
+          <li><span><strong>Source and grain.</strong> Computed from consecutive daily full-catalog snapshots of bergdorfgoodman.com in the E0005 schema: one row per visible product size and color, with original price, current selling price, availability flag and exact integer stock level where published.</span></li>
+          <li><span><strong>Stockout velocity is not checkout volume.</strong> A stockout counts a size-level SKU moving from <code>in_stock = 1</code> on day T-1 to <code>in_stock = 0</code> on day T. It captures observable shelf depletion, not confirmed retail revenue or store-floor sales.</span></li>
+          <li><span><strong>Drop-ship items omit integer quantity.</strong> On the latest run, <span data-lt="qty-filled">95.8%</span> of size-level rows report an integer quantity. Vendor drop-ship products are marked available (<code>in_stock = 1</code>) with blank quantity rather than invented numbers.</span></li>
+          <li><span><strong>Independence.</strong> HLP Data collects public product pages only and has no affiliation with Bergdorf Goodman or any listed designer house.</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- site:footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
+          <p>Commercial web datasets and official-statistics packs, shipped as dated CSV and Parquet snapshots with free samples and measured fill rates.</p>
+          <a class="footer-mail" href="mailto:sales@hlpdata.com">sales@hlpdata.com</a>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <div>
+            <h3>Products</h3>
+            <ul>
+              <li><a href="datasets/index.html">Dataset catalog</a></li>
+              <li><a href="luxury-tracker.html">US luxury tracker</a></li>
+              <li><a href="retail-report.html">Monthly retail report</a></li>
+              <li><a href="custom-data.html">Custom data feeds</a></li>
+              <li><a href="api.html">API and S3 delivery</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <ul>
+              <li><a href="about.html">About HLP Data</a></li>
+              <li><a href="https://explore.hlpdata.com" target="_blank" rel="noopener">Sample explorer</a></li>
+              <li><a href="mailto:sales@hlpdata.com">Contact sales</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Legal</h3>
+            <ul>
+              <li><a href="terms.html">Terms and licences</a></li>
+              <li><a href="privacy.html">Privacy policy</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <p class="footer-operator">&copy; 2026 HLP Data. Operated by Lê Phước Hưng &middot; Ho Chi Minh City, Vietnam &middot; <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a></p>
+    </div>
+  </footer>
+  <!-- /site:footer -->
+</body>
+</html>

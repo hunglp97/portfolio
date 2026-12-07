@@ -489,6 +489,28 @@
     });
   }
 
+  function initLiveSpotlight() {
+    const box = document.querySelector('[data-live-spotlight]');
+    if (!box) return;
+    fetch(box.getAttribute('data-live-spotlight'), { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.summary) return;
+        const s = d.summary;
+        const set = function (k, v) {
+          box.querySelectorAll('[data-lth="' + k + '"]').forEach(function (n) { n.textContent = v; });
+        };
+        set('latest-date', s.latest_date);
+        set('md-pct', s.latest_markdown_pct.toFixed(1) + '%');
+        set('md-delta', (s.markdown_delta_30d_pp > 0 ? '+' : '') + s.markdown_delta_30d_pp.toFixed(1) + ' pp vs 30 days ago');
+        set('stockouts-7d', Number(s.stockouts_7d).toLocaleString('en-US'));
+        set('cuts-7d', Number(s.price_cuts_7d).toLocaleString('en-US') + ' verified price cuts');
+        set('days-tracked', s.days_tracked + ' days');
+        set('total-obs', (s.total_sku_observations / 1e6).toFixed(2) + 'M SKU-day rows');
+      })
+      .catch(function () { /* fallback numbers already rendered in HTML */ });
+  }
+
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
@@ -497,6 +519,7 @@
   ready(function () {
     initMenu();
     initInspectorTabs();
+    initLiveSpotlight();
     initFilters();
     initCatalogSort();
     initCharts();
