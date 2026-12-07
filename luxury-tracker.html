@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>US Luxury Markdown &amp; Inventory Tracker | HLP Data</title>
-  <meta name="description" content="Daily price, markdown and size-level stockout tracking across 20,599 luxury products and 100,065 SKUs at Bergdorf Goodman. Updated daily from our E0005 feed.">
+  <meta name="description" content="Daily price, markdown and size-level stockout tracking across 20,599 luxury products and 100,065 SKUs at Bergdorf Goodman. Updated daily from our own feed.">
   <link rel="canonical" href="https://hlpdata.com/luxury-tracker.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hlpdata.com/luxury-tracker.html">
@@ -75,7 +75,7 @@
           <span>Live daily feed</span>
           <span>Bergdorf Goodman (USA)</span>
           <span>Latest run <span data-lt="latest-date">2026-12-07</span></span>
-          <span>E0005 size-level schema</span>
+          <span>Size-level schema</span>
         </p>
         <h1>US luxury markdown and inventory tracker</h1>
         <p class="lead">Daily price, discount depth and size-level availability tracking across <strong data-lt="latest-products">20,599</strong> active luxury products and <strong data-lt="latest-skus">100,065</strong> size-level SKUs. Built directly from <span data-lt="days-tracked">45</span> consecutive daily snapshots (<span data-lt="total-obs">4.89M</span> SKU-day observations).</p>
@@ -255,7 +255,7 @@
         <h2 id="method-title">Methodology and known limits</h2>
         <p class="block-desc">What this tracker measures and what it does not claim.</p>
         <ul class="limits">
-          <li><span><strong>Source and grain.</strong> Computed from consecutive daily full-catalog snapshots of bergdorfgoodman.com in the E0005 schema: one row per visible product size and color, with original price, current selling price, availability flag and exact integer stock level where published.</span></li>
+          <li><span><strong>Source and grain.</strong> Computed from consecutive daily full-catalog snapshots of bergdorfgoodman.com: one row per visible product size and color, with original price, current selling price, availability flag and exact integer stock level where published.</span></li>
           <li><span><strong>Stockout velocity is not checkout volume.</strong> A stockout counts a size-level SKU moving from <code>in_stock = 1</code> on day T-1 to <code>in_stock = 0</code> on day T. It captures observable shelf depletion, not confirmed retail revenue or store-floor sales.</span></li>
           <li><span><strong>Drop-ship items omit integer quantity.</strong> On the latest run, <span data-lt="qty-filled">95.8%</span> of size-level rows report an integer quantity. Vendor drop-ship products are marked available (<code>in_stock = 1</code>) with blank quantity rather than invented numbers.</span></li>
           <li><span><strong>Independence.</strong> HLP Data collects public product pages only and has no affiliation with Bergdorf Goodman or any listed designer house.</span></li>

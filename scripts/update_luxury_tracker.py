@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Aggregate daily Bergdorf Goodman E0005 snapshots into public time-series JSON.
+"""Aggregate daily Bergdorf Goodman snapshots into public time-series JSON.
 
-Reads consecutive daily semicolon-delimited E0005 files from databoutique-pilot's
+Reads consecutive daily semicolon-delimited snapshot files from the crawler's
 staging directory and emits a compact, aggregated JSON file (`api/luxury-tracker.json`)
 for hlpdata.com/luxury-tracker.html. No raw catalog rows are exported.
 
 Usage on ubuntu-server:
-    python3 scripts/update_luxury_tracker.py \
-        --source-dir ~/Githubs/databoutique-pilot/data/staging \
-        --out api/luxury-tracker.json
+    LUXURY_TRACKER_FEED_ID=<feed id> python3 scripts/update_luxury_tracker.py \
+        --source-dir <staging dir> --out api/luxury-tracker.json
+
+The feed id is private: pass it through the environment or --feed-id, never commit it.
 """
 import argparse
 import csv
@@ -23,9 +24,9 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-DATE_RE = re.compile(r"del-FEED_ID-(\d{4}-\d{2}-\d{2})-")
+DATE_RE = re.compile(r"-(\d{4}-\d{2}-\d{2})-")
 
-# Verified E0005 seller_columns indices (config/seller_schemas/E0005.json)
+# Verified column indices of the size-level snapshot schema
 COL_PRODUCT = 15
 COL_SKU = 18
 COL_BRAND = 23
@@ -37,11 +38,11 @@ COL_FULL_PRICE = 43
 COL_PRICE = 44
 
 
-def find_daily_files(source_dir: Path):
+def find_daily_files(source_dir: Path, feed_id: str):
     """Return one latest file per competence date, sorted ascending."""
     by_date = {}
-    for p in sorted(glob.glob(str(source_dir / "del-FEED_ID-*_data_file.txt"))):
-        m = DATE_RE.search(os.path.basename(p))
+    for p in sorted(glob.glob(str(source_dir / f"del-{feed_id}-*_data_file.txt"))):
+        m = DATE_RE.search(os.path.basename(p)[len(f"del-{feed_id}"):])
         if not m:
             continue
         d = m.group(1)
@@ -379,7 +380,7 @@ def compute_analytics(daily_files):
     summary = {
         "retailer": "Bergdorf Goodman",
         "domain": "bergdorfgoodman.com",
-        "schema": "E0005",
+        "schema": "size-level",
         "currency": "USD",
         "first_date": first["date"],
         "latest_date": last["date"],
@@ -418,8 +419,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Build aggregated Bergdorf luxury tracker JSON.")
     ap.add_argument(
         "--source-dir",
-        default=os.path.expanduser("~/Githubs/databoutique-pilot/data/staging"),
-        help="Directory holding del-FEED_ID-*_data_file.txt daily snapshots",
+        required=True,
+        help="Directory holding del-<feed id>-*_data_file.txt daily snapshots",
+    )
+    ap.add_argument(
+        "--feed-id",
+        default=os.environ.get("LUXURY_TRACKER_FEED_ID", ""),
+        help="Private feed id in the snapshot file names (default: env LUXURY_TRACKER_FEED_ID)",
     )
     ap.add_argument(
         "--out",
@@ -428,8 +434,10 @@ def main() -> int:
     )
     ap.add_argument("--commit-push", action="store_true", help="Commit and push api/luxury-tracker.json if changed")
     args = ap.parse_args()
+    if not args.feed_id:
+        ap.error("--feed-id or env LUXURY_TRACKER_FEED_ID is required")
 
-    files = find_daily_files(Path(args.source_dir).expanduser())
+    files = find_daily_files(Path(args.source_dir).expanduser(), args.feed_id)
     payload = compute_analytics(files)
 
     out_path = Path(args.out).resolve()

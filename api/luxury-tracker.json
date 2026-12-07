@@ -2,7 +2,7 @@
   "summary": {
     "retailer": "Bergdorf Goodman",
     "domain": "bergdorfgoodman.com",
-    "schema": "E0005",
+    "schema": "size-level",
     "currency": "USD",
     "first_date": "2026-10-24",
     "latest_date": "2026-12-07",
