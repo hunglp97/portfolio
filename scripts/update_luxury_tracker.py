@@ -467,7 +467,8 @@ def main() -> int:
 
     if args.commit_push:
         repo = out_path.parent.parent
-        subprocess.run(["git", "-C", str(repo), "pull", "--rebase", "origin", "main"], check=True)
+        # The JSON was just written, so the tree is dirty: stash it around the rebase.
+        subprocess.run(["git", "-C", str(repo), "pull", "--rebase", "--autostash", "origin", "main"], check=True)
         subprocess.run(["git", "-C", str(repo), "add", str(out_path.relative_to(repo))], check=True)
         diff = subprocess.run(["git", "-C", str(repo), "diff", "--cached", "--quiet"])
         if diff.returncode != 0:
