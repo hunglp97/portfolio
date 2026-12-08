@@ -444,30 +444,33 @@ def main() -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     rendered = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
-    # Skip write if only generated_at_utc changed
+    # Skip write if only generated_at_utc changed. Still fall through to the commit step: a file
+    # written by an earlier run whose push failed is "unchanged" on disk but not yet committed.
+    unchanged = False
     if out_path.exists():
         try:
             old = json.loads(out_path.read_text(encoding="utf-8"))
             old_cmp = dict(old, summary={k: v for k, v in old.get("summary", {}).items() if k != "generated_at_utc"})
             new_cmp = dict(payload, summary={k: v for k, v in payload["summary"].items() if k != "generated_at_utc"})
-            if old_cmp == new_cmp:
-                print(f"luxury-tracker: unchanged ({payload['summary']['latest_date']}, {payload['summary']['days_tracked']} days)")
-                return 0
+            unchanged = old_cmp == new_cmp
         except Exception:
             pass
 
-    out_path.write_text(rendered, encoding="utf-8")
     s = payload["summary"]
-    print(
-        f"luxury-tracker: wrote {out_path} ({len(rendered):,} bytes) | "
-        f"{s['first_date']}..{s['latest_date']} ({s['days_tracked']}d) | "
-        f"prods={s['latest_products']:,} md={s['latest_markdown_pct']}% ({s['markdown_delta_30d_pp']:+.1f}pp 30d) | "
-        f"7d cuts={s['price_cuts_7d']:,} stockouts={s['stockouts_7d']:,}"
-    )
+    if unchanged:
+        print(f"luxury-tracker: unchanged ({s['latest_date']}, {s['days_tracked']} days)")
+    else:
+        out_path.write_text(rendered, encoding="utf-8")
+        print(
+            f"luxury-tracker: wrote {out_path} ({len(rendered):,} bytes) | "
+            f"{s['first_date']}..{s['latest_date']} ({s['days_tracked']}d) | "
+            f"prods={s['latest_products']:,} md={s['latest_markdown_pct']}% ({s['markdown_delta_30d_pp']:+.1f}pp 30d) | "
+            f"7d cuts={s['price_cuts_7d']:,} stockouts={s['stockouts_7d']:,}"
+        )
 
     if args.commit_push:
         repo = out_path.parent.parent
-        # The JSON was just written, so the tree is dirty: stash it around the rebase.
+        # The JSON may be uncommitted, so the tree can be dirty: stash it around the rebase.
         subprocess.run(["git", "-C", str(repo), "pull", "--rebase", "--autostash", "origin", "main"], check=True)
         subprocess.run(["git", "-C", str(repo), "add", str(out_path.relative_to(repo))], check=True)
         diff = subprocess.run(["git", "-C", str(repo), "diff", "--cached", "--quiet"])
