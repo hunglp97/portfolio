@@ -24,7 +24,7 @@
     "restocks_7d": 1182,
     "new_products_7d": 22620,
     "brands_tracked": 1073,
-    "generated_at_utc": "2026-12-13T03:16:04Z"
+    "generated_at_utc": "2026-12-14T03:16:04Z"
   },
   "daily_series": [
     {
@@ -764,7 +764,7 @@
     {
       "date": "2026-12-12",
       "brand": "D.S. & DURGA",
-      "title": "Debaser Eau de Parfum, 3.4 oz.",
+      "title": "Rose Atlantic Eau de Parfum, 3.4 oz.",
       "category": "Beauty",
       "old_price": 315.0,
       "new_price": 300.0,
@@ -773,7 +773,7 @@
     {
       "date": "2026-12-12",
       "brand": "D.S. & DURGA",
-      "title": "Coriander Eau de Parfum, 3.4 oz.",
+      "title": "Debaser Eau de Parfum, 3.4 oz.",
       "category": "Beauty",
       "old_price": 315.0,
       "new_price": 300.0,
