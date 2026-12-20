@@ -44,12 +44,12 @@
   function populateSummary(s) {
     const map = {
       'latest-date': s.latest_date,
-      'date-range': s.first_date + ' to ' + s.latest_date + ' (' + s.days_tracked + ' consecutive days)',
+      'date-range': s.first_date + ' to ' + s.latest_date + ' (' + s.days_tracked + ((s.missing_dates || []).length ? ' daily files)' : ' consecutive days)'),
       'total-obs': (s.total_sku_observations / 1e6).toFixed(2) + 'M',
       'latest-products': fmtInt(s.latest_products),
       'latest-skus': fmtInt(s.latest_skus),
       'md-pct': s.latest_markdown_pct.toFixed(1) + '%',
-      'md-sub': fmtDelta(s.markdown_delta_30d_pp) + ' vs 30d ago · ' + fmtInt(s.latest_markdown_products) + ' products',
+      'md-sub': fmtDelta(s.markdown_delta_30d_pp) + ' in 30 days, same products · ' + fmtInt(s.latest_markdown_products) + ' products',
       'avg-disc': s.latest_avg_discount_pct.toFixed(1) + '%',
       'stockouts-7d': fmtInt(s.stockouts_7d),
       'stockouts-sub': 'vs ' + fmtInt(s.restocks_7d) + ' restocks · ' + fmtInt(s.price_cuts_7d) + ' price cuts',
@@ -156,6 +156,19 @@
           tag.textContent = series[peakIdx].date.slice(5) + ' wave (' + fmtInt(peakCuts) + ' cuts)';
           svg.appendChild(tag);
         }
+
+        // The day the crawl's product list widened: the share moves because the base did
+        (data.summary.coverage_changes || []).filter(function (c) {
+          return c.products_after > c.products_before * 1.5;
+        }).slice(-1).forEach(function (c) {
+          const i = series.findIndex(function (d) { return d.date === c.date; });
+          if (i < 1) return;
+          const cx = xOf(i).toFixed(1);
+          svg.appendChild(svgEl('line', { x1: cx, y1: padT, x2: cx, y2: padT + plotH, class: 'lt-marker' }));
+          const note = svgEl('text', { x: (xOf(i) - 6).toFixed(1), y: padT + plotH - 10, class: 'lt-marker-label', 'text-anchor': 'end' });
+          note.textContent = c.date.slice(5) + ' wider coverage (' + fmtInt(c.products_after) + ' products)';
+          svg.appendChild(note);
+        });
 
         // Interactive hover points
         series.forEach(function (d, i) {
