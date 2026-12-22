@@ -535,6 +535,7 @@ code, pre {
 .hero-facts > div {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: 4px;
 }
 
@@ -2178,77 +2179,69 @@ textarea { min-height: 112px; resize: vertical; }
 .lt-down { color: var(--teal-text); font-weight: 500; }
 .lt-methodology { padding-bottom: 72px; }
 
-/* Homepage Live Daily Time-Series Spotlight */
-.live-spotlight {
+.lt-value {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lt-hit { fill: transparent; }
+.lt-hit:hover { fill: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+/* Homepage hero: live chart and sell-out bars, written by scripts/update_luxury_tracker.py */
+.home-chart { padding: 18px 16px 14px; border-bottom: 1px solid var(--border); }
+.home-chart .lt-svg { min-width: 0; }
+.home-chart .chart-source { margin-top: 10px; }
+.home-sellout { padding: 16px; background: var(--win-bar); display: grid; gap: 12px; }
+.home-sellout h2 { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; letter-spacing: 0; }
+#snapshots .hero { padding-block: 0; }
+#snapshots h2 { max-width: 18ch; }
+
+#week-title + .feature-list { margin-top: 20px; }
+.lt-section-bar h2 + .block-desc { margin-top: 8px; }
+
+/* Plans */
+.plans {
+  list-style: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 28px 48px;
-  padding: 36px;
-  border: 1px solid var(--border-strong);
+  gap: 16px;
+}
+
+.plans > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--border);
   border-radius: var(--r-lg);
   background: var(--bg);
 }
 
-@media (min-width: 960px) {
-  .live-spotlight {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: center;
-  }
+.plans > li.is-main { border-color: var(--accent); }
+.plans h3 { font-size: 1.1875rem; }
+.plans p { color: var(--text-2); font-size: 0.9375rem; line-height: 1.55; }
+.plans .amount { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 500; color: var(--text); }
+.plans .unit { margin-left: 8px; font-size: 0.875rem; color: var(--text-3); }
+.plans .btn { margin-top: auto; }
+.plans-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font-size: 0.9375rem; }
+
+@media (min-width: 900px) {
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-.live-spotlight-copy {
-  display: grid;
-  gap: 14px;
-  align-content: start;
+@media (min-width: 1100px) {
+  .charts-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .charts-3 .bars li { grid-template-columns: 8rem minmax(0, 1fr) 3.5rem; }
 }
-
-.live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  justify-self: start;
-  padding: 4px 10px;
-  border-radius: var(--r-sm);
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.live-spotlight-copy h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); }
-.live-spotlight-copy p { color: var(--text-2); max-width: 52ch; }
-.live-spotlight-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-
-.live-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.live-stat {
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: var(--surface);
-  display: grid;
-  gap: 4px;
-}
-
-.live-stat-label { font-size: 0.8125rem; color: var(--text-3); }
-.live-stat-value {
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-.live-stat-sub { font-size: 0.8125rem; color: var(--text-2); }
 
 @media (max-width: 600px) {
-  .live-spotlight { padding: 24px 20px; }
-  .live-stats { grid-template-columns: 1fr; }
   .lt-chart-card { padding: 16px; }
+  .plans > li { padding: 20px; }
+  .home-chart .lt-axis,
+  .home-chart .lt-value { font-size: 15px; }
 }
 
 /* ==========================================================================

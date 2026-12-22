@@ -111,6 +111,33 @@ class Analytics(Base):
         self.assertEqual(p["summary"]["new_products_7d"], 1)
         self.assertEqual(p["brands"][0]["new_products_30d"], 1)
 
+    def test_same_product_line_ignores_new_products_and_breaks_at_a_coverage_change(self):
+        day = lambda marked, extra=0: {**{f"p{i}": i < marked for i in range(10)}, **{f"x{i}": True for i in range(extra)}}
+        marks = [(f"2026-11-{d:02d}", day(2 if d < 5 else 4, extra=d)) for d in range(1, 9)]
+        marks[0][1].pop("x0")
+        marks += [(f"2026-11-{d:02d}", day(1)) for d in range(9, 12)]
+        segs = t.same_product_segments(marks, {"2026-11-09"})
+        self.assertEqual([(g["start"], g["end"], g["products"]) for g in segs], [("2026-11-01", "2026-11-08", 10)])
+        self.assertEqual([p["markdown_pct"] for p in segs[0]["points"]], [20.0] * 4 + [40.0] * 4)
+
+    def test_sellout_counts_only_sizes_in_stock_then_and_still_listed(self):
+        old = {"a": (True, "X", ""), "b": (True, "X", ""), "gone": (True, "X", ""), "out": (False, "X", "")}
+        new = {"a": (False, "X", ""), "b": (True, "X", ""), "out": (False, "X", ""), "new": (False, "X", "")}
+        self.assertEqual(t.sellout_rates(old, new), {None: (2, 50.0), "X": (2, 50.0)})
+
+    def test_no_sellout_rate_across_a_coverage_change(self):
+        for n in range(1, 9):
+            rows = [row(f"p{i}", f"s{i}", stock="0" if n == 8 and i < 25 else "1") for i in range(100 if n < 4 else 200)]
+            write_delivery(self.staging, f"2026-12-{n:02d}", rows)
+        self.assertIsNone(t.compute_analytics(self.days())["summary"]["sellout_rate_7d_pct"])
+        write_delivery(self.staging, "2026-12-11", [row(f"p{i}", f"s{i}", stock="0" if i < 50 else "1") for i in range(200)])
+        s = t.compute_analytics(self.days())["summary"]
+        self.assertEqual((s["sellout_rate_7d_pct"], s["sellout_sizes_compared"]), (25.0, 200))
+
+    def test_bands(self):
+        rows = t.banded(((0, 10, "low"), (10, None, "high")), [5, 10, 20], [True, False, True])
+        self.assertEqual([(r["products"], r["share_pct"]) for r in rows], [(1, 100.0), (2, 50.0)])
+
     def test_missing_days_are_listed(self):
         self.assertEqual(t.missing_dates(["2026-12-01", "2026-12-03"]), ["2026-12-02"])
         self.assertEqual(t.missing_dates(["2026-12-01", "2026-12-02"]), [])
@@ -127,7 +154,7 @@ class Page(unittest.TestCase):
 
     def test_every_figure_is_replaced_and_text_is_escaped(self):
         out = t.render_page(self.page, self.payload)
-        self.assertEqual(out.count("987,654"), 3)
+        self.assertEqual(out.count("987,654"), 2)
         self.assertIn("Dolce &amp; Gabbana", out)
         self.assertNotIn("<b>&", out)
         self.assertIn(self.payload["summary"]["latest_date"], out)
@@ -137,6 +164,23 @@ class Page(unittest.TestCase):
     def test_rendering_twice_changes_nothing(self):
         once = t.render_page(self.page, self.payload)
         self.assertEqual(t.render_page(once, self.payload), once)
+
+    def test_home_page_renders_every_block_and_is_stable(self):
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        once = t.render_home(home, self.payload)
+        self.assertEqual(t.render_home(once, self.payload), once)
+        self.assertIn("987,654", once)
+        for name in ("chart", "sellout-top", "week"):
+            self.assertNotIn(f"<!-- tracker:{name}:start --><!--", once)
+        with self.assertRaises(RuntimeError):
+            t.render_home("<p>no blocks</p>", self.payload)
+
+    def test_pages_render_when_no_sellout_rate_exists(self):
+        self.payload["summary"].update(sellout_rate_7d_pct=None, sellout_sizes_compared=0)
+        self.payload["sellout_leaders_7d"] = []
+        for b in self.payload["brands"]:
+            b["sellout_rate_7d_pct"] = None
+        self.assertIn("Coverage changed inside the last seven days", t.render_page(self.page, self.payload))
 
     def test_a_missing_target_stops_the_run(self):
         with self.assertRaises(RuntimeError):

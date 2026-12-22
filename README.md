@@ -4,7 +4,8 @@ Static B2B storefront and documentation for [hlpdata.com](https://hlpdata.com), 
 
 ## Site Structure
 
-- `index.html`: Homepage with live sample inspector, dataset catalog preview, snapshot charts, delivery specs and buyer FAQ.
+- `index.html`: Homepage: daily luxury tracker chart, weekly readings and plans first, then the dataset catalog, sample inspector, charts and buyer FAQ. Text between `<!-- tracker:NAME:start/end -->` marks and in `data-lt` spans is rewritten daily by `scripts/update_luxury_tracker.py`; do not edit it by hand.
+- `luxury-tracker.html`: Daily Bergdorf Goodman tracker, written by the same script with `api/luxury-tracker.json`.
 - `datasets/index.html` & `datasets/*.html`: Full searchable, sortable catalog and individual product pages (synced automatically by `databoutique-pilot`).
 - `retail-report.html`: Portugal Retail Brand Report monthly PayPal subscription page.
 - `custom-data.html`: Custom extraction quote form (`admin.hlpdata.com/api/leads`).

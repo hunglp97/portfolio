@@ -3,7 +3,8 @@
 
 Reads consecutive daily semicolon-delimited snapshot files and emits a compact, aggregated
 JSON file (`api/luxury-tracker.json`), then writes the same figures into the static HTML of
-`luxury-tracker.html`, which is what search engines and readers without JavaScript see.
+`luxury-tracker.html` and the tracker blocks of `index.html`, which is what search engines and
+readers without JavaScript see.
 No raw catalog rows are exported.
 
 Delivered files are deleted from the staging directory after a few weeks, so every parsed day
@@ -57,6 +58,15 @@ CACHE_VERSION = 1
 COVERAGE_STEP_SHARE = 0.05
 # A brand or department needs this many products on sale on both days for a 30-day shift.
 MIN_MATCHED = 20
+# A stretch of days with unchanged coverage must be this long to get a same-product markdown line.
+MIN_SEGMENT_DAYS = 7
+# A brand needs this many comparable sizes to be ranked by sell-out rate.
+MIN_SELLOUT_SIZES = 300
+SELLOUT_DAYS = 7
+PRICE_BANDS = ((0, 250, "Under $250"), (250, 500, "$250 to $499"), (500, 1000, "$500 to $999"),
+               (1000, 2500, "$1,000 to $2,499"), (2500, 5000, "$2,500 to $4,999"), (5000, None, "$5,000 and up"))
+DEPTH_BANDS = ((0, 20, "Under 20% off"), (20, 30, "20 to 29% off"), (30, 40, "30 to 39% off"),
+               (40, 50, "40 to 49% off"), (50, 60, "50 to 59% off"), (60, None, "60% off or more"))
 
 
 def find_daily_files(source_dir: Path, feed_id: str):
@@ -234,6 +244,66 @@ def matched_shift(old_products, new_products, group):
     return {k: (n, round(100.0 * (now - was) / n, 2)) for k, (n, was, now) in acc.items()}
 
 
+def is_marked_down(full_price, price):
+    return full_price > 0 and price < full_price * 0.995
+
+
+def same_product_segments(marks, change_dates):
+    """
+    Markdown share over a fixed set of products, one line per stretch of days between coverage changes.
+    `marks` = [(date, {product: on markdown})]. A product counts only when it was listed on every day of
+    its stretch, so neither new arrivals nor a wider crawl can move the line.
+    """
+    stretches = []
+    for date_str, day in marks:
+        if not stretches or date_str in change_dates:
+            stretches.append([])
+        stretches[-1].append((date_str, day))
+    out = []
+    for days in stretches:
+        if len(days) < MIN_SEGMENT_DAYS:
+            continue
+        fixed = set(days[0][1])
+        for _, day in days[1:]:
+            fixed &= day.keys()
+        if not fixed:
+            continue
+        out.append({
+            "start": days[0][0],
+            "end": days[-1][0],
+            "products": len(fixed),
+            "points": [{"date": d, "markdown_pct": round(100.0 * sum(day[p] for p in fixed) / len(fixed), 2)}
+                       for d, day in days],
+        })
+    return out
+
+
+def sellout_rates(old_skus, new_skus):
+    """{brand: (sizes in stock then and still listed now, share of them now out of stock)}; None = all."""
+    acc = defaultdict(lambda: [0, 0])
+    for sku, (was_in, _, _) in old_skus.items():
+        now = new_skus.get(sku)
+        if not was_in or now is None:
+            continue
+        for key in {None, now[1]}:
+            acc[key][0] += 1
+            acc[key][1] += not now[0]
+    return {k: (n, round(100.0 * gone / n, 1)) for k, (n, gone) in acc.items()}
+
+
+def banded(bands, values, flags=None):
+    """Rows of {label, products, share_pct}: share of all values, or share flagged inside each band."""
+    out = []
+    for lo, hi, label in bands:
+        idx = [i for i, v in enumerate(values) if v >= lo and (hi is None or v < hi)]
+        if flags is None:
+            share = 100.0 * len(idx) / len(values) if values else 0.0
+        else:
+            share = 100.0 * sum(flags[i] for i in idx) / len(idx) if idx else 0.0
+        out.append({"label": label, "products": len(idx), "share_pct": round(share, 1)})
+    return out
+
+
 def compute_analytics(daily_files):
     if len(daily_files) < 2:
         raise RuntimeError(f"Need at least 2 daily files, found {len(daily_files)}")
@@ -261,6 +331,10 @@ def compute_analytics(daily_files):
     brand_restocks_7d = Counter()
     brand_new_30d = Counter()
     brand_price_cuts_30d = Counter()
+    brand_price_cuts_7d = Counter()
+    marks = []
+    sellout_ref_date = (latest_dt - dt.timedelta(days=SELLOUT_DAYS)).isoformat()
+    sellout_ref_skus = None
     ref_products = None
     coverage_changes = []
 
@@ -288,6 +362,9 @@ def compute_analytics(daily_files):
 
         if date_str == ref_30d_date:
             ref_products = products
+        if date_str == sellout_ref_date:
+            sellout_ref_skus = sku_stock
+        marks.append((date_str, {pid: is_marked_down(v[3], v[4]) for pid, v in products.items()}))
 
         day_entry = {
             "date": date_str,
@@ -327,6 +404,8 @@ def compute_analytics(daily_files):
                     cuts += 1
                     if date_str > cutoff_30d and brand:
                         brand_price_cuts_30d[brand] += 1
+                    if date_str > cutoff_7d and brand:
+                        brand_price_cuts_7d[brand] += 1
                     if date_str > cutoff_7d and brand and title:
                         recent_cuts.append({
                             "date": date_str,
@@ -398,6 +477,13 @@ def compute_analytics(daily_files):
         n, delta = table.get(name, (0, None))
         return round(delta, 1) if n >= MIN_MATCHED else None
 
+    change_dates = {c["date"] for c in coverage_changes}
+    segments = same_product_segments(marks, change_dates)
+    # A coverage change inside the window would mix a changed product list into the rate.
+    comparable = sellout_ref_skus is not None and not any(d > sellout_ref_date for d in change_dates)
+    sellout = sellout_rates(sellout_ref_skus, latest_skus) if comparable else {}
+    sellout_all = sellout.get(None, (0, None))
+
     # Aggregate latest-day Brand & Department metrics
     brand_rows = defaultdict(lambda: {"prods": 0, "disc": 0, "disc_sum": 0.0, "prices": [], "skus": 0, "in_stock": 0})
     dept_rows = defaultdict(lambda: {"prods": 0, "disc": 0, "disc_sum": 0.0, "prices": [], "skus": 0, "in_stock": 0})
@@ -447,6 +533,7 @@ def compute_analytics(daily_files):
             "avg_discount_pct": avg_disc,
             "median_price_usd": round(statistics.median(b["prices"])),
             "in_stock_pct": in_st_pct,
+            "sellout_rate_7d_pct": sellout[brand][1] if sellout.get(brand, (0,))[0] >= MIN_MATCHED else None,
             "stockouts_7d": brand_stockouts_7d.get(brand, 0),
             "restocks_7d": brand_restocks_7d.get(brand, 0),
             "new_products_30d": brand_new_30d.get(brand, 0),
@@ -495,6 +582,14 @@ def compute_analytics(daily_files):
                 break
         return out
 
+    prices = [(v[3], v[4]) for v in latest_products.values()]
+    cuts_depth = [(1.0 - sp / fp) * 100.0 for fp, sp in prices if is_marked_down(fp, sp)]
+    sellout_leaders = sorted(
+        ({"brand": b, "sizes": n, "sellout_rate_pct": rate} for b, (n, rate) in sellout.items()
+         if b and n >= MIN_SELLOUT_SIZES), key=lambda x: (-x["sellout_rate_pct"], x["brand"]))[:8]
+    cut_leaders = [{"brand": b, "products_cut": n} for b, n in
+                   sorted(brand_price_cuts_7d.items(), key=lambda kv: (-kv[1], kv[0]))[:8]]
+
     last = series[-1]
     first = series[0]
     last_7 = [s for s in series if s["date"] > cutoff_7d and s["stockouts"] is not None]
@@ -522,6 +617,8 @@ def compute_analytics(daily_files):
         "price_hikes_7d": sum(s["price_hikes"] or 0 for s in last_7),
         "stockouts_7d": sum(s["stockouts"] or 0 for s in last_7),
         "restocks_7d": sum(s["restocks"] or 0 for s in last_7),
+        "sellout_rate_7d_pct": sellout_all[1],
+        "sellout_sizes_compared": sellout_all[0],
         "new_products_7d": sum(s["new_products"] or 0 for s in last_7),
         "brands_tracked": len(brand_rows),
         "missing_dates": missing_dates(dates),
@@ -531,6 +628,11 @@ def compute_analytics(daily_files):
 
     return {
         "summary": summary,
+        "same_product_markdown": segments,
+        "price_bands": banded(PRICE_BANDS, [fp for fp, _ in prices], [is_marked_down(*x) for x in prices]),
+        "discount_depth": banded(DEPTH_BANDS, cuts_depth),
+        "sellout_leaders_7d": sellout_leaders,
+        "price_cut_leaders_7d": cut_leaders,
         "daily_series": series,
         "departments": depts_out,
         "brands": brands_out,
@@ -558,6 +660,144 @@ def _shift_class(n, up=0.0):
     return "num lt-up" if n is not None and n > up else "num lt-down" if n is not None and n < 0 else "num muted"
 
 
+def _pct(n):
+    return "–" if n is None else f"{n:.1f}%"
+
+
+def _nice_date(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day} {d:%b}"
+
+
+def segment_text(seg):
+    a, b = seg["points"][0], seg["points"][-1]
+    move = "rose" if b["markdown_pct"] > a["markdown_pct"] else "fell" if b["markdown_pct"] < a["markdown_pct"] else "held"
+    return (f"{_nice_date(seg['start'])} to {_nice_date(seg['end'])}: across the same {_int(seg['products'])} products, the "
+            + (f"share on markdown {move} from {a['markdown_pct']:.1f}% to {b['markdown_pct']:.1f}%." if move != "held"
+               else f"share on markdown held at {b['markdown_pct']:.1f}%."))
+
+
+def week_points(payload):
+    """Plain sentences for the last seven days, each one read straight from the payload."""
+    s, out = payload["summary"], []
+    cuts = [b for b in payload["price_cut_leaders_7d"] if b["products_cut"]][:3]
+    if cuts:
+        names = ", ".join(f"{b['brand']} ({_int(b['products_cut'])})" for b in cuts)
+        out.append(("Price cuts", f"{_int(s['price_cuts_7d'])} price cuts of 2% or more in seven days, against "
+                                  f"{_int(s['price_hikes_7d'])} increases. Most cuts: {names}."))
+    sell = payload["sellout_leaders_7d"][:3]
+    if sell:
+        names = ", ".join(f"{b['brand']} ({b['sellout_rate_pct']:.1f}%)" for b in sell)
+        out.append(("Sell-out", f"{s['sellout_rate_7d_pct']:.1f}% of sizes in stock a week ago are now out of stock. "
+                                f"Fastest: {names}."))
+    segs = payload["same_product_markdown"]
+    if segs:
+        out.append(("Markdown trend", segment_text(segs[-1])))
+    bands = [b for b in payload["price_bands"] if b["products"] >= 100]
+    if bands:
+        hi, lo = max(bands, key=lambda b: b["share_pct"]), min(bands, key=lambda b: b["share_pct"])
+        out.append(("Price position", f"Products listed at {_lower_label(hi['label'])} are discounted most often "
+                                      f"({hi['share_pct']:.1f}%); {_lower_label(lo['label'])} least often "
+                                      f"({lo['share_pct']:.1f}%)."))
+    return out
+
+
+def _lower_label(label):
+    return label[0].lower() + label[1:]
+
+
+def same_product_svg(payload, width, height):
+    """The same-product markdown lines as a static SVG. Colours come from style.css classes."""
+    segs = payload["same_product_markdown"]
+    if not segs:
+        return '<p class="sample-status">Not enough comparable days yet.</p>'
+    day = dt.date.fromisoformat
+    first, last = day(segs[0]["start"]), day(segs[-1]["end"])
+    span = max(1, (last - first).days)
+    values = [p["markdown_pct"] for g in segs for p in g["points"]]
+    top = max(10, -(-int(max(values) + 1) // 10) * 10)
+    left, right, up, down = 44, 56, 14, 30
+    x = lambda d: left + (day(d) - first).days / span * (width - left - right)
+    y = lambda v: up + (1 - v / top) * (height - up - down)
+    label = " ".join(segment_text(g) for g in segs)
+    o = [f'<svg class="lt-svg" viewBox="0 0 {width} {height}" role="img" aria-label="{html_lib.escape(label)}">']
+    for t in range(0, top + 1, 10):
+        o.append(f'<line class="lt-grid" x1="{left}" x2="{width - right}" y1="{y(t):.1f}" y2="{y(t):.1f}"/>'
+                 f'<text class="lt-axis" x="{left - 8}" y="{y(t) + 4:.1f}" text-anchor="end">{t}%</text>')
+    for g in segs:
+        pts = [f"{x(p['date']):.1f},{y(p['markdown_pct']):.1f}" for p in g["points"]]
+        end = g["points"][-1]
+        o.append(f'<path class="lt-line" d="M {" L ".join(pts)}"/>'
+                 f'<circle class="lt-dot is-last" cx="{x(end["date"]):.1f}" cy="{y(end["markdown_pct"]):.1f}" r="4.5"/>'
+                 f'<text class="lt-value" x="{x(end["date"]) + (9 if g is segs[-1] else 0):.1f}" '
+                 f'y="{y(end["markdown_pct"]) + (4 if g is segs[-1] else -11):.1f}" '
+                 f'text-anchor="{"start" if g is segs[-1] else "middle"}">{end["markdown_pct"]:.1f}%</text>')
+    ticks = [segs[0]["start"], *(g["start"] for g in segs[1:]), segs[-1]["end"]]
+    for i, d in enumerate(ticks):
+        anchor = "start" if i == 0 else "end" if i == len(ticks) - 1 else "middle"
+        if 0 < i < len(ticks) - 1 and x(ticks[-1]) - x(d) < 90:
+            continue
+        o.append(f'<text class="lt-axis" x="{x(d):.1f}" y="{height - 8}" text-anchor="{anchor}">{_nice_date(d)}</text>')
+    step = (width - left - right) / span
+    for g in segs:
+        for p in g["points"]:
+            o.append(f'<rect class="lt-hit" x="{x(p["date"]) - step / 2:.1f}" y="{up}" width="{step:.1f}" '
+                     f'height="{height - up - down}"><title>{p["date"]}: {p["markdown_pct"]:.1f}% of the same '
+                     f'{_int(g["products"])} products on markdown</title></rect>')
+    o.append("</svg>")
+    return "".join(o)
+
+
+def bar_rows(rows, scale=100.0):
+    esc = html_lib.escape
+    return "".join(
+        f'<li><span class="label">{esc(n)}</span><span class="track"><span style="--pct: '
+        f'{min(100.0, 100.0 * v / scale if scale else 0):.1f}%"></span></span><span class="value">{v:.1f}%</span></li>'
+        for n, v in rows)
+
+
+def shared_blocks(payload, svg_size):
+    """HTML between `<!-- tracker:NAME:start -->` marks, on either page."""
+    esc = html_lib.escape
+    sell = payload["sellout_leaders_7d"]
+    top = max([b["sellout_rate_pct"] for b in sell], default=0)
+    return {
+        "chart": same_product_svg(payload, *svg_size),
+        "week": "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in week_points(payload)),
+        "sellout": bar_rows([(b["brand"], b["sellout_rate_pct"]) for b in sell], top)
+                   or '<li>Coverage changed inside the last seven days, so no rate is shown.</li>',
+        "sellout-top": bar_rows([(b["brand"], b["sellout_rate_pct"]) for b in sell[:4]], top)
+                       or '<li>Coverage changed this week, so no rate is shown.</li>',
+        "price-bands": bar_rows([(b["label"], b["share_pct"]) for b in payload["price_bands"]],
+                                max(b["share_pct"] for b in payload["price_bands"])),
+        "depth": bar_rows([(b["label"], b["share_pct"]) for b in payload["discount_depth"]],
+                          max(b["share_pct"] for b in payload["discount_depth"])),
+    }
+
+
+def fill_blocks(page, blocks, name):
+    """Replace every tracker block the page declares. A page without any block is a mistake."""
+    seen = 0
+
+    def put(m):
+        nonlocal seen
+        seen += 1
+        return m.group(1) + blocks[m.group(2)] + m.group(3)
+
+    page = re.sub(r"(<!-- tracker:([a-z-]+):start -->).*?(<!-- tracker:\2:end -->)", put, page, flags=re.S)
+    if not seen:
+        raise RuntimeError(f"{name}: no tracker block found")
+    return page
+
+
+def render_home(page: str, payload) -> str:
+    """index.html with its tracker figures and blocks taken from `payload`."""
+    page = fill_blocks(page, shared_blocks(payload, (470, 230)), "index.html")
+    for key, text in summary_texts(payload["summary"]).items():
+        page = re.sub(rf'(data-lt="{key}">)[^<]*(<)', lambda m: m.group(1) + html_lib.escape(text) + m.group(2), page)
+    return page
+
+
 def days_phrase(s):
     return f"{s['days_tracked']} {'daily files' if s['missing_dates'] else 'consecutive days'}"
 
@@ -577,6 +817,9 @@ def summary_texts(s):
         "stockouts-sub": f"vs {_int(s['restocks_7d'])} restocks · {_int(s['price_cuts_7d'])} price cuts",
         "brands-tracked": _int(s["brands_tracked"]),
         "qty-filled": f"{s['qty_filled_pct']:.1f}%",
+        "sellout-7d": _pct(s["sellout_rate_7d_pct"]),
+        "sellout-sub": (f"of {_int(s['sellout_sizes_compared'])} sizes in stock a week earlier"
+                        if s["sellout_rate_7d_pct"] is not None else "Not comparable this week: coverage changed"),
         "days-tracked": str(s["days_tracked"]),
     }
 
@@ -592,6 +835,7 @@ def render_page(page: str, payload) -> str:
         if not n:
             raise RuntimeError(f"luxury-tracker.html: nothing matches {pattern!r}")
 
+    page = fill_blocks(page, shared_blocks(payload, (960, 310)), "luxury-tracker.html")
     for key, text in summary_texts(s).items():
         sub(rf'(data-lt="{key}">)[^<]*(<)', esc(text))
     sub(r'(<meta name="description" content=")[^"]*(")',
@@ -600,11 +844,10 @@ def render_page(page: str, payload) -> str:
     sub(r'(<meta property="og:description" content=")[^"]*(")',
         f"{s['days_tracked']}-day daily price, markdown and stockout intelligence across "
         f"{_int(s['brands_tracked'])} luxury brands at Bergdorf Goodman.")
-    peak = max(payload["daily_series"], key=lambda d: d["price_cuts"] or 0)
-    sub(r'(id="trend-readout"[^>]*>)[^<]*(<)',
-        f"Latest ({s['latest_date']}): {s['latest_markdown_pct']:.2f}% of {_int(s['latest_products'])} products on "
-        f"markdown. Peak wave: {_int(peak['price_cuts'])} single-day price cuts on {peak['date']}.")
-    sub(r'(download>Download the )\d+(-day JSON series<)', str(s["days_tracked"]))
+    sub(r'(id="trend-readout"[^>]*>)[^<]*(<)', " ".join(
+        f"{_nice_date(g['start'])} to {_nice_date(g['end'])}: {g['points'][0]['markdown_pct']:.1f}% to "
+        f"{g['points'][-1]['markdown_pct']:.1f}% of the same {_int(g['products'])} products on markdown."
+        for g in payload["same_product_markdown"]))
 
     depts = payload["departments"]
     ranked = sorted((d for d in depts if d["products"] >= 500), key=lambda d: -d["markdown_pct"])
@@ -633,7 +876,7 @@ def render_page(page: str, payload) -> str:
     body("brands-tbody", [
         td(b["brand"], "lt-strong") + td(_int(b["products"]), "num") + td(f"{b['markdown_pct']:.1f}%")
         + td(_pp(b["markdown_delta_30d_pp"]), _shift_class(b["markdown_delta_30d_pp"], 5))
-        + td(cut(b["avg_discount_pct"]), "num") + td(_int(b["stockouts_7d"]), "num")
+        + td(cut(b["avg_discount_pct"]), "num") + td(_pct(b["sellout_rate_7d_pct"]), "num")
         + td(_int(b["new_products_30d"]), "num") + td(_usd(b["median_price_usd"]), "num")
         for b in sorted(payload["brands"], key=lambda b: (-b["markdown_pct"], -b["products"]))])
     body("moves-tbody", [
@@ -704,19 +947,21 @@ def main() -> int:
             f"7d cuts={s['price_cuts_7d']:,} stockouts={s['stockouts_7d']:,}"
         )
 
-    page_path = out_path.parent.parent / "luxury-tracker.html"
-    if page_path.exists():
-        page = page_path.read_text(encoding="utf-8")
-        new_page = render_page(page, payload)
-        if new_page != page:
-            page_path.write_text(new_page, encoding="utf-8")
-            print(f"luxury-tracker: wrote {page_path.name}")
+    pages = [(out_path.parent.parent / "luxury-tracker.html", render_page),
+             (out_path.parent.parent / "index.html", render_home)]
+    for page_path, render in pages:
+        if page_path.exists():
+            page = page_path.read_text(encoding="utf-8")
+            new_page = render(page, payload)
+            if new_page != page:
+                page_path.write_text(new_page, encoding="utf-8")
+                print(f"luxury-tracker: wrote {page_path.name}")
 
     if args.commit_push:
         repo = out_path.parent.parent
         # The JSON may be uncommitted, so the tree can be dirty: stash it around the rebase.
         subprocess.run(["git", "-C", str(repo), "pull", "--rebase", "--autostash", "origin", "main"], check=True)
-        tracked = [str(p.relative_to(repo)) for p in (out_path, page_path) if p.exists()]
+        tracked = [str(p.relative_to(repo)) for p in (out_path, *(x for x, _ in pages)) if p.exists()]
         subprocess.run(["git", "-C", str(repo), "add", *tracked], check=True)
         diff = subprocess.run(["git", "-C", str(repo), "diff", "--cached", "--quiet"])
         if diff.returncode != 0:

@@ -20,12 +20,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="style.css?v=20261207b">
+  <link rel="stylesheet" href="style.css?v=20261222a">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
   <!-- Analytics: Umami Cloud, cookieless (see privacy.html) -->
   <script async src="https://cloud.umami.is/script.js" data-website-id="15652ad1-786f-4ccc-8f8e-29c595f59129"></script>
-  <script defer src="script.js?v=20261207b"></script>
+  <script defer src="script.js?v=20261222a"></script>
   <!-- /site:assets -->
 </head>
 <body data-nav="about">
@@ -35,8 +35,8 @@
     <div class="container">
       <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="datasets/index.html" data-nav="datasets">Datasets</a>
         <a href="luxury-tracker.html" data-nav="tracker">Luxury tracker</a>
+        <a href="datasets/index.html" data-nav="datasets">Datasets</a>
         <a href="retail-report.html" data-nav="report">Monthly report</a>
         <a href="api.html" data-nav="api">API</a>
         <a href="about.html" data-nav="about" aria-current="page">About</a>
@@ -47,8 +47,8 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
       <div class="container">
         <ul>
-          <li><a href="datasets/index.html" data-nav="datasets">Datasets</a></li>
           <li><a href="luxury-tracker.html" data-nav="tracker">Luxury tracker</a></li>
+          <li><a href="datasets/index.html" data-nav="datasets">Datasets</a></li>
           <li><a href="retail-report.html" data-nav="report">Monthly report</a></li>
           <li><a href="api.html" data-nav="api">API</a></li>
           <li><a href="about.html" data-nav="about" aria-current="page">About</a></li>
@@ -69,13 +69,13 @@
     <div class="container">
       <header class="page-head">
         <h1>About HLP Data</h1>
-        <p class="updated">Last updated October 5, 2026</p>
+        <p class="updated">Last updated December 22, 2026</p>
       </header>
       <article class="prose">
     <section>
     <h2 id="who-operates-hlp-data">Who Operates HLP Data</h2>
     <p>
-    HLP Data is the trading name of an independent data business run by its owner. The website hlpdata.com and its shop are operated by:
+    HLP Data is run by one person, Lê Phước Hưng, a programmer in Ho Chi Minh City. He writes the crawlers, checks the files, builds the analytics and answers your email. HLP Data is a trading name, not a registered company, so you buy from an individual seller. The website hlpdata.com and its shop are operated by:
     </p>
     <p class="address">
     Lê Phước Hưng (trading as HLP Data)<br>
@@ -87,6 +87,7 @@
     <section>
     <h2 id="what-we-sell">What We Sell</h2>
     <ul>
+    <li><strong>US luxury daily tracker:</strong> prices, markdowns and stock by size at the Bergdorf Goodman US online store, one file a day since 22 October 2026, sold as history, daily feed, or feed with a weekly analytics report. See the <a href="luxury-tracker.html">live tracker</a>.</li>
     <li><strong>Dated dataset snapshots:</strong> structured files compiled from public web pages, each tied to the date it was collected. See the <a href="datasets/index.html">dataset catalog</a>.</li>
     <li><strong>Official-statistics data packs:</strong> ready-to-use files built from open official statistics, shipped with the source credits their licences require.</li>
     <li><strong>Custom data feeds on request:</strong> a scope, format and refresh schedule agreed in writing for your use case. See <a href="custom-data.html">Custom Data</a>.</li>
@@ -97,12 +98,23 @@
     </section>
 
     <section>
+    <h2 id="how-the-data-is-checked">How the Data Is Checked</h2>
+    <ul>
+    <li><strong>Dated and kept:</strong> each file carries its collection date and past files are kept.</li>
+    <li><strong>Coverage changes are written down:</strong> when a crawl starts to see more or fewer products, the page says so and trends are not joined across that date.</li>
+    <li><strong>Blanks stay blank:</strong> a value the website does not publish is left empty, never estimated.</li>
+    <li><strong>Known limits are published:</strong> for example, a size going out of stock is not reported as a sale.</li>
+    </ul>
+    </section>
+
+    <section>
     <h2 id="how-buying-works">How Buying Works</h2>
     <ul>
     <li><strong>Datasets:</strong> purchases go through Payhip&rsquo;s secure checkout (card or PayPal), and the download is available instantly after payment.</li>
     <li><strong>Monthly report:</strong> the <a href="retail-report.html">Portugal Retail Brand Report</a> is a subscription billed by PayPal. You can cancel at any time.</li>
+    <li><strong>Luxury daily feed and history:</strong> paid against a PayPal invoice, after you have checked the free sample.</li>
     <li><strong>Custom work:</strong> paid against a PayPal invoice after you accept the written quote.</li>
-    <li><strong>Invoices:</strong> available on request; email <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a> with your order details and billing information.</li>
+    <li><strong>Invoices:</strong> available on request; email <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a> with your order details and billing information. They are issued by an individual seller.</li>
     <li><strong>Refunds:</strong> handled as described in the <a href="terms.html">Terms</a>.</li>
     </ul>
     <p>
@@ -131,22 +143,23 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
-          <p>Commercial web datasets and official-statistics packs, shipped as dated CSV and Parquet snapshots with free samples and measured fill rates.</p>
+          <p>Daily retail price and stock data with the analytics built on its history, plus dated property, grocery and official-statistics datasets.</p>
           <a class="footer-mail" href="mailto:sales@hlpdata.com">sales@hlpdata.com</a>
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <div>
             <h3>Products</h3>
             <ul>
-              <li><a href="datasets/index.html">Dataset catalog</a></li>
               <li><a href="luxury-tracker.html">US luxury tracker</a></li>
+              <li><a href="luxury-tracker.html#plans">Daily feed and pricing</a></li>
+              <li><a href="datasets/index.html">Dataset catalog</a></li>
               <li><a href="retail-report.html">Monthly retail report</a></li>
               <li><a href="custom-data.html">Custom data feeds</a></li>
               <li><a href="api.html">API and S3 delivery</a></li>
             </ul>
           </div>
           <div>
-            <h3>Company</h3>
+            <h3>About</h3>
             <ul>
               <li><a href="about.html">About HLP Data</a></li>
               <li><a href="https://explore.hlpdata.com" target="_blank" rel="noopener">Sample explorer</a></li>
@@ -162,7 +175,7 @@
           </div>
         </nav>
       </div>
-      <p class="footer-operator">&copy; 2026 HLP Data. Operated by Lê Phước Hưng &middot; Ho Chi Minh City, Vietnam &middot; <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a></p>
+      <p class="footer-operator">&copy; 2026 HLP Data. Run by Lê Phước Hưng, independent data provider &middot; Ho Chi Minh City, Vietnam &middot; <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a></p>
     </div>
   </footer>
   <!-- /site:footer -->

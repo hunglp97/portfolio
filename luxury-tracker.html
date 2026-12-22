@@ -13,6 +13,33 @@
   <meta property="og:description" content="62-day daily price, markdown and stockout intelligence across 1,093 luxury brands at Bergdorf Goodman.">
   <meta property="og:image" content="https://hlpdata.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://hlpdata.com/luxury-tracker.html#dataset",
+  "name": "US Luxury Department Store Daily Tracker",
+  "description": "Daily price, markdown and stock data by size and colour from the Bergdorf Goodman US online store, one file per day since 22 October 2026, with aggregated analytics.",
+  "url": "https://hlpdata.com/luxury-tracker.html",
+  "license": "https://hlpdata.com/terms.html",
+  "creator": {
+    "@type": "Organization",
+    "@id": "https://hlpdata.com/#organization",
+    "name": "HLP Data",
+    "url": "https://hlpdata.com/"
+  },
+  "spatialCoverage": "United States",
+  "temporalCoverage": "2026-10-22/..",
+  "variableMeasured": ["full price", "selling price", "markdown share", "in-stock flag", "published stock level"],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://hlpdata.com/api/luxury-tracker.json"
+    }
+  ]
+}
+  </script>
   <!-- site:assets -->
   <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
@@ -21,12 +48,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="style.css?v=20261207b">
+  <link rel="stylesheet" href="style.css?v=20261222a">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
   <!-- Analytics: Umami Cloud, cookieless (see privacy.html) -->
   <script async src="https://cloud.umami.is/script.js" data-website-id="15652ad1-786f-4ccc-8f8e-29c595f59129"></script>
-  <script defer src="script.js?v=20261207b"></script>
+  <script defer src="script.js?v=20261222a"></script>
   <!-- /site:assets -->
   <script defer src="assets/luxury-tracker.js?v=20261220a"></script>
 </head>
@@ -37,8 +64,8 @@
     <div class="container">
       <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="datasets/index.html" data-nav="datasets">Datasets</a>
         <a href="luxury-tracker.html" data-nav="tracker" aria-current="page">Luxury tracker</a>
+        <a href="datasets/index.html" data-nav="datasets">Datasets</a>
         <a href="retail-report.html" data-nav="report">Monthly report</a>
         <a href="api.html" data-nav="api">API</a>
         <a href="about.html" data-nav="about">About</a>
@@ -49,8 +76,8 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
       <div class="container">
         <ul>
-          <li><a href="datasets/index.html" data-nav="datasets">Datasets</a></li>
           <li><a href="luxury-tracker.html" data-nav="tracker" aria-current="page">Luxury tracker</a></li>
+          <li><a href="datasets/index.html" data-nav="datasets">Datasets</a></li>
           <li><a href="retail-report.html" data-nav="report">Monthly report</a></li>
           <li><a href="api.html" data-nav="api">API</a></li>
           <li><a href="about.html" data-nav="about">About</a></li>
@@ -80,8 +107,8 @@
         <h1>US luxury markdown and inventory tracker</h1>
         <p class="lead">Daily price, discount depth and size-level availability tracking across <strong data-lt="latest-products">40,996</strong> active luxury products and <strong data-lt="latest-skus">197,152</strong> size-level SKUs. Built directly from <span data-lt="days-tracked">62</span> consecutive daily snapshots (<span data-lt="total-obs">7.54M</span> SKU-day observations).</p>
         <div class="lt-actions">
-          <a class="btn btn-primary btn-lg" href="custom-data.html">Request historical backfill or daily feed</a>
-          <a class="btn btn-secondary btn-lg" href="api/luxury-tracker.json" download>Download aggregated JSON</a>
+          <a class="btn btn-primary btn-lg" href="#plans">See feed and pricing</a>
+          <a class="btn btn-secondary btn-lg" href="downloads/us-luxury-daily-tracker-sample.xlsx" download>Download sample workbook</a>
         </div>
 
         <div class="metrics">
@@ -96,6 +123,11 @@
             <span class="sub">Mean cut across discounted products</span>
           </div>
           <div class="metric">
+            <span class="label">7-day sell-out rate</span>
+            <span class="value" data-lt="sellout-7d">4.0%</span>
+            <span class="sub" data-lt="sellout-sub">of 121,968 sizes in stock a week earlier</span>
+          </div>
+          <div class="metric">
             <span class="label">7-day size stockouts</span>
             <span class="value" data-lt="stockouts-7d">6,361</span>
             <span class="sub" data-lt="stockouts-sub">vs 4,225 restocks · 720 price cuts</span>
@@ -108,6 +140,11 @@
         </div>
       </header>
 
+      <section class="block" id="this-week" aria-labelledby="week-title">
+        <h2 id="week-title">What the last seven days show</h2>
+        <dl class="feature-list"><!-- tracker:week:start --><div><dt>Price cuts</dt><dd>720 price cuts of 2% or more in seven days, against 42 increases. Most cuts: Dries Van Noten (78), Akris punto (43), Veronica Beard (26).</dd></div><div><dt>Sell-out</dt><dd>4.0% of sizes in stock a week ago are now out of stock. Fastest: Konges Slojd (16.5%), Guest in Residence (14.1%), TWP (11.4%).</dd></div><div><dt>Markdown trend</dt><dd>14 Dec to 22 Dec: across the same 38,323 products, the share on markdown rose from 17.5% to 18.0%.</dd></div><div><dt>Price position</dt><dd>Products listed at $500 to $999 are discounted most often (25.5%); $5,000 and up least often (4.7%).</dd></div><!-- tracker:week:end --></dl>
+      </section>
+
       <section class="block" id="trend" aria-labelledby="trend-title">
         <div class="lt-section-bar">
           <div>
@@ -115,18 +152,41 @@
             <p class="block-desc">Full consecutive series from <span data-lt="date-range">2026-10-22 to 2026-12-22 (62 consecutive days)</span>.</p>
           </div>
           <div class="segmented" role="group" aria-label="Chart metric">
-            <button type="button" data-trend-mode="markdown" aria-pressed="true">Markdown %</button>
+            <button type="button" data-trend-mode="same" aria-pressed="true">Same products</button>
+            <button type="button" data-trend-mode="markdown" aria-pressed="false">Whole catalog</button>
             <button type="button" data-trend-mode="cuts" aria-pressed="false">Price cuts</button>
             <button type="button" data-trend-mode="stockouts" aria-pressed="false">Stockouts</button>
           </div>
         </div>
         <figure class="lt-chart-card">
-          <p class="lt-readout" id="trend-readout" aria-live="polite">Latest (2026-12-22): 18.05% of 40,996 products on markdown. Peak wave: 3,152 single-day price cuts on 2026-11-24.</p>
+          <p class="lt-readout" id="trend-readout" aria-live="polite">25 Oct to 12 Dec: 15.9% to 22.1% of the same 18,643 products on markdown. 14 Dec to 22 Dec: 17.5% to 18.0% of the same 38,323 products on markdown.</p>
           <div id="trend-svg-wrap" class="lt-svg-wrap">
-            <p class="sample-status">Interactive chart loads when JavaScript is enabled. <a href="api/luxury-tracker.json" download>Download the 62-day JSON series</a>.</p>
+            <!-- tracker:chart:start --><svg class="lt-svg" viewBox="0 0 960 310" role="img" aria-label="25 Oct to 12 Dec: across the same 18,643 products, the share on markdown rose from 15.9% to 22.1%. 14 Dec to 22 Dec: across the same 38,323 products, the share on markdown rose from 17.5% to 18.0%."><line class="lt-grid" x1="44" x2="904" y1="280.0" y2="280.0"/><text class="lt-axis" x="36" y="284.0" text-anchor="end">0%</text><line class="lt-grid" x1="44" x2="904" y1="191.3" y2="191.3"/><text class="lt-axis" x="36" y="195.3" text-anchor="end">10%</text><line class="lt-grid" x1="44" x2="904" y1="102.7" y2="102.7"/><text class="lt-axis" x="36" y="106.7" text-anchor="end">20%</text><line class="lt-grid" x1="44" x2="904" y1="14.0" y2="14.0"/><text class="lt-axis" x="36" y="18.0" text-anchor="end">30%</text><path class="lt-line" d="M 44.0,138.6 L 58.8,138.6 L 73.7,138.6 L 88.5,138.6 L 103.3,138.6 L 118.1,138.6 L 133.0,138.7 L 147.8,166.2 L 162.6,166.2 L 177.4,166.2 L 192.3,166.2 L 207.1,158.0 L 221.9,158.1 L 236.8,158.1 L 251.6,158.1 L 266.4,158.1 L 281.2,158.2 L 296.1,158.2 L 310.9,158.3 L 325.7,158.3 L 340.6,157.6 L 355.4,157.6 L 370.2,157.6 L 385.0,131.3 L 399.9,132.1 L 414.7,132.4 L 429.5,132.5 L 444.3,127.2 L 459.2,127.2 L 474.0,127.2 L 488.8,103.0 L 503.7,99.7 L 518.5,97.4 L 533.3,97.6 L 548.1,92.0 L 563.0,92.0 L 577.8,92.0 L 592.6,90.2 L 607.4,89.8 L 622.3,90.1 L 637.1,79.6 L 651.9,79.3 L 666.8,79.3 L 681.6,79.3 L 696.4,79.3 L 711.2,79.3 L 726.1,84.0 L 740.9,84.0 L 755.7,84.0"/><circle class="lt-dot is-last" cx="755.7" cy="84.0" r="4.5"/><text class="lt-value" x="755.7" y="73.0" text-anchor="middle">22.1%</text><path class="lt-line" d="M 785.4,125.0 L 800.2,121.4 L 815.0,121.5 L 829.9,121.4 L 844.7,119.9 L 859.5,119.9 L 874.3,119.9 L 889.2,119.9 L 904.0,120.0"/><circle class="lt-dot is-last" cx="904.0" cy="120.0" r="4.5"/><text class="lt-value" x="913.0" y="124.0" text-anchor="start">18.0%</text><text class="lt-axis" x="44.0" y="302" text-anchor="start">25 Oct</text><text class="lt-axis" x="785.4" y="302" text-anchor="middle">14 Dec</text><text class="lt-axis" x="904.0" y="302" text-anchor="end">22 Dec</text><rect class="lt-hit" x="36.6" y="14" width="14.8" height="266"><title>2026-10-25: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="51.4" y="14" width="14.8" height="266"><title>2026-10-26: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="66.2" y="14" width="14.8" height="266"><title>2026-10-27: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="81.1" y="14" width="14.8" height="266"><title>2026-10-28: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="95.9" y="14" width="14.8" height="266"><title>2026-10-29: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="110.7" y="14" width="14.8" height="266"><title>2026-10-30: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="125.6" y="14" width="14.8" height="266"><title>2026-10-31: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="140.4" y="14" width="14.8" height="266"><title>2026-11-01: 12.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="155.2" y="14" width="14.8" height="266"><title>2026-11-02: 12.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="170.0" y="14" width="14.8" height="266"><title>2026-11-03: 12.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="184.9" y="14" width="14.8" height="266"><title>2026-11-04: 12.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="199.7" y="14" width="14.8" height="266"><title>2026-11-05: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="214.5" y="14" width="14.8" height="266"><title>2026-11-06: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="229.3" y="14" width="14.8" height="266"><title>2026-11-07: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="244.2" y="14" width="14.8" height="266"><title>2026-11-08: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="259.0" y="14" width="14.8" height="266"><title>2026-11-09: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="273.8" y="14" width="14.8" height="266"><title>2026-11-10: 13.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="288.7" y="14" width="14.8" height="266"><title>2026-11-11: 13.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="303.5" y="14" width="14.8" height="266"><title>2026-11-12: 13.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="318.3" y="14" width="14.8" height="266"><title>2026-11-13: 13.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="333.1" y="14" width="14.8" height="266"><title>2026-11-14: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="348.0" y="14" width="14.8" height="266"><title>2026-11-15: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="362.8" y="14" width="14.8" height="266"><title>2026-11-16: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="377.6" y="14" width="14.8" height="266"><title>2026-11-17: 16.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="392.4" y="14" width="14.8" height="266"><title>2026-11-18: 16.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="407.3" y="14" width="14.8" height="266"><title>2026-11-19: 16.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="422.1" y="14" width="14.8" height="266"><title>2026-11-20: 16.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="436.9" y="14" width="14.8" height="266"><title>2026-11-21: 17.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="451.8" y="14" width="14.8" height="266"><title>2026-11-22: 17.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="466.6" y="14" width="14.8" height="266"><title>2026-11-23: 17.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="481.4" y="14" width="14.8" height="266"><title>2026-11-24: 20.0% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="496.2" y="14" width="14.8" height="266"><title>2026-11-25: 20.3% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="511.1" y="14" width="14.8" height="266"><title>2026-11-26: 20.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="525.9" y="14" width="14.8" height="266"><title>2026-11-27: 20.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="540.7" y="14" width="14.8" height="266"><title>2026-11-28: 21.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="555.6" y="14" width="14.8" height="266"><title>2026-11-29: 21.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="570.4" y="14" width="14.8" height="266"><title>2026-11-30: 21.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="585.2" y="14" width="14.8" height="266"><title>2026-12-01: 21.4% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="600.0" y="14" width="14.8" height="266"><title>2026-12-02: 21.4% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="614.9" y="14" width="14.8" height="266"><title>2026-12-03: 21.4% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="629.7" y="14" width="14.8" height="266"><title>2026-12-04: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="644.5" y="14" width="14.8" height="266"><title>2026-12-05: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="659.3" y="14" width="14.8" height="266"><title>2026-12-06: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="674.2" y="14" width="14.8" height="266"><title>2026-12-07: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="689.0" y="14" width="14.8" height="266"><title>2026-12-08: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="703.8" y="14" width="14.8" height="266"><title>2026-12-09: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="718.7" y="14" width="14.8" height="266"><title>2026-12-10: 22.1% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="733.5" y="14" width="14.8" height="266"><title>2026-12-11: 22.1% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="748.3" y="14" width="14.8" height="266"><title>2026-12-12: 22.1% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="778.0" y="14" width="14.8" height="266"><title>2026-12-14: 17.5% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="792.8" y="14" width="14.8" height="266"><title>2026-12-15: 17.9% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="807.6" y="14" width="14.8" height="266"><title>2026-12-16: 17.9% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="822.4" y="14" width="14.8" height="266"><title>2026-12-17: 17.9% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="837.3" y="14" width="14.8" height="266"><title>2026-12-18: 18.1% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="852.1" y="14" width="14.8" height="266"><title>2026-12-19: 18.1% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="866.9" y="14" width="14.8" height="266"><title>2026-12-20: 18.1% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="881.8" y="14" width="14.8" height="266"><title>2026-12-21: 18.1% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="896.6" y="14" width="14.8" height="266"><title>2026-12-22: 18.0% of the same 38,323 products on markdown</title></rect></svg><!-- tracker:chart:end -->
           </div>
-          <figcaption class="chart-source" id="trend-caption">Share of active Bergdorf Goodman products with selling price below original price.</figcaption>
+          <figcaption class="chart-source" id="trend-caption">Share on markdown among products listed on every day of each line. Coverage doubled on 13 December, so the two lines cover different products and are not joined.</figcaption>
         </figure>
+      </section>
+
+      <section class="block" id="patterns" aria-labelledby="patterns-title">
+        <h2 id="patterns-title">Who sells out, and where the discounts sit</h2>
+        <p class="block-desc">Sell-out compares the latest file with the one from seven days earlier. Discounts use the latest file.</p>
+        <div class="charts charts-3">
+          <figure class="chart">
+            <div class="chart-head"><div><h3>Fastest sell-out by brand</h3><p>Sizes in stock a week ago, now out of stock</p></div></div>
+            <ul class="bars"><!-- tracker:sellout:start --><li><span class="label">Konges Slojd</span><span class="track"><span style="--pct: 100.0%"></span></span><span class="value">16.5%</span></li><li><span class="label">Guest in Residence</span><span class="track"><span style="--pct: 85.5%"></span></span><span class="value">14.1%</span></li><li><span class="label">TWP</span><span class="track"><span style="--pct: 69.1%"></span></span><span class="value">11.4%</span></li><li><span class="label">Dries Van Noten</span><span class="track"><span style="--pct: 67.9%"></span></span><span class="value">11.2%</span></li><li><span class="label">Khaite</span><span class="track"><span style="--pct: 54.5%"></span></span><span class="value">9.0%</span></li><li><span class="label">Nili Lotan</span><span class="track"><span style="--pct: 52.1%"></span></span><span class="value">8.6%</span></li><li><span class="label">Molo</span><span class="track"><span style="--pct: 50.3%"></span></span><span class="value">8.3%</span></li><li><span class="label">Maison Margiela</span><span class="track"><span style="--pct: 48.5%"></span></span><span class="value">8.0%</span></li><!-- tracker:sellout:end --></ul>
+            <figcaption><p class="chart-source">Brands with 300 or more comparable sizes. Sizes no longer listed are left out.</p></figcaption>
+          </figure>
+          <figure class="chart">
+            <div class="chart-head"><div><h3>Markdown share by price</h3><p>Products on markdown in each full-price band</p></div></div>
+            <ul class="bars"><!-- tracker:price-bands:start --><li><span class="label">Under $250</span><span class="track"><span style="--pct: 32.9%"></span></span><span class="value">8.4%</span></li><li><span class="label">$250 to $499</span><span class="track"><span style="--pct: 91.4%"></span></span><span class="value">23.3%</span></li><li><span class="label">$500 to $999</span><span class="track"><span style="--pct: 100.0%"></span></span><span class="value">25.5%</span></li><li><span class="label">$1,000 to $2,499</span><span class="track"><span style="--pct: 88.6%"></span></span><span class="value">22.6%</span></li><li><span class="label">$2,500 to $4,999</span><span class="track"><span style="--pct: 54.9%"></span></span><span class="value">14.0%</span></li><li><span class="label">$5,000 and up</span><span class="track"><span style="--pct: 18.4%"></span></span><span class="value">4.7%</span></li><!-- tracker:price-bands:end --></ul>
+            <figcaption><p class="chart-source">Bands use the full price before any discount.</p></figcaption>
+          </figure>
+          <figure class="chart">
+            <div class="chart-head"><div><h3>How deep the discounts are</h3><p>Marked-down products by size of the cut</p></div></div>
+            <ul class="bars"><!-- tracker:depth:start --><li><span class="label">Under 20% off</span><span class="track"><span style="--pct: 0.5%"></span></span><span class="value">0.2%</span></li><li><span class="label">20 to 29% off</span><span class="track"><span style="--pct: 8.6%"></span></span><span class="value">3.4%</span></li><li><span class="label">30 to 39% off</span><span class="track"><span style="--pct: 60.6%"></span></span><span class="value">24.0%</span></li><li><span class="label">40 to 49% off</span><span class="track"><span style="--pct: 100.0%"></span></span><span class="value">39.6%</span></li><li><span class="label">50 to 59% off</span><span class="track"><span style="--pct: 35.6%"></span></span><span class="value">14.1%</span></li><li><span class="label">60% off or more</span><span class="track"><span style="--pct: 47.2%"></span></span><span class="value">18.7%</span></li><!-- tracker:depth:end --></ul>
+            <figcaption><p class="chart-source">Shares add up to 100% of marked-down products. Bars in each chart start at zero and scale to its largest value.</p></figcaption>
+          </figure>
+        </div>
       </section>
 
       <section class="block" id="departments" aria-labelledby="dept-title">
@@ -159,7 +219,7 @@
 
       <section class="block" id="brands" aria-labelledby="brands-title">
         <h2 id="brands-title">Top 25 luxury houses</h2>
-        <p class="block-desc">Houses with at least 80 active products on the latest run. Sort by 30-day markdown surge, stockout velocity or new arrivals.</p>
+        <p class="block-desc">Houses with at least 80 active products on the latest run. Sort by markdown, 30-day change, sell-out rate or new arrivals.</p>
         <div class="filters">
           <label class="search">
             <span class="visually-hidden">Filter luxury houses</span>
@@ -170,7 +230,7 @@
             <select id="brand-sort">
               <option value="markdown_pct">Highest markdown %</option>
               <option value="markdown_delta_30d_pp">Largest 30d markdown jump</option>
-              <option value="stockouts_7d">Most 7d stockouts</option>
+              <option value="sellout_rate_7d_pct">Highest 7d sell-out rate</option>
               <option value="new_products_30d">Most 30d new arrivals</option>
               <option value="avg_discount_pct">Deepest avg discount</option>
               <option value="median_price_usd">Highest median price</option>
@@ -188,37 +248,37 @@
                 <th scope="col">On markdown</th>
                 <th scope="col" class="num">30d shift</th>
                 <th scope="col" class="num">Avg cut</th>
-                <th scope="col" class="num">7d stockouts</th>
+                <th scope="col" class="num">7d sell-out</th>
                 <th scope="col" class="num">30d new</th>
                 <th scope="col" class="num">Median price</th>
               </tr>
             </thead>
             <tbody id="brands-tbody">
-              <tr><td class="lt-strong">Ulla Johnson</td><td class="num">276</td><td>46.4%</td><td class="num muted">0.0 pp</td><td class="num">50.9%</td><td class="num">69</td><td class="num">43</td><td class="num">$497</td></tr>
-              <tr><td class="lt-strong">FRAME</td><td class="num">316</td><td>46.2%</td><td class="num lt-down">-2.0 pp</td><td class="num">42.2%</td><td class="num">85</td><td class="num">85</td><td class="num">$288</td></tr>
-              <tr><td class="lt-strong">Vince</td><td class="num">332</td><td>45.2%</td><td class="num lt-up">+6.2 pp</td><td class="num">42.6%</td><td class="num">76</td><td class="num">64</td><td class="num">$279</td></tr>
-              <tr><td class="lt-strong">SIMKHAI</td><td class="num">304</td><td>39.5%</td><td class="num lt-up">+8.8 pp</td><td class="num">53.5%</td><td class="num">65</td><td class="num">65</td><td class="num">$395</td></tr>
-              <tr><td class="lt-strong">L&#x27;AGENCE</td><td class="num">289</td><td>38.4%</td><td class="num lt-down">-2.0 pp</td><td class="num">45.7%</td><td class="num">124</td><td class="num">69</td><td class="num">$285</td></tr>
-              <tr><td class="lt-strong">Manolo Blahnik</td><td class="num">319</td><td>35.1%</td><td class="num lt-up">+5.7 pp</td><td class="num">45.1%</td><td class="num">245</td><td class="num">30</td><td class="num">$975</td></tr>
-              <tr><td class="lt-strong">Valentino Garavani</td><td class="num">555</td><td>34.6%</td><td class="num muted">+1.1 pp</td><td class="num">46.1%</td><td class="num">201</td><td class="num">109</td><td class="num">$1,390</td></tr>
-              <tr><td class="lt-strong">Chloe</td><td class="num">406</td><td>30.8%</td><td class="num muted">+1.9 pp</td><td class="num">44.3%</td><td class="num">92</td><td class="num">73</td><td class="num">$1,302</td></tr>
-              <tr><td class="lt-strong">Akris</td><td class="num">340</td><td>29.4%</td><td class="num lt-up">+47.4 pp</td><td class="num">45.8%</td><td class="num">39</td><td class="num">29</td><td class="num">$2,005</td></tr>
-              <tr><td class="lt-strong">Giorgio Armani</td><td class="num">515</td><td>24.5%</td><td class="num muted">+0.8 pp</td><td class="num">40.5%</td><td class="num">45</td><td class="num">32</td><td class="num">$1,797</td></tr>
-              <tr><td class="lt-strong">Balenciaga</td><td class="num">301</td><td>22.3%</td><td class="num muted">+2.5 pp</td><td class="num">50.1%</td><td class="num">30</td><td class="num">54</td><td class="num">$1,490</td></tr>
-              <tr><td class="lt-strong">The Row</td><td class="num">332</td><td>21.7%</td><td class="num lt-up">+32.2 pp</td><td class="num">49.3%</td><td class="num">111</td><td class="num">68</td><td class="num">$1,275</td></tr>
-              <tr><td class="lt-strong">FERRAGAMO</td><td class="num">331</td><td>18.4%</td><td class="num lt-up">+16.1 pp</td><td class="num">38.6%</td><td class="num">104</td><td class="num">52</td><td class="num">$650</td></tr>
-              <tr><td class="lt-strong">LOEWE</td><td class="num">680</td><td>14.3%</td><td class="num lt-up">+15.4 pp</td><td class="num">36.5%</td><td class="num">58</td><td class="num">94</td><td class="num">$990</td></tr>
-              <tr><td class="lt-strong">ZEGNA</td><td class="num">335</td><td>13.4%</td><td class="num lt-up">+22.4 pp</td><td class="num">31.6%</td><td class="num">83</td><td class="num">25</td><td class="num">$950</td></tr>
-              <tr><td class="lt-strong">TOM FORD</td><td class="num">842</td><td>10.3%</td><td class="num muted">0.0 pp</td><td class="num">42.0%</td><td class="num">154</td><td class="num">137</td><td class="num">$595</td></tr>
-              <tr><td class="lt-strong">Brunello Cucinelli</td><td class="num">645</td><td>4.3%</td><td class="num muted">0.0 pp</td><td class="num">44.6%</td><td class="num">156</td><td class="num">46</td><td class="num">$2,000</td></tr>
-              <tr><td class="lt-strong">Saint Laurent</td><td class="num">500</td><td>1.4%</td><td class="num muted">+0.8 pp</td><td class="num">43.6%</td><td class="num">32</td><td class="num">95</td><td class="num">$1,450</td></tr>
-              <tr><td class="lt-strong">Christian Louboutin</td><td class="num">307</td><td>1.3%</td><td class="num muted">0.0 pp</td><td class="num">32.5%</td><td class="num">135</td><td class="num">53</td><td class="num">$1,090</td></tr>
-              <tr><td class="lt-strong">Prada</td><td class="num">895</td><td>0.4%</td><td class="num lt-down">-0.6 pp</td><td class="num">36.2%</td><td class="num">98</td><td class="num">44</td><td class="num">$2,150</td></tr>
-              <tr><td class="lt-strong">Moncler</td><td class="num">671</td><td>0.4%</td><td class="num muted">0.0 pp</td><td class="num">33.3%</td><td class="num">116</td><td class="num">74</td><td class="num">$870</td></tr>
-              <tr><td class="lt-strong">Sydney Evan</td><td class="num">566</td><td>0.0%</td><td class="num muted">0.0 pp</td><td class="num">–</td><td class="num">0</td><td class="num">15</td><td class="num">$1,620</td></tr>
-              <tr><td class="lt-strong">Bottega Veneta</td><td class="num">538</td><td>0.0%</td><td class="num muted">0.0 pp</td><td class="num">–</td><td class="num">51</td><td class="num">72</td><td class="num">$1,550</td></tr>
-              <tr><td class="lt-strong">L&#x27;Objet</td><td class="num">395</td><td>0.0%</td><td class="num muted">0.0 pp</td><td class="num">–</td><td class="num">0</td><td class="num">16</td><td class="num">$250</td></tr>
-              <tr><td class="lt-strong">Ginori 1735</td><td class="num">316</td><td>0.0%</td><td class="num muted">0.0 pp</td><td class="num">–</td><td class="num">0</td><td class="num">140</td><td class="num">$200</td></tr>
+              <tr><td class="lt-strong">Ulla Johnson</td><td class="num">276</td><td>46.4%</td><td class="num muted">0.0 pp</td><td class="num">50.9%</td><td class="num">3.8%</td><td class="num">43</td><td class="num">$497</td></tr>
+              <tr><td class="lt-strong">FRAME</td><td class="num">316</td><td>46.2%</td><td class="num lt-down">-2.0 pp</td><td class="num">42.2%</td><td class="num">4.3%</td><td class="num">85</td><td class="num">$288</td></tr>
+              <tr><td class="lt-strong">Vince</td><td class="num">332</td><td>45.2%</td><td class="num lt-up">+6.2 pp</td><td class="num">42.6%</td><td class="num">3.3%</td><td class="num">64</td><td class="num">$279</td></tr>
+              <tr><td class="lt-strong">SIMKHAI</td><td class="num">304</td><td>39.5%</td><td class="num lt-up">+8.8 pp</td><td class="num">53.5%</td><td class="num">3.6%</td><td class="num">65</td><td class="num">$395</td></tr>
+              <tr><td class="lt-strong">L&#x27;AGENCE</td><td class="num">289</td><td>38.4%</td><td class="num lt-down">-2.0 pp</td><td class="num">45.7%</td><td class="num">6.8%</td><td class="num">69</td><td class="num">$285</td></tr>
+              <tr><td class="lt-strong">Manolo Blahnik</td><td class="num">319</td><td>35.1%</td><td class="num lt-up">+5.7 pp</td><td class="num">45.1%</td><td class="num">5.7%</td><td class="num">30</td><td class="num">$975</td></tr>
+              <tr><td class="lt-strong">Valentino Garavani</td><td class="num">555</td><td>34.6%</td><td class="num muted">+1.1 pp</td><td class="num">46.1%</td><td class="num">6.1%</td><td class="num">109</td><td class="num">$1,390</td></tr>
+              <tr><td class="lt-strong">Chloe</td><td class="num">406</td><td>30.8%</td><td class="num muted">+1.9 pp</td><td class="num">44.3%</td><td class="num">5.9%</td><td class="num">73</td><td class="num">$1,302</td></tr>
+              <tr><td class="lt-strong">Akris</td><td class="num">340</td><td>29.4%</td><td class="num lt-up">+47.4 pp</td><td class="num">45.8%</td><td class="num">2.7%</td><td class="num">29</td><td class="num">$2,005</td></tr>
+              <tr><td class="lt-strong">Giorgio Armani</td><td class="num">515</td><td>24.5%</td><td class="num muted">+0.8 pp</td><td class="num">40.5%</td><td class="num">2.2%</td><td class="num">32</td><td class="num">$1,797</td></tr>
+              <tr><td class="lt-strong">Balenciaga</td><td class="num">301</td><td>22.3%</td><td class="num muted">+2.5 pp</td><td class="num">50.1%</td><td class="num">3.3%</td><td class="num">54</td><td class="num">$1,490</td></tr>
+              <tr><td class="lt-strong">The Row</td><td class="num">332</td><td>21.7%</td><td class="num lt-up">+32.2 pp</td><td class="num">49.3%</td><td class="num">7.2%</td><td class="num">68</td><td class="num">$1,275</td></tr>
+              <tr><td class="lt-strong">FERRAGAMO</td><td class="num">331</td><td>18.4%</td><td class="num lt-up">+16.1 pp</td><td class="num">38.6%</td><td class="num">5.8%</td><td class="num">52</td><td class="num">$650</td></tr>
+              <tr><td class="lt-strong">LOEWE</td><td class="num">680</td><td>14.3%</td><td class="num lt-up">+15.4 pp</td><td class="num">36.5%</td><td class="num">2.9%</td><td class="num">94</td><td class="num">$990</td></tr>
+              <tr><td class="lt-strong">ZEGNA</td><td class="num">335</td><td>13.4%</td><td class="num lt-up">+22.4 pp</td><td class="num">31.6%</td><td class="num">6.2%</td><td class="num">25</td><td class="num">$950</td></tr>
+              <tr><td class="lt-strong">TOM FORD</td><td class="num">842</td><td>10.3%</td><td class="num muted">0.0 pp</td><td class="num">42.0%</td><td class="num">5.6%</td><td class="num">137</td><td class="num">$595</td></tr>
+              <tr><td class="lt-strong">Brunello Cucinelli</td><td class="num">645</td><td>4.3%</td><td class="num muted">0.0 pp</td><td class="num">44.6%</td><td class="num">4.2%</td><td class="num">46</td><td class="num">$2,000</td></tr>
+              <tr><td class="lt-strong">Saint Laurent</td><td class="num">500</td><td>1.4%</td><td class="num muted">+0.8 pp</td><td class="num">43.6%</td><td class="num">2.6%</td><td class="num">95</td><td class="num">$1,450</td></tr>
+              <tr><td class="lt-strong">Christian Louboutin</td><td class="num">307</td><td>1.3%</td><td class="num muted">0.0 pp</td><td class="num">32.5%</td><td class="num">3.6%</td><td class="num">53</td><td class="num">$1,090</td></tr>
+              <tr><td class="lt-strong">Prada</td><td class="num">895</td><td>0.4%</td><td class="num lt-down">-0.6 pp</td><td class="num">36.2%</td><td class="num">2.3%</td><td class="num">44</td><td class="num">$2,150</td></tr>
+              <tr><td class="lt-strong">Moncler</td><td class="num">671</td><td>0.4%</td><td class="num muted">0.0 pp</td><td class="num">33.3%</td><td class="num">3.8%</td><td class="num">74</td><td class="num">$870</td></tr>
+              <tr><td class="lt-strong">Sydney Evan</td><td class="num">566</td><td>0.0%</td><td class="num muted">0.0 pp</td><td class="num">–</td><td class="num">0.0%</td><td class="num">15</td><td class="num">$1,620</td></tr>
+              <tr><td class="lt-strong">Bottega Veneta</td><td class="num">538</td><td>0.0%</td><td class="num muted">0.0 pp</td><td class="num">–</td><td class="num">2.8%</td><td class="num">72</td><td class="num">$1,550</td></tr>
+              <tr><td class="lt-strong">L&#x27;Objet</td><td class="num">395</td><td>0.0%</td><td class="num muted">0.0 pp</td><td class="num">–</td><td class="num">0.0%</td><td class="num">16</td><td class="num">$250</td></tr>
+              <tr><td class="lt-strong">Ginori 1735</td><td class="num">316</td><td>0.0%</td><td class="num muted">0.0 pp</td><td class="num">–</td><td class="num">0.0%</td><td class="num">140</td><td class="num">$200</td></tr>
             </tbody>
           </table>
         </div>
@@ -266,17 +326,30 @@
         </div>
       </section>
 
-      <section class="block" aria-labelledby="buy-feed-title">
-        <div class="cta-band">
-          <div>
-            <h2 id="buy-feed-title">Need the full SKU-level archive or daily monitoring?</h2>
-            <p>We deliver the complete daily size-level history (CSV, Parquet or Amazon S3 push) and build custom daily change trackers for luxury, fashion and retail domains on request.</p>
-          </div>
-          <div class="actions">
-            <a class="btn btn-inverse btn-lg" href="custom-data.html">Request custom monitoring</a>
-            <a class="btn btn-secondary btn-lg" href="mailto:sales@hlpdata.com?subject=Luxury%20time-series%20archive%20inquiry">Email sales@hlpdata.com</a>
-          </div>
-        </div>
+      <section class="block" id="plans" aria-labelledby="plans-title">
+        <h2 id="plans-title">Get the full files</h2>
+        <p class="block-desc">This page shows totals only. The files carry every size and colour. Prices in US dollars, paid by PayPal invoice.</p>
+        <ul class="plans">
+          <li>
+            <h3>History file</h3>
+            <p class="price"><span class="amount">$290</span><span class="unit">one payment</span></p>
+            <p>Every daily file from 22 October 2026 to the day you order, one row per size and colour.</p>
+            <a class="btn btn-secondary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20history%20file">Ask for the history</a>
+          </li>
+          <li>
+            <h3>Daily feed</h3>
+            <p class="price"><span class="amount">$250</span><span class="unit">per month</span></p>
+            <p>A new full file every day as CSV or Parquet, pushed to your Amazon S3 bucket.</p>
+            <a class="btn btn-secondary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20daily%20feed">Ask for the daily feed</a>
+          </li>
+          <li class="is-main">
+            <h3>Daily feed and weekly report</h3>
+            <p class="price"><span class="amount">$450</span><span class="unit">per month</span></p>
+            <p>The daily feed plus a weekly analytics report: markdowns, price cuts, sell-outs and restocks by brand.</p>
+            <a class="btn btn-primary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20feed%20and%20weekly%20report">Ask for feed and report</a>
+          </li>
+        </ul>
+        <p class="plans-links"><a href="downloads/us-luxury-daily-tracker-sample.xlsx" download>Sample workbook (XLSX)</a> <a href="downloads/us-luxury-daily-tracker-data-dictionary.pdf">Data dictionary (PDF)</a> <a href="downloads/us-luxury-holiday-markdowns-2026.pdf">Holiday markdown study (PDF)</a> <a href="api/luxury-tracker.json" download>Totals on this page (JSON)</a> <a href="custom-data.html">Another retailer</a></p>
       </section>
 
       <section class="block lt-methodology" id="methodology" aria-labelledby="method-title">
@@ -285,9 +358,11 @@
         <ul class="limits">
           <li><span><strong>Source and grain.</strong> Computed from consecutive daily full-catalog snapshots of bergdorfgoodman.com: one row per visible product size and color, with original price, current selling price, availability flag and exact integer stock level where published.</span></li>
           <li><span><strong>Stockout velocity is not checkout volume.</strong> A stockout counts a size-level SKU moving from <code>in_stock = 1</code> on day T-1 to <code>in_stock = 0</code> on day T. It captures observable shelf depletion, not confirmed retail revenue or store-floor sales.</span></li>
+          <li><span><strong>Sell-out rate.</strong> Of the sizes in stock seven days ago and still listed today, the share that is now out of stock. No rate is shown when coverage changed inside those seven days.</span></li>
+          <li><span><strong>Same-product line.</strong> It counts only products listed on every day of the line, so new arrivals cannot move it. The set shrinks a little as products leave, which can revise earlier points slightly.</span></li>
           <li><span><strong>Drop-ship items omit integer quantity.</strong> On the latest run, <span data-lt="qty-filled">96.7%</span> of size-level rows report an integer quantity. Vendor drop-ship products are marked available (<code>in_stock = 1</code>) with blank quantity rather than invented numbers.</span></li>
-          <li><span><strong>Coverage widened in December 2026.</strong> From 13 December the crawl reads every category listing as well as the store's sitemap, which about doubled the products covered. The catalog-wide markdown share before and after that date is not like for like, so 30-day shifts use only products on sale on both days, and days when coverage changed carry no new-product count.</span></li>
-          <li><span><strong>Independence.</strong> HLP Data collects public product pages only and has no affiliation with Bergdorf Goodman or any listed designer house.</span></li>
+          <li><span><strong>Coverage widened in December 2026.</strong> From 13 December the crawl reads every category listing as well as the store's sitemap, which about doubled the products covered. The catalog-wide markdown share before and after that date is not like for like, so 30-day shifts use only products on sale on both days, and days when coverage changed carry no new-product count. About 4,000 products from the earlier list are not in the later files, and some of them may still be on sale.</span></li>
+          <li><span><strong>Independence.</strong> HLP Data is run by an individual, collects public product pages only and has no affiliation with Bergdorf Goodman or any listed designer house.</span></li>
         </ul>
       </section>
     </div>
@@ -299,22 +374,23 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
-          <p>Commercial web datasets and official-statistics packs, shipped as dated CSV and Parquet snapshots with free samples and measured fill rates.</p>
+          <p>Daily retail price and stock data with the analytics built on its history, plus dated property, grocery and official-statistics datasets.</p>
           <a class="footer-mail" href="mailto:sales@hlpdata.com">sales@hlpdata.com</a>
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <div>
             <h3>Products</h3>
             <ul>
-              <li><a href="datasets/index.html">Dataset catalog</a></li>
               <li><a href="luxury-tracker.html">US luxury tracker</a></li>
+              <li><a href="luxury-tracker.html#plans">Daily feed and pricing</a></li>
+              <li><a href="datasets/index.html">Dataset catalog</a></li>
               <li><a href="retail-report.html">Monthly retail report</a></li>
               <li><a href="custom-data.html">Custom data feeds</a></li>
               <li><a href="api.html">API and S3 delivery</a></li>
             </ul>
           </div>
           <div>
-            <h3>Company</h3>
+            <h3>About</h3>
             <ul>
               <li><a href="about.html">About HLP Data</a></li>
               <li><a href="https://explore.hlpdata.com" target="_blank" rel="noopener">Sample explorer</a></li>
@@ -330,7 +406,7 @@
           </div>
         </nav>
       </div>
-      <p class="footer-operator">&copy; 2026 HLP Data. Operated by Lê Phước Hưng &middot; Ho Chi Minh City, Vietnam &middot; <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a></p>
+      <p class="footer-operator">&copy; 2026 HLP Data. Run by Lê Phước Hưng, independent data provider &middot; Ho Chi Minh City, Vietnam &middot; <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a></p>
     </div>
   </footer>
   <!-- /site:footer -->

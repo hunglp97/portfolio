@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HLP Data: commercial web datasets for property and retail teams</title>
-  <meta name="description" content="Dated CSV and Parquet datasets across European real estate, supermarket retail and Portuguese official statistics. Open a free sample and inspect measured fill rates before buying.">
+  <title>HLP Data: daily luxury retail prices, markdowns and stock</title>
+  <meta name="description" content="Daily price, markdown and stock data for US luxury retail by size and colour, with the analytics already built. Free sample workbook. Dated property and grocery datasets also available.">
   <link rel="canonical" href="https://hlpdata.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hlpdata.com/">
   <meta property="og:site_name" content="HLP Data">
-  <meta property="og:title" content="HLP Data: commercial web datasets for property and retail teams">
-  <meta property="og:description" content="Dated CSV and Parquet snapshots starting at $4.90. Open a free sample and inspect measured fill rates before you pay.">
+  <meta property="og:title" content="HLP Data: daily luxury retail prices, markdowns and stock">
+  <meta property="og:description" content="Daily price, markdown and stock data for US luxury retail by size and colour, with the analytics already built. Free sample workbook. Dated property and grocery datasets also available.">
   <meta property="og:image" content="https://hlpdata.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,6 +26,10 @@
       "url": "https://hlpdata.com/",
       "logo": "https://hlpdata.com/logo.png",
       "email": "sales@hlpdata.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Lê Phước Hưng"
+      },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Gate 5, Etown, 24 Ap Bac Street, Ward 13",
@@ -43,7 +47,7 @@
           "Portuguese"
         ]
       },
-      "description": "Structured web datasets sold as one-off snapshots with free samples, plus custom data feeds with recurring refresh on request."
+      "description": "Daily retail price and stock data with analytics built on its history, plus dated property, grocery and official-statistics datasets. Run by an independent data provider."
     },
     {
       "@type": "WebSite",
@@ -51,6 +55,15 @@
       "url": "https://hlpdata.com/",
       "name": "HLP Data",
       "publisher": {
+        "@id": "https://hlpdata.com/#organization"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://hlpdata.com/luxury-tracker.html#dataset",
+      "name": "US Luxury Department Store Daily Tracker",
+      "url": "https://hlpdata.com/luxury-tracker.html",
+      "creator": {
         "@id": "https://hlpdata.com/#organization"
       }
     },
@@ -178,12 +191,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="style.css?v=20261207b">
+  <link rel="stylesheet" href="style.css?v=20261222a">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
   <!-- Analytics: Umami Cloud, cookieless (see privacy.html) -->
   <script async src="https://cloud.umami.is/script.js" data-website-id="15652ad1-786f-4ccc-8f8e-29c595f59129"></script>
-  <script defer src="script.js?v=20261207b"></script>
+  <script defer src="script.js?v=20261222a"></script>
   <!-- /site:assets -->
   <!-- Payhip embed: opens checkout on this page when payhip.js loads; the link still works without it -->
   <script defer src="https://payhip.com/payhip.js"></script>
@@ -195,8 +208,8 @@
     <div class="container">
       <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="datasets/index.html" data-nav="datasets">Datasets</a>
         <a href="luxury-tracker.html" data-nav="tracker">Luxury tracker</a>
+        <a href="datasets/index.html" data-nav="datasets">Datasets</a>
         <a href="retail-report.html" data-nav="report">Monthly report</a>
         <a href="api.html" data-nav="api">API</a>
         <a href="about.html" data-nav="about">About</a>
@@ -207,8 +220,8 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
       <div class="container">
         <ul>
-          <li><a href="datasets/index.html" data-nav="datasets">Datasets</a></li>
           <li><a href="luxury-tracker.html" data-nav="tracker">Luxury tracker</a></li>
+          <li><a href="datasets/index.html" data-nav="datasets">Datasets</a></li>
           <li><a href="retail-report.html" data-nav="report">Monthly report</a></li>
           <li><a href="api.html" data-nav="api">API</a></li>
           <li><a href="about.html" data-nav="about">About</a></li>
@@ -224,11 +237,93 @@
       <div class="container">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <h1 id="hero-title">Commercial web datasets for property and retail teams</h1>
-            <p class="lead">Dated CSV and Parquet snapshots across Europe and Brazil, starting at $4.90. Open a free sample and check measured column fill rates before you pay.</p>
+            <h1 id="hero-title">See luxury markdowns and sell-outs, daily</h1>
+            <p class="lead">Prices and stock by size and colour at Bergdorf Goodman&rsquo;s US online store, recorded once a day since October. Take the raw files, the finished analytics, or both.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary btn-lg" href="#datasets">Browse the 13 datasets</a>
-              <a class="btn btn-secondary btn-lg" href="samples/idealista_real_estate_sample.csv" download>Download free sample</a>
+              <a class="btn btn-primary btn-lg" href="luxury-tracker.html">Open the live tracker</a>
+              <a class="btn btn-secondary btn-lg" href="downloads/us-luxury-daily-tracker-sample.xlsx" download>Download sample workbook</a>
+            </div>
+            <dl class="hero-facts">
+              <div><dt>products in the latest file</dt><dd data-lt="latest-products">40,996</dd></div>
+              <div><dt>sizes and colours</dt><dd data-lt="latest-skus">197,152</dd></div>
+              <div><dt>days of history</dt><dd data-lt="days-tracked">62</dd></div>
+            </dl>
+          </div>
+
+          <div class="hero-stage">
+            <div class="inspector-window">
+              <div class="inspector-bar">
+                <span class="inspector-file">Products on markdown</span>
+                <span data-lt="latest-date">2026-12-22</span>
+              </div>
+              <div class="home-chart">
+                <!-- tracker:chart:start --><svg class="lt-svg" viewBox="0 0 470 230" role="img" aria-label="25 Oct to 12 Dec: across the same 18,643 products, the share on markdown rose from 15.9% to 22.1%. 14 Dec to 22 Dec: across the same 38,323 products, the share on markdown rose from 17.5% to 18.0%."><line class="lt-grid" x1="44" x2="414" y1="200.0" y2="200.0"/><text class="lt-axis" x="36" y="204.0" text-anchor="end">0%</text><line class="lt-grid" x1="44" x2="414" y1="138.0" y2="138.0"/><text class="lt-axis" x="36" y="142.0" text-anchor="end">10%</text><line class="lt-grid" x1="44" x2="414" y1="76.0" y2="76.0"/><text class="lt-axis" x="36" y="80.0" text-anchor="end">20%</text><line class="lt-grid" x1="44" x2="414" y1="14.0" y2="14.0"/><text class="lt-axis" x="36" y="18.0" text-anchor="end">30%</text><path class="lt-line" d="M 44.0,101.1 L 50.4,101.1 L 56.8,101.1 L 63.1,101.1 L 69.5,101.1 L 75.9,101.1 L 82.3,101.2 L 88.7,120.5 L 95.0,120.5 L 101.4,120.5 L 107.8,120.5 L 114.2,114.7 L 120.6,114.8 L 126.9,114.8 L 133.3,114.8 L 139.7,114.8 L 146.1,114.8 L 152.4,114.8 L 158.8,114.9 L 165.2,114.9 L 171.6,114.4 L 178.0,114.4 L 184.3,114.4 L 190.7,96.0 L 197.1,96.6 L 203.5,96.8 L 209.9,96.9 L 216.2,93.2 L 222.6,93.2 L 229.0,93.2 L 235.4,76.2 L 241.8,74.0 L 248.1,72.3 L 254.5,72.5 L 260.9,68.6 L 267.3,68.6 L 273.7,68.6 L 280.0,67.3 L 286.4,67.0 L 292.8,67.2 L 299.2,59.9 L 305.6,59.7 L 311.9,59.7 L 318.3,59.7 L 324.7,59.7 L 331.1,59.7 L 337.4,63.0 L 343.8,62.9 L 350.2,63.0"/><circle class="lt-dot is-last" cx="350.2" cy="63.0" r="4.5"/><text class="lt-value" x="350.2" y="52.0" text-anchor="middle">22.1%</text><path class="lt-line" d="M 363.0,91.6 L 369.3,89.1 L 375.7,89.1 L 382.1,89.1 L 388.5,88.0 L 394.9,88.0 L 401.2,88.0 L 407.6,88.0 L 414.0,88.2"/><circle class="lt-dot is-last" cx="414.0" cy="88.2" r="4.5"/><text class="lt-value" x="423.0" y="92.2" text-anchor="start">18.0%</text><text class="lt-axis" x="44.0" y="222" text-anchor="start">25 Oct</text><text class="lt-axis" x="414.0" y="222" text-anchor="end">22 Dec</text><rect class="lt-hit" x="40.8" y="14" width="6.4" height="186"><title>2026-10-25: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="47.2" y="14" width="6.4" height="186"><title>2026-10-26: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="53.6" y="14" width="6.4" height="186"><title>2026-10-27: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="59.9" y="14" width="6.4" height="186"><title>2026-10-28: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="66.3" y="14" width="6.4" height="186"><title>2026-10-29: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="72.7" y="14" width="6.4" height="186"><title>2026-10-30: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="79.1" y="14" width="6.4" height="186"><title>2026-10-31: 15.9% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="85.5" y="14" width="6.4" height="186"><title>2026-11-01: 12.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="91.8" y="14" width="6.4" height="186"><title>2026-11-02: 12.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="98.2" y="14" width="6.4" height="186"><title>2026-11-03: 12.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="104.6" y="14" width="6.4" height="186"><title>2026-11-04: 12.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="111.0" y="14" width="6.4" height="186"><title>2026-11-05: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="117.4" y="14" width="6.4" height="186"><title>2026-11-06: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="123.7" y="14" width="6.4" height="186"><title>2026-11-07: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="130.1" y="14" width="6.4" height="186"><title>2026-11-08: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="136.5" y="14" width="6.4" height="186"><title>2026-11-09: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="142.9" y="14" width="6.4" height="186"><title>2026-11-10: 13.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="149.3" y="14" width="6.4" height="186"><title>2026-11-11: 13.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="155.6" y="14" width="6.4" height="186"><title>2026-11-12: 13.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="162.0" y="14" width="6.4" height="186"><title>2026-11-13: 13.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="168.4" y="14" width="6.4" height="186"><title>2026-11-14: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="174.8" y="14" width="6.4" height="186"><title>2026-11-15: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="181.2" y="14" width="6.4" height="186"><title>2026-11-16: 13.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="187.5" y="14" width="6.4" height="186"><title>2026-11-17: 16.8% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="193.9" y="14" width="6.4" height="186"><title>2026-11-18: 16.7% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="200.3" y="14" width="6.4" height="186"><title>2026-11-19: 16.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="206.7" y="14" width="6.4" height="186"><title>2026-11-20: 16.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="213.1" y="14" width="6.4" height="186"><title>2026-11-21: 17.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="219.4" y="14" width="6.4" height="186"><title>2026-11-22: 17.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="225.8" y="14" width="6.4" height="186"><title>2026-11-23: 17.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="232.2" y="14" width="6.4" height="186"><title>2026-11-24: 20.0% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="238.6" y="14" width="6.4" height="186"><title>2026-11-25: 20.3% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="244.9" y="14" width="6.4" height="186"><title>2026-11-26: 20.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="251.3" y="14" width="6.4" height="186"><title>2026-11-27: 20.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="257.7" y="14" width="6.4" height="186"><title>2026-11-28: 21.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="264.1" y="14" width="6.4" height="186"><title>2026-11-29: 21.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="270.5" y="14" width="6.4" height="186"><title>2026-11-30: 21.2% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="276.8" y="14" width="6.4" height="186"><title>2026-12-01: 21.4% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="283.2" y="14" width="6.4" height="186"><title>2026-12-02: 21.4% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="289.6" y="14" width="6.4" height="186"><title>2026-12-03: 21.4% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="296.0" y="14" width="6.4" height="186"><title>2026-12-04: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="302.4" y="14" width="6.4" height="186"><title>2026-12-05: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="308.7" y="14" width="6.4" height="186"><title>2026-12-06: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="315.1" y="14" width="6.4" height="186"><title>2026-12-07: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="321.5" y="14" width="6.4" height="186"><title>2026-12-08: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="327.9" y="14" width="6.4" height="186"><title>2026-12-09: 22.6% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="334.3" y="14" width="6.4" height="186"><title>2026-12-10: 22.1% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="340.6" y="14" width="6.4" height="186"><title>2026-12-11: 22.1% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="347.0" y="14" width="6.4" height="186"><title>2026-12-12: 22.1% of the same 18,643 products on markdown</title></rect><rect class="lt-hit" x="359.8" y="14" width="6.4" height="186"><title>2026-12-14: 17.5% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="366.2" y="14" width="6.4" height="186"><title>2026-12-15: 17.9% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="372.5" y="14" width="6.4" height="186"><title>2026-12-16: 17.9% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="378.9" y="14" width="6.4" height="186"><title>2026-12-17: 17.9% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="385.3" y="14" width="6.4" height="186"><title>2026-12-18: 18.1% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="391.7" y="14" width="6.4" height="186"><title>2026-12-19: 18.1% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="398.1" y="14" width="6.4" height="186"><title>2026-12-20: 18.1% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="404.4" y="14" width="6.4" height="186"><title>2026-12-21: 18.1% of the same 38,323 products on markdown</title></rect><rect class="lt-hit" x="410.8" y="14" width="6.4" height="186"><title>2026-12-22: 18.0% of the same 38,323 products on markdown</title></rect></svg><!-- tracker:chart:end -->
+                <p class="chart-source">Same products on every day of each line. The gap on 13 December is where coverage doubled, so the two lines are not joined.</p>
+              </div>
+              <div class="home-sellout">
+                <h2>Fastest sell-out, last 7 days</h2>
+                <ul class="bars"><!-- tracker:sellout-top:start --><li><span class="label">Konges Slojd</span><span class="track"><span style="--pct: 100.0%"></span></span><span class="value">16.5%</span></li><li><span class="label">Guest in Residence</span><span class="track"><span style="--pct: 85.5%"></span></span><span class="value">14.1%</span></li><li><span class="label">TWP</span><span class="track"><span style="--pct: 69.1%"></span></span><span class="value">11.4%</span></li><li><span class="label">Dries Van Noten</span><span class="track"><span style="--pct: 67.9%"></span></span><span class="value">11.2%</span></li><!-- tracker:sellout-top:end --></ul>
+                <p class="chart-source">Share of sizes in stock a week ago that are now out of stock.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="section section-surface" id="this-week" aria-labelledby="week-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="week-title">What the last seven days show</h2>
+            <p>Read from the daily files and refreshed every day. Latest file: <span data-lt="latest-date">2026-12-22</span>.</p>
+          </div>
+          <a class="link-arrow" href="luxury-tracker.html">See every brand and day</a>
+        </div>
+        <dl class="feature-list"><!-- tracker:week:start --><div><dt>Price cuts</dt><dd>720 price cuts of 2% or more in seven days, against 42 increases. Most cuts: Dries Van Noten (78), Akris punto (43), Veronica Beard (26).</dd></div><div><dt>Sell-out</dt><dd>4.0% of sizes in stock a week ago are now out of stock. Fastest: Konges Slojd (16.5%), Guest in Residence (14.1%), TWP (11.4%).</dd></div><div><dt>Markdown trend</dt><dd>14 Dec to 22 Dec: across the same 38,323 products, the share on markdown rose from 17.5% to 18.0%.</dd></div><div><dt>Price position</dt><dd>Products listed at $500 to $999 are discounted most often (25.5%); $5,000 and up least often (4.7%).</dd></div><!-- tracker:week:end --></dl>
+      </div>
+    </section>
+
+    <section class="section" id="plans" aria-labelledby="plans-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="plans-title">Buy the data, or the data with the reading done</h2>
+            <p>Prices in US dollars for the Bergdorf Goodman tracker. Paid by PayPal invoice after you have checked the sample.</p>
+          </div>
+          <a class="link-arrow" href="downloads/us-luxury-holiday-markdowns-2026.pdf">Read the holiday markdown study (PDF)</a>
+        </div>
+        <ul class="plans">
+          <li>
+            <h3>History file</h3>
+            <p class="price"><span class="amount">$290</span><span class="unit">one payment</span></p>
+            <p>Every daily file from 22 October 2026 to the day you order, one row per size and colour.</p>
+            <a class="btn btn-secondary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20history%20file">Ask for the history</a>
+          </li>
+          <li>
+            <h3>Daily feed</h3>
+            <p class="price"><span class="amount">$250</span><span class="unit">per month</span></p>
+            <p>A new full file every day as CSV or Parquet, pushed to your Amazon S3 bucket.</p>
+            <a class="btn btn-secondary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20daily%20feed">Ask for the daily feed</a>
+          </li>
+          <li class="is-main">
+            <h3>Daily feed and weekly report</h3>
+            <p class="price"><span class="amount">$450</span><span class="unit">per month</span></p>
+            <p>The daily feed plus a weekly analytics report: markdowns, price cuts, sell-outs and restocks by brand.</p>
+            <a class="btn btn-primary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20feed%20and%20weekly%20report">Ask for feed and report</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="snapshots" aria-labelledby="snapshots-title">
+      <div class="container hero">
+          <div class="hero-copy">
+            <h2 id="snapshots-title">Property and grocery datasets, ready to download</h2>
+            <p class="lead">Dated CSV files for Europe and Brazil from $4.90. Check real rows and column fill rates before you pay.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#datasets">Browse the 13 datasets</a>
+              <a class="btn btn-secondary" href="samples/idealista_real_estate_sample.csv" download>Download free sample</a>
             </div>
             <dl class="hero-facts">
               <div><dt>property listings</dt><dd>1,561,727</dd></div>
@@ -346,16 +441,15 @@
               </div>
             </div>
           </div>
-        </section>
       </div>
-    </div>
+    </section>
 
     <section class="section section-surface" id="datasets" aria-labelledby="datasets-title">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 id="datasets-title">Dataset catalog</h2>
-            <p>One-off snapshots tied to a collection date. Scheduled refreshes ship as custom feeds.</p>
+            <p>One-off files, each tied to its collection date. Scheduled refreshes are quoted as custom feeds.</p>
           </div>
           <a class="link-arrow" href="datasets/index.html">Compare all 13 datasets</a>
         </div>
@@ -631,49 +725,11 @@
       </div>
     </section>
 
-    <section class="section" id="live-tracker" aria-labelledby="live-tracker-title">
-      <div class="container">
-        <div class="live-spotlight" data-live-spotlight="api/luxury-tracker.json">
-          <div class="live-spotlight-copy">
-            <span class="live-badge">Updated daily &middot; Latest <span data-lth="latest-date">2026-12-07</span></span>
-            <h2 id="live-tracker-title">US luxury markdown and stockout tracker</h2>
-            <p>Static snapshots show a store once. Our daily Bergdorf Goodman pipeline tracks 20,599 products and 100,065 size-level SKUs every day, surfacing markdown waves, brand-level discount shifts and size stockouts across 943 luxury houses.</p>
-            <div class="live-spotlight-actions">
-              <a class="btn btn-primary" href="luxury-tracker.html">Open live luxury tracker</a>
-              <a class="btn btn-secondary" href="custom-data.html">Monitor your target domain</a>
-            </div>
-          </div>
-          <div class="live-stats">
-            <div class="live-stat">
-              <span class="live-stat-label">Catalog on markdown</span>
-              <span class="live-stat-value" data-lth="md-pct">23.5%</span>
-              <span class="live-stat-sub" data-lth="md-delta">+7.7 pp vs 30 days ago</span>
-            </div>
-            <div class="live-stat">
-              <span class="live-stat-label">7-day size stockouts</span>
-              <span class="live-stat-value" data-lth="stockouts-7d">2,172</span>
-              <span class="live-stat-sub" data-lth="cuts-7d">316 verified price cuts</span>
-            </div>
-            <div class="live-stat">
-              <span class="live-stat-label">Consecutive history</span>
-              <span class="live-stat-value" data-lth="days-tracked">45 days</span>
-              <span class="live-stat-sub" data-lth="total-obs">4.89M SKU-day rows</span>
-            </div>
-            <div class="live-stat">
-              <span class="live-stat-label">Peak markdown wave</span>
-              <span class="live-stat-value">3,152</span>
-              <span class="live-stat-sub">Single-day price cuts (Nov 24)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-surface" id="insights" aria-labelledby="insights-title">
+    <section class="section" id="insights" aria-labelledby="insights-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 id="insights-title">Computed from the snapshots</h2>
+            <h2 id="insights-title">What the property and grocery files show</h2>
             <p>Two readings taken directly from the delivered files, matching the figures you can compute locally.</p>
           </div>
           <a class="link-arrow" href="https://explore.hlpdata.com" target="_blank" rel="noopener">Query samples in your browser</a>
@@ -747,7 +803,7 @@
       </div>
     </section>
 
-    <section class="section" id="what-you-get" aria-labelledby="what-title">
+    <section class="section section-surface" id="what-you-get" aria-labelledby="what-title">
       <div class="container">
         <div class="section-head">
           <div>
@@ -792,24 +848,32 @@
         </div>
         <dl class="faq-list">
           <div class="faq-item">
+            <dt>Who am I buying from?</dt>
+            <dd>An individual: Lê Phước Hưng, who collects the data, builds the analytics and answers the email. HLP Data is a trading name, not a registered company. <a href="about.html">More about HLP Data</a>.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Is HLP Data affiliated with the retailers or brands?</dt>
+            <dd>No. The data comes from public product pages. No retailer or brand named here supplies, sponsors or endorses it.</dd>
+          </div>
+          <div class="faq-item">
             <dt>Can I inspect the data before paying?</dt>
-            <dd>Yes. Every dataset ships with a free CSV sample cut from the full file, plus a column-by-column fill-rate table and known limits on its product page.</dd>
+            <dd>Yes. The luxury tracker has a free <a href="downloads/us-luxury-daily-tracker-sample.xlsx" download>sample workbook</a> and a <a href="downloads/us-luxury-daily-tracker-data-dictionary.pdf">data dictionary</a>. Every catalog dataset has a free CSV sample, measured fill rates and known limits on its page.</dd>
           </div>
           <div class="faq-item">
             <dt>Do I need an account or subscription?</dt>
-            <dd>No. Catalog datasets are one-off purchases through Payhip by card or PayPal, with immediate download. Only the <a href="retail-report.html">monthly retail report</a> is a PayPal subscription.</dd>
+            <dd>No. Catalog datasets are one-off purchases through Payhip by card or PayPal, with immediate download. The luxury daily feed and the <a href="retail-report.html">monthly retail report</a> are billed monthly through PayPal.</dd>
           </div>
           <div class="faq-item">
             <dt>How fresh is each file, and can it run on a schedule?</dt>
-            <dd>Catalog files are dated snapshots collected on the dates printed on each product page. For recurring daily, weekly or monthly updates, <a href="custom-data.html">request a custom feed</a>.</dd>
+            <dd>The luxury tracker gets a new file every day. Catalog files are dated snapshots, with the collection date printed on each product page. For other recurring daily, weekly or monthly updates, <a href="custom-data.html">request a custom feed</a>.</dd>
           </div>
           <div class="faq-item">
             <dt>What happens if a file differs from its description?</dt>
             <dd>Email <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a> within 14 days with your order details. A defective file or one materially different from its published schema is replaced or refunded.</dd>
           </div>
           <div class="faq-item">
-            <dt>Do you issue company invoices?</dt>
-            <dd>Yes. Email <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a> with your order reference and billing details.</dd>
+            <dt>Can I get an invoice?</dt>
+            <dd>Yes. Email <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a> with your order reference and billing details. The invoice is issued by an individual seller.</dd>
           </div>
           <div class="faq-item">
             <dt>Is personal data included?</dt>
@@ -822,7 +886,7 @@
     <section class="close-band" aria-labelledby="custom-title">
       <div class="container close-band-inner">
         <div>
-          <h2 id="custom-title">Need a custom website or recurring feed?</h2>
+          <h2 id="custom-title">Need another retailer or market?</h2>
           <p>Send the target domains, required columns and delivery format (CSV, Parquet, Amazon S3 push or REST API) for a written quote.</p>
         </div>
         <a class="btn btn-primary btn-lg" href="custom-data.html">Request custom data</a>
@@ -836,22 +900,23 @@
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="30" height="30">HLP Data</a>
-          <p>Commercial web datasets and official-statistics packs, shipped as dated CSV and Parquet snapshots with free samples and measured fill rates.</p>
+          <p>Daily retail price and stock data with the analytics built on its history, plus dated property, grocery and official-statistics datasets.</p>
           <a class="footer-mail" href="mailto:sales@hlpdata.com">sales@hlpdata.com</a>
         </div>
         <nav class="footer-nav" aria-label="Footer">
           <div>
             <h3>Products</h3>
             <ul>
-              <li><a href="datasets/index.html">Dataset catalog</a></li>
               <li><a href="luxury-tracker.html">US luxury tracker</a></li>
+              <li><a href="luxury-tracker.html#plans">Daily feed and pricing</a></li>
+              <li><a href="datasets/index.html">Dataset catalog</a></li>
               <li><a href="retail-report.html">Monthly retail report</a></li>
               <li><a href="custom-data.html">Custom data feeds</a></li>
               <li><a href="api.html">API and S3 delivery</a></li>
             </ul>
           </div>
           <div>
-            <h3>Company</h3>
+            <h3>About</h3>
             <ul>
               <li><a href="about.html">About HLP Data</a></li>
               <li><a href="https://explore.hlpdata.com" target="_blank" rel="noopener">Sample explorer</a></li>
@@ -867,7 +932,7 @@
           </div>
         </nav>
       </div>
-      <p class="footer-operator">&copy; 2026 HLP Data. Operated by Lê Phước Hưng &middot; Ho Chi Minh City, Vietnam &middot; <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a></p>
+      <p class="footer-operator">&copy; 2026 HLP Data. Run by Lê Phước Hưng, independent data provider &middot; Ho Chi Minh City, Vietnam &middot; <a href="mailto:sales@hlpdata.com">sales@hlpdata.com</a></p>
     </div>
   </footer>
   <!-- /site:footer -->

@@ -22,6 +22,8 @@
     "price_hikes_7d": 42,
     "stockouts_7d": 6361,
     "restocks_7d": 4225,
+    "sellout_rate_7d_pct": 4.0,
+    "sellout_sizes_compared": 121968,
     "new_products_7d": 2997,
     "brands_tracked": 1093,
     "missing_dates": [],
@@ -47,8 +49,396 @@
         "products_after": 40972
       }
     ],
-    "generated_at_utc": "2026-12-22T12:48:57Z"
+    "generated_at_utc": "2026-12-22T12:54:34Z"
   },
+  "same_product_markdown": [
+    {
+      "start": "2026-10-25",
+      "end": "2026-12-12",
+      "products": 18643,
+      "points": [
+        {
+          "date": "2026-10-25",
+          "markdown_pct": 15.95
+        },
+        {
+          "date": "2026-10-26",
+          "markdown_pct": 15.95
+        },
+        {
+          "date": "2026-10-27",
+          "markdown_pct": 15.95
+        },
+        {
+          "date": "2026-10-28",
+          "markdown_pct": 15.95
+        },
+        {
+          "date": "2026-10-29",
+          "markdown_pct": 15.95
+        },
+        {
+          "date": "2026-10-30",
+          "markdown_pct": 15.95
+        },
+        {
+          "date": "2026-10-31",
+          "markdown_pct": 15.94
+        },
+        {
+          "date": "2026-11-01",
+          "markdown_pct": 12.83
+        },
+        {
+          "date": "2026-11-02",
+          "markdown_pct": 12.83
+        },
+        {
+          "date": "2026-11-03",
+          "markdown_pct": 12.83
+        },
+        {
+          "date": "2026-11-04",
+          "markdown_pct": 12.83
+        },
+        {
+          "date": "2026-11-05",
+          "markdown_pct": 13.76
+        },
+        {
+          "date": "2026-11-06",
+          "markdown_pct": 13.75
+        },
+        {
+          "date": "2026-11-07",
+          "markdown_pct": 13.75
+        },
+        {
+          "date": "2026-11-08",
+          "markdown_pct": 13.75
+        },
+        {
+          "date": "2026-11-09",
+          "markdown_pct": 13.75
+        },
+        {
+          "date": "2026-11-10",
+          "markdown_pct": 13.74
+        },
+        {
+          "date": "2026-11-11",
+          "markdown_pct": 13.74
+        },
+        {
+          "date": "2026-11-12",
+          "markdown_pct": 13.73
+        },
+        {
+          "date": "2026-11-13",
+          "markdown_pct": 13.73
+        },
+        {
+          "date": "2026-11-14",
+          "markdown_pct": 13.8
+        },
+        {
+          "date": "2026-11-15",
+          "markdown_pct": 13.8
+        },
+        {
+          "date": "2026-11-16",
+          "markdown_pct": 13.8
+        },
+        {
+          "date": "2026-11-17",
+          "markdown_pct": 16.77
+        },
+        {
+          "date": "2026-11-18",
+          "markdown_pct": 16.68
+        },
+        {
+          "date": "2026-11-19",
+          "markdown_pct": 16.65
+        },
+        {
+          "date": "2026-11-20",
+          "markdown_pct": 16.63
+        },
+        {
+          "date": "2026-11-21",
+          "markdown_pct": 17.23
+        },
+        {
+          "date": "2026-11-22",
+          "markdown_pct": 17.23
+        },
+        {
+          "date": "2026-11-23",
+          "markdown_pct": 17.23
+        },
+        {
+          "date": "2026-11-24",
+          "markdown_pct": 19.96
+        },
+        {
+          "date": "2026-11-25",
+          "markdown_pct": 20.33
+        },
+        {
+          "date": "2026-11-26",
+          "markdown_pct": 20.59
+        },
+        {
+          "date": "2026-11-27",
+          "markdown_pct": 20.57
+        },
+        {
+          "date": "2026-11-28",
+          "markdown_pct": 21.2
+        },
+        {
+          "date": "2026-11-29",
+          "markdown_pct": 21.2
+        },
+        {
+          "date": "2026-11-30",
+          "markdown_pct": 21.2
+        },
+        {
+          "date": "2026-12-01",
+          "markdown_pct": 21.41
+        },
+        {
+          "date": "2026-12-02",
+          "markdown_pct": 21.45
+        },
+        {
+          "date": "2026-12-03",
+          "markdown_pct": 21.42
+        },
+        {
+          "date": "2026-12-04",
+          "markdown_pct": 22.6
+        },
+        {
+          "date": "2026-12-05",
+          "markdown_pct": 22.63
+        },
+        {
+          "date": "2026-12-06",
+          "markdown_pct": 22.63
+        },
+        {
+          "date": "2026-12-07",
+          "markdown_pct": 22.63
+        },
+        {
+          "date": "2026-12-08",
+          "markdown_pct": 22.63
+        },
+        {
+          "date": "2026-12-09",
+          "markdown_pct": 22.63
+        },
+        {
+          "date": "2026-12-10",
+          "markdown_pct": 22.1
+        },
+        {
+          "date": "2026-12-11",
+          "markdown_pct": 22.11
+        },
+        {
+          "date": "2026-12-12",
+          "markdown_pct": 22.1
+        }
+      ]
+    },
+    {
+      "start": "2026-12-14",
+      "end": "2026-12-22",
+      "products": 38323,
+      "points": [
+        {
+          "date": "2026-12-14",
+          "markdown_pct": 17.48
+        },
+        {
+          "date": "2026-12-15",
+          "markdown_pct": 17.89
+        },
+        {
+          "date": "2026-12-16",
+          "markdown_pct": 17.88
+        },
+        {
+          "date": "2026-12-17",
+          "markdown_pct": 17.89
+        },
+        {
+          "date": "2026-12-18",
+          "markdown_pct": 18.06
+        },
+        {
+          "date": "2026-12-19",
+          "markdown_pct": 18.06
+        },
+        {
+          "date": "2026-12-20",
+          "markdown_pct": 18.06
+        },
+        {
+          "date": "2026-12-21",
+          "markdown_pct": 18.06
+        },
+        {
+          "date": "2026-12-22",
+          "markdown_pct": 18.04
+        }
+      ]
+    }
+  ],
+  "price_bands": [
+    {
+      "label": "Under $250",
+      "products": 9017,
+      "share_pct": 8.4
+    },
+    {
+      "label": "$250 to $499",
+      "products": 7561,
+      "share_pct": 23.3
+    },
+    {
+      "label": "$500 to $999",
+      "products": 8697,
+      "share_pct": 25.5
+    },
+    {
+      "label": "$1,000 to $2,499",
+      "products": 8547,
+      "share_pct": 22.6
+    },
+    {
+      "label": "$2,500 to $4,999",
+      "products": 4190,
+      "share_pct": 14.0
+    },
+    {
+      "label": "$5,000 and up",
+      "products": 2984,
+      "share_pct": 4.7
+    }
+  ],
+  "discount_depth": [
+    {
+      "label": "Under 20% off",
+      "products": 13,
+      "share_pct": 0.2
+    },
+    {
+      "label": "20 to 29% off",
+      "products": 253,
+      "share_pct": 3.4
+    },
+    {
+      "label": "30 to 39% off",
+      "products": 1779,
+      "share_pct": 24.0
+    },
+    {
+      "label": "40 to 49% off",
+      "products": 2931,
+      "share_pct": 39.6
+    },
+    {
+      "label": "50 to 59% off",
+      "products": 1041,
+      "share_pct": 14.1
+    },
+    {
+      "label": "60% off or more",
+      "products": 1381,
+      "share_pct": 18.7
+    }
+  ],
+  "sellout_leaders_7d": [
+    {
+      "brand": "Konges Slojd",
+      "sizes": 486,
+      "sellout_rate_pct": 16.5
+    },
+    {
+      "brand": "Guest in Residence",
+      "sizes": 305,
+      "sellout_rate_pct": 14.1
+    },
+    {
+      "brand": "TWP",
+      "sizes": 456,
+      "sellout_rate_pct": 11.4
+    },
+    {
+      "brand": "Dries Van Noten",
+      "sizes": 519,
+      "sellout_rate_pct": 11.2
+    },
+    {
+      "brand": "Khaite",
+      "sizes": 946,
+      "sellout_rate_pct": 9.0
+    },
+    {
+      "brand": "Nili Lotan",
+      "sizes": 477,
+      "sellout_rate_pct": 8.6
+    },
+    {
+      "brand": "Molo",
+      "sizes": 494,
+      "sellout_rate_pct": 8.3
+    },
+    {
+      "brand": "Maison Margiela",
+      "sizes": 327,
+      "sellout_rate_pct": 8.0
+    }
+  ],
+  "price_cut_leaders_7d": [
+    {
+      "brand": "Dries Van Noten",
+      "products_cut": 78
+    },
+    {
+      "brand": "Akris punto",
+      "products_cut": 43
+    },
+    {
+      "brand": "Veronica Beard",
+      "products_cut": 26
+    },
+    {
+      "brand": "Chloe",
+      "products_cut": 25
+    },
+    {
+      "brand": "Valentino Garavani",
+      "products_cut": 24
+    },
+    {
+      "brand": "Akris",
+      "products_cut": 18
+    },
+    {
+      "brand": "TOM FORD",
+      "products_cut": 18
+    },
+    {
+      "brand": "Toteme",
+      "products_cut": 18
+    }
+  ],
   "daily_series": [
     {
       "date": "2026-10-22",
@@ -1053,6 +1443,7 @@
       "avg_discount_pct": 36.2,
       "median_price_usd": 2150,
       "in_stock_pct": 62.5,
+      "sellout_rate_7d_pct": 2.3,
       "stockouts_7d": 98,
       "restocks_7d": 111,
       "new_products_30d": 44,
@@ -1067,6 +1458,7 @@
       "avg_discount_pct": 42.0,
       "median_price_usd": 595,
       "in_stock_pct": 61.2,
+      "sellout_rate_7d_pct": 5.6,
       "stockouts_7d": 154,
       "restocks_7d": 58,
       "new_products_30d": 137,
@@ -1081,6 +1473,7 @@
       "avg_discount_pct": 36.5,
       "median_price_usd": 990,
       "in_stock_pct": 72.5,
+      "sellout_rate_7d_pct": 2.9,
       "stockouts_7d": 58,
       "restocks_7d": 76,
       "new_products_30d": 94,
@@ -1095,6 +1488,7 @@
       "avg_discount_pct": 33.3,
       "median_price_usd": 870,
       "in_stock_pct": 62.8,
+      "sellout_rate_7d_pct": 3.8,
       "stockouts_7d": 116,
       "restocks_7d": 76,
       "new_products_30d": 74,
@@ -1109,6 +1503,7 @@
       "avg_discount_pct": 44.6,
       "median_price_usd": 2000,
       "in_stock_pct": 61.1,
+      "sellout_rate_7d_pct": 4.2,
       "stockouts_7d": 156,
       "restocks_7d": 99,
       "new_products_30d": 46,
@@ -1123,6 +1518,7 @@
       "avg_discount_pct": 0.0,
       "median_price_usd": 1620,
       "in_stock_pct": 93.1,
+      "sellout_rate_7d_pct": 0.0,
       "stockouts_7d": 0,
       "restocks_7d": 0,
       "new_products_30d": 15,
@@ -1137,6 +1533,7 @@
       "avg_discount_pct": 46.1,
       "median_price_usd": 1390,
       "in_stock_pct": 57.0,
+      "sellout_rate_7d_pct": 6.1,
       "stockouts_7d": 201,
       "restocks_7d": 171,
       "new_products_30d": 109,
@@ -1151,6 +1548,7 @@
       "avg_discount_pct": 0.0,
       "median_price_usd": 1550,
       "in_stock_pct": 66.7,
+      "sellout_rate_7d_pct": 2.8,
       "stockouts_7d": 51,
       "restocks_7d": 41,
       "new_products_30d": 72,
@@ -1165,6 +1563,7 @@
       "avg_discount_pct": 40.5,
       "median_price_usd": 1797,
       "in_stock_pct": 45.8,
+      "sellout_rate_7d_pct": 2.2,
       "stockouts_7d": 45,
       "restocks_7d": 21,
       "new_products_30d": 32,
@@ -1179,6 +1578,7 @@
       "avg_discount_pct": 43.6,
       "median_price_usd": 1450,
       "in_stock_pct": 61.7,
+      "sellout_rate_7d_pct": 2.6,
       "stockouts_7d": 32,
       "restocks_7d": 35,
       "new_products_30d": 95,
@@ -1193,6 +1593,7 @@
       "avg_discount_pct": 44.3,
       "median_price_usd": 1302,
       "in_stock_pct": 60.7,
+      "sellout_rate_7d_pct": 5.9,
       "stockouts_7d": 92,
       "restocks_7d": 84,
       "new_products_30d": 73,
@@ -1207,6 +1608,7 @@
       "avg_discount_pct": 0.0,
       "median_price_usd": 250,
       "in_stock_pct": 97.8,
+      "sellout_rate_7d_pct": 0.0,
       "stockouts_7d": 0,
       "restocks_7d": 0,
       "new_products_30d": 16,
@@ -1221,6 +1623,7 @@
       "avg_discount_pct": 45.8,
       "median_price_usd": 2005,
       "in_stock_pct": 52.6,
+      "sellout_rate_7d_pct": 2.7,
       "stockouts_7d": 39,
       "restocks_7d": 25,
       "new_products_30d": 29,
@@ -1235,6 +1638,7 @@
       "avg_discount_pct": 31.6,
       "median_price_usd": 950,
       "in_stock_pct": 50.4,
+      "sellout_rate_7d_pct": 6.2,
       "stockouts_7d": 83,
       "restocks_7d": 48,
       "new_products_30d": 25,
@@ -1249,6 +1653,7 @@
       "avg_discount_pct": 42.6,
       "median_price_usd": 279,
       "in_stock_pct": 67.0,
+      "sellout_rate_7d_pct": 3.3,
       "stockouts_7d": 76,
       "restocks_7d": 44,
       "new_products_30d": 64,
@@ -1263,6 +1668,7 @@
       "avg_discount_pct": 49.3,
       "median_price_usd": 1275,
       "in_stock_pct": 44.4,
+      "sellout_rate_7d_pct": 7.2,
       "stockouts_7d": 111,
       "restocks_7d": 102,
       "new_products_30d": 68,
@@ -1277,6 +1683,7 @@
       "avg_discount_pct": 38.6,
       "median_price_usd": 650,
       "in_stock_pct": 49.8,
+      "sellout_rate_7d_pct": 5.8,
       "stockouts_7d": 104,
       "restocks_7d": 56,
       "new_products_30d": 52,
@@ -1291,6 +1698,7 @@
       "avg_discount_pct": 45.1,
       "median_price_usd": 975,
       "in_stock_pct": 66.8,
+      "sellout_rate_7d_pct": 5.7,
       "stockouts_7d": 245,
       "restocks_7d": 105,
       "new_products_30d": 30,
@@ -1305,6 +1713,7 @@
       "avg_discount_pct": 42.2,
       "median_price_usd": 288,
       "in_stock_pct": 63.3,
+      "sellout_rate_7d_pct": 4.3,
       "stockouts_7d": 85,
       "restocks_7d": 48,
       "new_products_30d": 85,
@@ -1319,6 +1728,7 @@
       "avg_discount_pct": 0.0,
       "median_price_usd": 200,
       "in_stock_pct": 100.0,
+      "sellout_rate_7d_pct": 0.0,
       "stockouts_7d": 0,
       "restocks_7d": 0,
       "new_products_30d": 140,
@@ -1333,6 +1743,7 @@
       "avg_discount_pct": 32.5,
       "median_price_usd": 1090,
       "in_stock_pct": 63.3,
+      "sellout_rate_7d_pct": 3.6,
       "stockouts_7d": 135,
       "restocks_7d": 154,
       "new_products_30d": 53,
@@ -1347,6 +1758,7 @@
       "avg_discount_pct": 53.5,
       "median_price_usd": 395,
       "in_stock_pct": 73.0,
+      "sellout_rate_7d_pct": 3.6,
       "stockouts_7d": 65,
       "restocks_7d": 52,
       "new_products_30d": 65,
@@ -1361,6 +1773,7 @@
       "avg_discount_pct": 50.1,
       "median_price_usd": 1490,
       "in_stock_pct": 69.5,
+      "sellout_rate_7d_pct": 3.3,
       "stockouts_7d": 30,
       "restocks_7d": 33,
       "new_products_30d": 54,
@@ -1375,6 +1788,7 @@
       "avg_discount_pct": 45.7,
       "median_price_usd": 285,
       "in_stock_pct": 67.2,
+      "sellout_rate_7d_pct": 6.8,
       "stockouts_7d": 124,
       "restocks_7d": 58,
       "new_products_30d": 69,
@@ -1389,6 +1803,7 @@
       "avg_discount_pct": 50.9,
       "median_price_usd": 497,
       "in_stock_pct": 73.1,
+      "sellout_rate_7d_pct": 3.8,
       "stockouts_7d": 69,
       "restocks_7d": 46,
       "new_products_30d": 43,
@@ -1518,7 +1933,7 @@
     {
       "date": "2026-12-22",
       "brand": "Bougeotte",
-      "title": "Cuban Block-Heel Leather Loafers",
+      "title": "Leather Medallion Heeled Loafers",
       "category": "Women",
       "old_price": 330.0,
       "new_price": 855.0,
@@ -1527,7 +1942,7 @@
     {
       "date": "2026-12-22",
       "brand": "Bougeotte",
-      "title": "Leather Medallion Heeled Loafers",
+      "title": "Cuban Block-Heel Leather Loafers",
       "category": "Women",
       "old_price": 330.0,
       "new_price": 855.0,

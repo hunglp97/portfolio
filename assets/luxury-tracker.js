@@ -41,6 +41,21 @@
     return node;
   }
 
+  function niceDate(iso) {
+    return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  }
+
+  function segmentText(g) {
+    const a = g.points[0].markdown_pct;
+    const b = g.points[g.points.length - 1].markdown_pct;
+    return niceDate(g.start) + ' to ' + niceDate(g.end) + ': ' + a.toFixed(1) + '% to ' + b.toFixed(1) + '% of the same '
+      + fmtInt(g.products) + ' products on markdown.';
+  }
+
+  function fmtPct(n) {
+    return n === null || n === undefined ? '–' : n.toFixed(1) + '%';
+  }
+
   function populateSummary(s) {
     const map = {
       'latest-date': s.latest_date,
@@ -53,6 +68,9 @@
       'avg-disc': s.latest_avg_discount_pct.toFixed(1) + '%',
       'stockouts-7d': fmtInt(s.stockouts_7d),
       'stockouts-sub': 'vs ' + fmtInt(s.restocks_7d) + ' restocks · ' + fmtInt(s.price_cuts_7d) + ' price cuts',
+      'sellout-7d': fmtPct(s.sellout_rate_7d_pct),
+      'sellout-sub': s.sellout_rate_7d_pct === null ? 'Not comparable this week: coverage changed'
+        : 'of ' + fmtInt(s.sellout_sizes_compared) + ' sizes in stock a week earlier',
       'brands-tracked': fmtInt(s.brands_tracked),
       'qty-filled': s.qty_filled_pct.toFixed(1) + '%',
       'in-stock': s.latest_in_stock_pct.toFixed(1) + '%',
@@ -67,7 +85,7 @@
   }
 
   // ------------------------------------------------------------------
-  // 1. Pure SVG Time-Series Chart (3 views: markdown %, price cuts, stockouts)
+  // 1. Pure SVG Time-Series Chart (same-product view comes ready-made in the HTML; the others are drawn here)
   // ------------------------------------------------------------------
   function initTrendChart(data) {
     const host = document.getElementById('trend-svg-wrap');
@@ -77,9 +95,17 @@
     if (!host || !data.daily_series || !data.daily_series.length) return;
 
     const series = data.daily_series;
-    let mode = 'markdown';
+    const sameView = Array.from(host.childNodes);
+    const sameCaption = caption.textContent;
+    let mode = 'same';
 
     function draw() {
+      if (mode === 'same') {
+        host.replaceChildren.apply(host, sameView);
+        caption.textContent = sameCaption;
+        readout.textContent = data.same_product_markdown.map(segmentText).join(' ');
+        return;
+      }
       const W = 960;
       const H = 310;
       const padL = 54;
@@ -118,7 +144,7 @@
       // X-axis date ticks (~6 evenly spaced + last date)
       const step = Math.max(1, Math.floor((n - 1) / 5));
       for (let i = 0; i < n; i += step) {
-        if (n - 1 - i < Math.floor(step / 2) && i !== n - 1) continue;
+        if (n - 1 - i < step * 0.75) continue;
         const lbl = svgEl('text', { x: xOf(i).toFixed(1), y: H - 10, class: 'lt-axis', 'text-anchor': 'middle' });
         lbl.textContent = series[i].date.slice(5);
         svg.appendChild(lbl);
@@ -323,7 +349,7 @@
         const dCls = b.markdown_delta_30d_pp > 5 ? 'num lt-up' : (b.markdown_delta_30d_pp < 0 ? 'num lt-down' : 'num');
         tr.appendChild(el('td', dCls, fmtDelta(b.markdown_delta_30d_pp)));
         tr.appendChild(el('td', 'num', b.avg_discount_pct > 0 ? b.avg_discount_pct.toFixed(1) + '%' : '–'));
-        tr.appendChild(el('td', 'num', fmtInt(b.stockouts_7d)));
+        tr.appendChild(el('td', 'num', fmtPct(b.sellout_rate_7d_pct)));
         tr.appendChild(el('td', 'num', fmtInt(b.new_products_30d)));
         tr.appendChild(el('td', 'num', fmtUsd(b.median_price_usd)));
         tbody.appendChild(tr);
