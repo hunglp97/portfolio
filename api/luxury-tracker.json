@@ -49,7 +49,7 @@
         "products_after": 40972
       }
     ],
-    "generated_at_utc": "2026-12-22T12:54:34Z"
+    "generated_at_utc": "2026-12-22T12:58:35Z"
   },
   "same_product_markdown": [
     {
@@ -1822,21 +1822,21 @@
     },
     {
       "date": "2026-12-22",
-      "brand": "Christian Louboutin",
-      "title": "Loubi Donna Spike Flip Flops",
-      "category": "Women",
-      "old_price": 450.0,
-      "new_price": 425.0,
-      "change_pct": -5.6
-    },
-    {
-      "date": "2026-12-22",
       "brand": "John-Richard Collection",
       "title": "Bird On Celestite Rock II Decorative Accent",
       "category": "Home",
       "old_price": 490.0,
       "new_price": 465.0,
       "change_pct": -5.1
+    },
+    {
+      "date": "2026-12-22",
+      "brand": "Christian Louboutin",
+      "title": "Loubi Donna Spike Flip Flops",
+      "category": "Women",
+      "old_price": 450.0,
+      "new_price": 425.0,
+      "change_pct": -5.6
     },
     {
       "date": "2026-12-18",
