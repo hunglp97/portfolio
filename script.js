@@ -489,6 +489,36 @@
     });
   }
 
+  // ------------------------------------------------------------------
+  // Payhip checkout: load it only when a buy button comes near the screen or gets focus. Until then, and
+  // without it, the button is a plain link to the Payhip page. (The Portugal product page loads it itself.)
+  // ------------------------------------------------------------------
+  function initCheckout() {
+    const buttons = document.querySelectorAll('.payhip-buy-button');
+    if (!buttons.length || document.querySelector('script[src*="payhip.com/payhip.js"]')) return;
+    let loaded = false;
+    const load = function () {
+      if (loaded) return;
+      loaded = true;
+      const s = document.createElement('script');
+      s.src = 'https://payhip.com/payhip.js';
+      document.head.appendChild(s);
+      setUp(0);
+    };
+    // Payhip binds its buttons on window load, which has passed by now, so run its setup here.
+    const setUp = function (tries) {
+      if (window.PayhipSetupFinished) return;
+      if (window.Payhip && document.readyState === 'complete') { window.Payhip.Setup(); return; }
+      if (tries < 100) window.setTimeout(function () { setUp(tries + 1); }, 100);
+    };
+    buttons.forEach(function (b) { b.addEventListener('focus', load, { once: true }); });
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const seen = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { seen.disconnect(); load(); }
+    }, { rootMargin: '800px 0px' });
+    buttons.forEach(function (b) { seen.observe(b); });
+  }
+
   function ready(fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
@@ -503,5 +533,6 @@
     initSamples();
     initRequestForm();
     initReadingTools();
+    initCheckout();
   });
 })();
