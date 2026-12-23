@@ -2388,3 +2388,25 @@ textarea { min-height: 112px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) {
   .btn:hover, .btn:active, .link-arrow:hover::after { transform: none; }
 }
+
+/* Two stores per brand on one 0 to 100% line, written by scripts/update_store_comparison.py */
+.bars.gaps li { grid-template-columns: 8.5rem minmax(0, 1fr) 2.75rem 2.75rem; }
+.gap-track { position: relative; height: 14px; margin: 0 6px; }
+.gap-track::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--bar-track); }
+.gap-line { position: absolute; left: var(--lo); width: var(--w); top: 5px; height: 4px; background: var(--border-strong); }
+.gap-a, .gap-b { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; box-shadow: 0 0 0 2px var(--bg); }
+.gap-a { left: var(--a); background: var(--accent); border-radius: 50%; }
+.gap-b { left: var(--b); background: var(--teal); }
+.gap-key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 16px; font-size: 0.875rem; color: var(--text-2); }
+.gap-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--teal); }
+.gap-key .is-a::before { background: var(--accent); border-radius: 50%; }
+.bars.gaps { margin-bottom: 20px; }
+/* a chart wider than a phone opens on its newest days */
+.lt-svg-wrap.is-end { direction: rtl; }
+.lt-svg-wrap.is-end .lt-svg { direction: ltr; }
+.lt-table-note { margin-top: 12px; max-width: 80ch; }
+.lt-bar.is-bergdorf { fill: var(--accent); }
+.lt-bar.is-shopbop { fill: var(--teal); }
+@media (max-width: 560px) {
+  .bars.gaps li { grid-template-columns: 6.25rem minmax(0, 1fr) 2.25rem 2.25rem; }
+}

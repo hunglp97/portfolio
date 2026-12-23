@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>US Luxury Markdown &amp; Inventory Tracker | HLP Data</title>
-  <meta name="description" content="Daily price, markdown and size-level stockout tracking across 40,996 luxury products and 197,152 SKUs at Bergdorf Goodman. Updated daily from our own feed.">
+  <meta name="description" content="Daily prices, markdowns and stock by size at Bergdorf Goodman, 24S and Shopbop, compared brand by brand. 40,996 products at Bergdorf Goodman alone.">
   <link rel="canonical" href="https://hlpdata.com/luxury-tracker.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hlpdata.com/luxury-tracker.html">
   <meta property="og:site_name" content="HLP Data">
   <meta property="og:title" content="US Luxury Markdown &amp; Inventory Tracker | HLP Data">
-  <meta property="og:description" content="62-day daily price, markdown and stockout intelligence across 1,093 luxury brands at Bergdorf Goodman.">
+  <meta property="og:description" content="Which luxury brands are marked down, where and when: Bergdorf Goodman, 24S and Shopbop, read every day.">
   <meta property="og:image" content="https://hlpdata.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -19,7 +19,7 @@
   "@type": "Dataset",
   "@id": "https://hlpdata.com/luxury-tracker.html#dataset",
   "name": "US Luxury Department Store Daily Tracker",
-  "description": "Daily price, markdown and stock data by size and colour from the Bergdorf Goodman US online store, one file per day since 22 October 2026, with aggregated analytics.",
+  "description": "Daily price, markdown and stock data by size and colour from the US online stores of Bergdorf Goodman (since 22 October 2026), Shopbop (40 brands, since 8 December 2026) and 24S (since 20 December 2026), with aggregated analytics.",
   "url": "https://hlpdata.com/luxury-tracker.html",
   "license": "https://hlpdata.com/terms.html",
   "creator": {
@@ -36,6 +36,11 @@
       "@type": "DataDownload",
       "encodingFormat": "application/json",
       "contentUrl": "https://hlpdata.com/api/luxury-tracker.json"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://hlpdata.com/api/luxury-stores.json"
     }
   ]
 }
@@ -45,12 +50,12 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261223b">
+  <link rel="stylesheet" href="style.css?v=20261223c">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
   <!-- Analytics: Umami Cloud, cookieless (see privacy.html) -->
   <script async src="https://cloud.umami.is/script.js" data-website-id="15652ad1-786f-4ccc-8f8e-29c595f59129"></script>
-  <script defer src="script.js?v=20261223b"></script>
+  <script defer src="script.js?v=20261223c"></script>
   <!-- /site:assets -->
   <script defer src="assets/luxury-tracker.js?v=20261220a"></script>
 </head>
@@ -97,17 +102,74 @@
       <header class="page-head lt-head">
         <p class="kicker">
           <span>Live daily feed</span>
-          <span>Bergdorf Goodman (USA)</span>
+          <span>Bergdorf Goodman, 24S, Shopbop</span>
           <span>Latest run <span data-lt="latest-date">2026-12-22</span></span>
           <span>Size-level schema</span>
         </p>
         <h1>US luxury markdown and inventory tracker</h1>
-        <p class="lead">Daily price, discount depth and size-level availability tracking across <strong data-lt="latest-products">40,996</strong> active luxury products and <strong data-lt="latest-skus">197,152</strong> size-level SKUs. Built directly from <span data-lt="days-tracked">62</span> consecutive daily snapshots (<span data-lt="total-obs">7.54M</span> SKU-day observations).</p>
+        <p class="lead">Prices, discounts and stock by size at three US online stores, read every day and compared brand by brand. The latest three-store comparison covers <strong><!-- stores:products:start -->58,554<!-- stores:products:end --></strong> products and <strong><!-- stores:sizes:start -->239,101<!-- stores:sizes:end --></strong> sizes.</p>
         <div class="lt-actions">
           <a class="btn btn-primary btn-lg" href="#plans">See feed and pricing</a>
           <a class="btn btn-secondary btn-lg" href="downloads/us-luxury-daily-tracker-sample.xlsx" download>Download sample workbook</a>
         </div>
 
+      </header>
+
+      <section class="block" id="stores" aria-labelledby="stores-title">
+        <h2 id="stores-title">Three stores side by side</h2>
+        <p class="block-desc">Totals of the daily files of <!-- stores:date:start -->22 Dec 2026<!-- stores:date:end -->, and what changed in the seven days before.</p>
+        <div class="table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Store</th>
+                <th scope="col" class="num">Products</th>
+                <th scope="col" class="num">Sizes</th>
+                <th scope="col" class="num">Brands</th>
+                <th scope="col" class="num">On markdown</th>
+                <th scope="col" class="num">7d price cuts</th>
+                <th scope="col" class="num">7d sizes gone</th>
+                <th scope="col" class="num">7d sizes back or added</th>
+                <th scope="col" class="num">On file since</th>
+              </tr>
+            </thead>
+            <tbody><!-- stores:table:start --><tr><td class="lt-strong">Bergdorf Goodman</td><td class="num">47,534</td><td class="num">197,152</td><td class="num">1,094</td><td class="num">16.2%</td><td class="num">731</td><td class="num">6,354</td><td class="num">4,205</td><td class="num">22 Oct 2026</td></tr><tr><td class="lt-strong">24S</td><td class="num">6,756</td><td class="num">16,309</td><td class="num">95</td><td class="num">18.2%</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">20 Dec 2026</td></tr><tr><td class="lt-strong">Shopbop</td><td class="num">4,264</td><td class="num">25,640</td><td class="num">40</td><td class="num">34.5%</td><td class="num">328</td><td class="num">1,465</td><td class="num">1,048</td><td class="num">8 Dec 2026</td></tr><!-- stores:table:end --></tbody>
+          </table>
+        </div>
+        <p class="chart-source lt-table-note"><!-- stores:note:start -->Products count one per colour. Shopbop covers the 40 brands we follow there, not the whole store, so compare stores by brand below, not by these totals. A size is gone when it is sold out or no longer listed. 24S has 3 days on file, so its seven-day counts are not shown yet.<!-- stores:note:end --></p>
+      </section>
+
+      <section class="block" id="same-brands" aria-labelledby="same-title">
+        <h2 id="same-title">Same brand, different markdown</h2>
+        <p class="block-desc">How much of each brand's range is below its original price at two stores on the same day. Rates are weighted to Bergdorf's mix of clothing, shoes, bags and accessories, so a store with more shoes does not look cheaper only for that.</p>
+        <div class="charts">
+          <figure class="chart">
+            <div class="chart-head"><div><h3>Bergdorf Goodman and 24S</h3><p><!-- stores:pair-24s-text:start -->10 of 21 shared brands have a markdown share more than 10 points higher at 24S; 3 at Bergdorf Goodman.<!-- stores:pair-24s-text:end --></p></div></div>
+            <div class="gap-key" aria-hidden="true"><span class="is-a">Bergdorf Goodman</span><span class="is-b">24S</span></div>
+            <ul class="bars gaps"><!-- stores:pair-24s:start --><li><span class="label">The Row</span><span class="gap-track" aria-hidden="true" style="--a: 22.0%; --b: 85.5%; --lo: 22.0%; --w: 63.5%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>22%</span><span class="value"><span class="visually-hidden">24S </span>86%</span></li><li><span class="label">Chloé</span><span class="gap-track" aria-hidden="true" style="--a: 28.6%; --b: 86.2%; --lo: 28.6%; --w: 57.6%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>29%</span><span class="value"><span class="visually-hidden">24S </span>86%</span></li><li><span class="label">Valextra</span><span class="gap-track" aria-hidden="true" style="--a: 0.0%; --b: 42.9%; --lo: 0.0%; --w: 42.9%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>0%</span><span class="value"><span class="visually-hidden">24S </span>43%</span></li><li><span class="label">Bottega Veneta</span><span class="gap-track" aria-hidden="true" style="--a: 0.0%; --b: 42.4%; --lo: 0.0%; --w: 42.4%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>0%</span><span class="value"><span class="visually-hidden">24S </span>42%</span></li><li><span class="label">TWP</span><span class="gap-track" aria-hidden="true" style="--a: 40.8%; --b: 81.1%; --lo: 40.8%; --w: 40.3%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>41%</span><span class="value"><span class="visually-hidden">24S </span>81%</span></li><li><span class="label">Courrèges</span><span class="gap-track" aria-hidden="true" style="--a: 37.5%; --b: 73.1%; --lo: 37.5%; --w: 35.6%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>38%</span><span class="value"><span class="visually-hidden">24S </span>73%</span></li><li><span class="label">Max Mara</span><span class="gap-track" aria-hidden="true" style="--a: 0.9%; --b: 28.6%; --lo: 0.9%; --w: 27.7%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>1%</span><span class="value"><span class="visually-hidden">24S </span>29%</span></li><li><span class="label">Givenchy</span><span class="gap-track" aria-hidden="true" style="--a: 23.6%; --b: 48.3%; --lo: 23.6%; --w: 24.7%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>24%</span><span class="value"><span class="visually-hidden">24S </span>48%</span></li><li><span class="label">Khaite</span><span class="gap-track" aria-hidden="true" style="--a: 21.2%; --b: 41.1%; --lo: 21.2%; --w: 19.9%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>21%</span><span class="value"><span class="visually-hidden">24S </span>41%</span></li><li><span class="label">Maison Margiela</span><span class="gap-track" aria-hidden="true" style="--a: 34.5%; --b: 0.0%; --lo: 0.0%; --w: 34.5%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>34%</span><span class="value"><span class="visually-hidden">24S </span>0%</span></li><li><span class="label">Victoria Beckham</span><span class="gap-track" aria-hidden="true" style="--a: 81.1%; --b: 39.6%; --lo: 39.6%; --w: 41.5%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>81%</span><span class="value"><span class="visually-hidden">24S </span>40%</span></li><li><span class="label">JW Anderson</span><span class="gap-track" aria-hidden="true" style="--a: 42.3%; --b: 0.0%; --lo: 0.0%; --w: 42.3%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>42%</span><span class="value"><span class="visually-hidden">24S </span>0%</span></li><!-- stores:pair-24s:end --></ul>
+            <figcaption><p class="chart-source">Share of women's fashion on markdown. The brands with the widest gaps, up to 12.</p></figcaption>
+          </figure>
+          <figure class="chart">
+            <div class="chart-head"><div><h3>Bergdorf Goodman and Shopbop</h3><p><!-- stores:pair-shopbop-text:start -->4 of 17 shared brands have a markdown share more than 10 points higher at Bergdorf Goodman; 3 at Shopbop.<!-- stores:pair-shopbop-text:end --></p></div></div>
+            <div class="gap-key" aria-hidden="true"><span class="is-a">Bergdorf Goodman</span><span class="is-b">Shopbop</span></div>
+            <ul class="bars gaps"><!-- stores:pair-shopbop:start --><li><span class="label">rag &amp; bone</span><span class="gap-track" aria-hidden="true" style="--a: 17.9%; --b: 44.0%; --lo: 17.9%; --w: 26.1%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>18%</span><span class="value"><span class="visually-hidden">Shopbop </span>44%</span></li><li><span class="label">Ramy Brook</span><span class="gap-track" aria-hidden="true" style="--a: 40.8%; --b: 55.4%; --lo: 40.8%; --w: 14.6%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>41%</span><span class="value"><span class="visually-hidden">Shopbop </span>55%</span></li><li><span class="label">Cinq à Sept</span><span class="gap-track" aria-hidden="true" style="--a: 32.0%; --b: 44.3%; --lo: 32.0%; --w: 12.3%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>32%</span><span class="value"><span class="visually-hidden">Shopbop </span>44%</span></li><li><span class="label">Jil Sander</span><span class="gap-track" aria-hidden="true" style="--a: 83.3%; --b: 92.3%; --lo: 83.3%; --w: 9.0%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>83%</span><span class="value"><span class="visually-hidden">Shopbop </span>92%</span></li><li><span class="label">ALICE + OLIVIA</span><span class="gap-track" aria-hidden="true" style="--a: 37.2%; --b: 45.2%; --lo: 37.2%; --w: 8.0%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>37%</span><span class="value"><span class="visually-hidden">Shopbop </span>45%</span></li><li><span class="label">LoveShackFancy</span><span class="gap-track" aria-hidden="true" style="--a: 36.2%; --b: 43.9%; --lo: 36.2%; --w: 7.7%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>36%</span><span class="value"><span class="visually-hidden">Shopbop </span>44%</span></li><li><span class="label">Loeffler Randall</span><span class="gap-track" aria-hidden="true" style="--a: 8.8%; --b: 12.5%; --lo: 8.8%; --w: 3.7%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>9%</span><span class="value"><span class="visually-hidden">Shopbop </span>12%</span></li><li><span class="label">FRAME</span><span class="gap-track" aria-hidden="true" style="--a: 54.4%; --b: 49.5%; --lo: 49.5%; --w: 4.9%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>54%</span><span class="value"><span class="visually-hidden">Shopbop </span>50%</span></li><li><span class="label">Nili Lotan</span><span class="gap-track" aria-hidden="true" style="--a: 38.8%; --b: 27.6%; --lo: 27.6%; --w: 11.2%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>39%</span><span class="value"><span class="visually-hidden">Shopbop </span>28%</span></li><li><span class="label">Stuart Weitzman</span><span class="gap-track" aria-hidden="true" style="--a: 49.6%; --b: 37.5%; --lo: 37.5%; --w: 12.1%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>50%</span><span class="value"><span class="visually-hidden">Shopbop </span>38%</span></li><li><span class="label">SIMKHAI</span><span class="gap-track" aria-hidden="true" style="--a: 40.5%; --b: 27.0%; --lo: 27.0%; --w: 13.5%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>40%</span><span class="value"><span class="visually-hidden">Shopbop </span>27%</span></li><li><span class="label">Lisa Yang</span><span class="gap-track" aria-hidden="true" style="--a: 22.9%; --b: 9.3%; --lo: 9.3%; --w: 13.6%"><i class="gap-line"></i><i class="gap-b"></i><i class="gap-a"></i></span><span class="value"><span class="visually-hidden">Bergdorf Goodman </span>23%</span><span class="value"><span class="visually-hidden">Shopbop </span>9%</span></li><!-- stores:pair-shopbop:end --></ul>
+            <figcaption><p class="chart-source">Share of women's fashion on markdown. The brands with the widest gaps, up to 12.</p></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" id="cut-days" aria-labelledby="cut-title">
+        <h2 id="cut-title">The days each store cut prices</h2>
+        <p class="block-desc"><!-- stores:calendar-text:start -->Bergdorf Goodman&#x27;s busiest day was 17 Dec, with 129 price cuts. Shopbop&#x27;s busiest day was 15 Dec, with 636 price cuts.<!-- stores:calendar-text:end --></p>
+        <figure class="lt-chart-card">
+          <div class="lt-svg-wrap is-end"><!-- stores:calendar:start --><svg class="lt-svg" viewBox="0 0 960 252" role="img" aria-label="Bergdorf Goodman&#x27;s busiest day was 17 Dec, with 129 price cuts. Shopbop&#x27;s busiest day was 15 Dec, with 636 price cuts."><text class="lt-value" x="952" y="20" text-anchor="end">Bergdorf Goodman</text><line class="lt-grid" x1="8" x2="952" y1="110" y2="110"/><rect class="lt-bar is-bergdorf" x="106.0" y="109.0" width="28.8" height="1.0"><title>Bergdorf Goodman, 4 Dec: 9 price cuts</title></rect><rect class="lt-bar is-bergdorf" x="375.7" y="106.9" width="28.8" height="3.1"><title>Bergdorf Goodman, 10 Dec: 30 price cuts</title></rect><rect class="lt-bar is-bergdorf" x="420.7" y="109.0" width="28.8" height="1.0"><title>Bergdorf Goodman, 11 Dec: 1 price cuts</title></rect><rect class="lt-bar is-bergdorf" x="555.5" y="99.7" width="28.8" height="10.3"><title>Bergdorf Goodman, 14 Dec: 99 price cuts</title></rect><text class="lt-value" x="569.9" y="94.7" text-anchor="middle">99</text><rect class="lt-bar is-bergdorf" x="600.5" y="107.1" width="28.8" height="2.9"><title>Bergdorf Goodman, 15 Dec: 28 price cuts</title></rect><rect class="lt-bar is-bergdorf" x="690.4" y="96.6" width="28.8" height="13.4"><title>Bergdorf Goodman, 17 Dec: 129 price cuts</title></rect><text class="lt-value" x="704.8" y="91.6" text-anchor="middle">129</text><text class="lt-value" x="952" y="132" text-anchor="end">Shopbop</text><line class="lt-grid" x1="8" x2="952" y1="222" y2="222"/><rect class="lt-bar is-shopbop" x="420.7" y="221.0" width="28.8" height="1.0"><title>Shopbop, 11 Dec: 3 price cuts</title></rect><rect class="lt-bar is-shopbop" x="600.5" y="156.0" width="28.8" height="66.0"><title>Shopbop, 15 Dec: 636 price cuts</title></rect><text class="lt-value" x="614.9" y="151.0" text-anchor="middle">636</text><rect class="lt-bar is-shopbop" x="735.3" y="221.0" width="28.8" height="1.0"><title>Shopbop, 18 Dec: 4 price cuts</title></rect><rect class="lt-bar is-shopbop" x="915.1" y="200.3" width="28.8" height="21.7"><title>Shopbop, 22 Dec: 209 price cuts</title></rect><text class="lt-value" x="929.5" y="195.3" text-anchor="middle">209</text><text class="lt-axis" x="30.5" y="248" text-anchor="middle">2 Dec</text><text class="lt-axis" x="210.3" y="248" text-anchor="middle">6 Dec</text><text class="lt-axis" x="390.1" y="248" text-anchor="middle">10 Dec</text><text class="lt-axis" x="569.9" y="248" text-anchor="middle">14 Dec</text><text class="lt-axis" x="749.7" y="248" text-anchor="middle">18 Dec</text><text class="lt-axis" x="929.5" y="248" text-anchor="middle">22 Dec</text></svg><!-- stores:calendar:end --></div>
+          <figcaption class="chart-source"><!-- stores:calendar-note:start -->Women&#x27;s product colours with a lower price than the day before, on the 17 brands compared at both stores. Last 21 days. Shopbop is on file from 8 Dec.<!-- stores:calendar-note:end --></figcaption>
+        </figure>
+      </section>
+
+      <section class="block" id="bergdorf" aria-labelledby="bergdorf-title">
+        <h2 id="bergdorf-title">Bergdorf Goodman in depth</h2>
+        <p class="block-desc">The longest history: <strong data-lt="latest-products">40,996</strong> products and <strong data-lt="latest-skus">197,152</strong> sizes on the latest run, <span data-lt="days-tracked">62</span> daily files and <span data-lt="total-obs">7.54M</span> size-day observations. Here a product counts once, whatever its colours. Everything from here to the price changes is Bergdorf Goodman only.</p>
         <div class="metrics">
           <div class="metric">
             <span class="label">Catalog on markdown</span>
@@ -135,7 +197,7 @@
             <span class="sub">Luxury houses · <span data-lt="qty-filled">96.7%</span> integer stock fill</span>
           </div>
         </div>
-      </header>
+      </section>
 
       <section class="block" id="this-week" aria-labelledby="week-title">
         <h2 id="week-title">What the last seven days show</h2>
@@ -330,36 +392,38 @@
           <li>
             <h3>History file</h3>
             <p class="price"><span class="amount">$290</span><span class="unit">one payment</span></p>
-            <p>Every daily file from 22 October 2026 to the day you order, one row per size and colour.</p>
+            <p>Every daily file to the day you order, one row per size and colour: Bergdorf Goodman from 22 October 2026, Shopbop from 8 December, 24S from 20 December.</p>
             <a class="btn btn-secondary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20history%20file">Ask for the history</a>
           </li>
           <li>
             <h3>Daily feed</h3>
             <p class="price"><span class="amount">$250</span><span class="unit">per month</span></p>
-            <p>A new full file every day as CSV or Parquet, pushed to your Amazon S3 bucket.</p>
+            <p>A new file every day for each of the three stores, as CSV or Parquet, pushed to your Amazon S3 bucket.</p>
             <a class="btn btn-secondary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20daily%20feed">Ask for the daily feed</a>
           </li>
           <li class="is-main">
             <h3>Daily feed and weekly report</h3>
             <p class="price"><span class="amount">$450</span><span class="unit">per month</span></p>
-            <p>The daily feed plus a weekly analytics report: markdowns, price cuts, sell-outs and restocks by brand.</p>
+            <p>The daily feed plus a weekly analytics report: markdowns, price cuts, sell-outs and restocks by brand and store.</p>
             <a class="btn btn-primary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20feed%20and%20weekly%20report">Ask for feed and report</a>
           </li>
         </ul>
-        <p class="plans-links"><a href="downloads/us-luxury-daily-tracker-sample.xlsx" download>Sample workbook (XLSX)</a> <a href="downloads/us-luxury-daily-tracker-data-dictionary.pdf">Data dictionary (PDF)</a> <a href="downloads/us-luxury-holiday-markdowns-2026.pdf">Holiday markdown study (PDF)</a> <a href="api/luxury-tracker.json" download>Totals on this page (JSON)</a> <a href="custom-data.html">Another retailer</a></p>
+        <p class="plans-links"><a href="downloads/us-luxury-daily-tracker-sample.xlsx" download>Sample workbook (XLSX)</a> <a href="downloads/us-luxury-daily-tracker-data-dictionary.pdf">Data dictionary (PDF)</a> <a href="downloads/us-luxury-holiday-markdowns-2026.pdf">Holiday markdown study (PDF)</a> <a href="api/luxury-tracker.json" download>Bergdorf totals (JSON)</a> <a href="api/luxury-stores.json" download>Three-store totals (JSON)</a> <a href="custom-data.html">Another retailer</a></p>
       </section>
 
       <section class="block lt-methodology" id="methodology" aria-labelledby="method-title">
         <h2 id="method-title">Methodology and known limits</h2>
         <p class="block-desc">What this tracker measures and what it does not claim.</p>
         <ul class="limits">
-          <li><span><strong>Source and grain.</strong> Computed from consecutive daily full-catalog snapshots of bergdorfgoodman.com: one row per visible product size and color, with original price, current selling price, availability flag and exact integer stock level where published.</span></li>
+          <li><span><strong>Source and grain.</strong> The Bergdorf Goodman figures are computed from consecutive daily full-catalog snapshots of bergdorfgoodman.com: one row per visible product size and color, with original price, current selling price, availability flag and exact integer stock level where published.</span></li>
+          <li><span><strong>Comparing stores.</strong> A brand is compared when each store lists at least 20 of its women's product colours and shared categories make up 60% or more of both ranges. Celine and Dior drop out against 24S when Bergdorf lists mainly their eyewear and accessories online. Stores buy different styles and seasons, so a wider markdown can mean older stock, not only a deeper promotion. Promo codes, cart offers, duties and shipping are not included.</span></li>
+          <li><span><strong>Three histories.</strong> Shopbop is read for a list of brands, not the whole store. Shopbop and 24S started in December 2026, so their trends are short. 24S hides most sold-out sizes, which is why sizes that leave a page count as gone.</span></li>
           <li><span><strong>Stockout velocity is not checkout volume.</strong> A stockout counts a size-level SKU moving from <code>in_stock = 1</code> on day T-1 to <code>in_stock = 0</code> on day T. It captures observable shelf depletion, not confirmed retail revenue or store-floor sales.</span></li>
           <li><span><strong>Sell-out rate.</strong> Of the sizes in stock seven days ago and still listed today, the share that is now out of stock. No rate is shown when coverage changed inside those seven days.</span></li>
           <li><span><strong>Same-product line.</strong> It counts only products listed on every day of the line, so new arrivals cannot move it. The set shrinks a little as products leave, which can revise earlier points slightly.</span></li>
           <li><span><strong>Drop-ship items omit integer quantity.</strong> On the latest run, <span data-lt="qty-filled">96.7%</span> of size-level rows report an integer quantity. Vendor drop-ship products are marked available (<code>in_stock = 1</code>) with blank quantity rather than invented numbers.</span></li>
           <li><span><strong>Coverage widened in December 2026.</strong> From 13 December the crawl reads every category listing as well as the store's sitemap, which about doubled the products covered. The catalog-wide markdown share before and after that date is not like for like, so 30-day shifts use only products on sale on both days, and days when coverage changed carry no new-product count. About 4,000 products from the earlier list are not in the later files: the store no longer shows them in its categories or product list. In a sample of 100, about half still opened by direct link.</span></li>
-          <li><span><strong>Independence.</strong> HLP Data is run by an individual, collects public product pages only and has no affiliation with Bergdorf Goodman or any listed designer house.</span></li>
+          <li><span><strong>Independence.</strong> HLP Data is run by an individual, collects public product pages only and has no affiliation with Bergdorf Goodman, 24S, Shopbop or any listed designer house.</span></li>
         </ul>
       </section>
     </div>

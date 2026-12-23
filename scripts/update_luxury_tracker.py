@@ -841,11 +841,10 @@ def render_page(page: str, payload) -> str:
     for key, text in summary_texts(s).items():
         sub(rf'(data-lt="{key}">)[^<]*(<)', esc(text))
     sub(r'(<meta name="description" content=")[^"]*(")',
-        f"Daily price, markdown and size-level stockout tracking across {_int(s['latest_products'])} luxury products "
-        f"and {_int(s['latest_skus'])} SKUs at Bergdorf Goodman. Updated daily from our own feed.")
+        f"Daily prices, markdowns and stock by size at Bergdorf Goodman, 24S and Shopbop, compared brand by brand. "
+        f"{_int(s['latest_products'])} products at Bergdorf Goodman alone.")
     sub(r'(<meta property="og:description" content=")[^"]*(")',
-        f"{s['days_tracked']}-day daily price, markdown and stockout intelligence across "
-        f"{_int(s['brands_tracked'])} luxury brands at Bergdorf Goodman.")
+        "Which luxury brands are marked down, where and when: Bergdorf Goodman, 24S and Shopbop, read every day.")
     sub(r'(id="trend-readout"[^>]*>)[^<]*(<)', " ".join(
         f"{_nice_date(g['start'])} to {_nice_date(g['end'])}: {g['points'][0]['markdown_pct']:.1f}% to "
         f"{g['points'][-1]['markdown_pct']:.1f}% of the same {_int(g['products'])} products on markdown."
