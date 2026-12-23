@@ -8,7 +8,7 @@ Static B2B storefront and documentation for [hlpdata.com](https://hlpdata.com), 
 - `luxury-tracker.html`: Daily Bergdorf Goodman tracker, written by the same script with `api/luxury-tracker.json`. Its three-store comparison (`<!-- stores:NAME:start/end -->` marks, `api/luxury-stores.json`) is written nightly by `scripts/update_store_comparison.py`.
 - `datasets/index.html` & `datasets/*.html`: Full searchable, sortable catalog and individual product pages (synced automatically by `databoutique-pilot`).
 - `retail-report.html`: Portugal Retail Brand Report monthly PayPal subscription page.
-- `custom-data.html`: Custom extraction quote form (`admin.hlpdata.com/api/leads`).
+- `custom-data.html`: Custom extraction quote form (`api.hlpdata.com/api/leads`).
 - `api.html`: REST API and Amazon S3 delivery reference.
 - `about.html`, `terms.html`, `privacy.html`, `404.html`: Operator details, commercial licensing and zero-storage privacy policy.
 - `partials/`: Shared `<head>` assets (`assets.html`), header (`header.html`), footer (`footer.html`) and `ASSET_VERSION`.

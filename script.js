@@ -369,7 +369,7 @@
   }
 
   // ------------------------------------------------------------------
-  // Custom data form: validates inline, then posts to admin.hlpdata.com/api/leads, which stores the
+  // Custom data form: validates inline, then posts to api.hlpdata.com/api/leads, which stores the
   // request and redirects back here with ?sent=<reference> or ?error=<code>. The page only says
   // "received" when the server sent a reference back: it never assumes receipt.
   // ------------------------------------------------------------------
