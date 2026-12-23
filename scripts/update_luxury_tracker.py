@@ -9,7 +9,7 @@ No raw catalog rows are exported.
 
 Delivered files are deleted from the staging directory after a few weeks, so every parsed day
 is kept in --cache-dir and the series never shrinks. Days that left staging before they were
-cached come from --archive-dir (`<date>/job-*.E0005.csv`, same rows with a header line).
+cached come from --archive-dir (`<date>/job-*.E0005.csv` or `.csv.gz`, same rows with a header line).
 
 Usage on ubuntu-server:
     LUXURY_TRACKER_FEED_ID=<feed id> python3 scripts/update_luxury_tracker.py \
@@ -94,7 +94,8 @@ def find_archive_files(archive_dir: Path):
     """{date: largest job file} of the crawl archive: a day can hold an earlier, partial attempt."""
     out = {}
     for day_dir in sorted(archive_dir.glob("20??-??-??")):
-        jobs = sorted(day_dir.glob("job-*.E0005.csv"), key=lambda p: (p.stat().st_mtime, p.name))
+        files = [p for ext in ("csv", "csv.gz") for p in day_dir.glob(f"job-*.E0005.{ext}")]
+        jobs = sorted(files, key=lambda p: (p.stat().st_mtime, p.name))
         if jobs:
             out[day_dir.name] = str(jobs[-1])
     return out
@@ -119,7 +120,8 @@ def parse_day(path: str):
     qty_filled = 0
     cols = None
 
-    with open(path, encoding="utf-8", errors="replace", newline="") as f:
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8", errors="replace", newline="") as f:
         for row in csv.reader(f, delimiter=";"):
             if cols is None:
                 cols, is_header = _row_columns(row)

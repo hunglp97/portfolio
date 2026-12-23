@@ -1,4 +1,5 @@
 """Offline tests for update_luxury_tracker.py: python3 -m unittest scripts/test_update_luxury_tracker.py"""
+import gzip
 import json
 import os
 import sys
@@ -57,6 +58,15 @@ class Sources(Base):
         a = write_delivery(self.staging, "2026-12-01", rows)
         b = write_archive(self.archive, "2026-12-01", rows)
         self.assertEqual(t.parse_day(str(a)), t.parse_day(str(b)))
+
+    def test_a_packed_archive_day_reads_like_the_plain_file(self):
+        plain = write_archive(self.archive, "2026-12-01", [row("p1", "s1", price=600)])
+        want = t.parse_day(str(plain))
+        packed = Path(str(plain) + ".gz")
+        packed.write_bytes(gzip.compress(plain.read_bytes()))
+        plain.unlink()
+        self.assertEqual(t.find_archive_files(self.archive), {"2026-12-01": str(packed)})
+        self.assertEqual(t.parse_day(str(packed)), want)
 
     def test_a_day_survives_after_its_file_is_purged(self):
         old = write_delivery(self.staging, "2026-12-01", [row("p1", "s1")])
