@@ -50,12 +50,12 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261223c">
+  <link rel="stylesheet" href="style.css?v=20261223d">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)">
   <!-- Analytics: Umami Cloud, cookieless (see privacy.html) -->
   <script async src="https://cloud.umami.is/script.js" data-website-id="15652ad1-786f-4ccc-8f8e-29c595f59129"></script>
-  <script defer src="script.js?v=20261223c"></script>
+  <script defer src="script.js?v=20261223d"></script>
   <!-- /site:assets -->
   <script defer src="assets/luxury-tracker.js?v=20261220a"></script>
 </head>
@@ -109,7 +109,7 @@
         <h1>US luxury markdown and inventory tracker</h1>
         <p class="lead">Prices, discounts and stock by size at three US online stores, read every day and compared brand by brand. The latest three-store comparison covers <strong><!-- stores:products:start -->58,554<!-- stores:products:end --></strong> products and <strong><!-- stores:sizes:start -->239,101<!-- stores:sizes:end --></strong> sizes.</p>
         <div class="lt-actions">
-          <a class="btn btn-primary btn-lg" href="#plans">See feed and pricing</a>
+          <a class="btn btn-primary btn-lg" href="#plans">Try 30 days for $29</a>
           <a class="btn btn-secondary btn-lg" href="downloads/us-luxury-daily-tracker-sample.xlsx" download>Download sample workbook</a>
         </div>
 
@@ -388,7 +388,13 @@
       <section class="block" id="plans" aria-labelledby="plans-title">
         <h2 id="plans-title">Get the full files</h2>
         <p class="block-desc">This page shows totals only. The files carry every size and colour. Prices in US dollars, paid by PayPal invoice.</p>
-        <ul class="plans">
+        <ul class="plans plans-4">
+          <li class="is-main">
+            <h3>30-day trial</h3>
+            <p class="price"><span class="amount">$29</span><span class="unit">one payment</span></p>
+            <p>Thirty days of new daily files from all three stores, to test inside your team. Nothing renews by itself. One trial per company.</p>
+            <a class="btn btn-primary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%2030-day%20trial">Start a trial</a>
+          </li>
           <li>
             <h3>History file</h3>
             <p class="price"><span class="amount">$290</span><span class="unit">one payment</span></p>
@@ -401,11 +407,11 @@
             <p>A new file every day for each of the three stores, as CSV or Parquet, pushed to your Amazon S3 bucket.</p>
             <a class="btn btn-secondary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20daily%20feed">Ask for the daily feed</a>
           </li>
-          <li class="is-main">
+          <li>
             <h3>Daily feed and weekly report</h3>
             <p class="price"><span class="amount">$450</span><span class="unit">per month</span></p>
             <p>The daily feed plus a weekly analytics report: markdowns, price cuts, sell-outs and restocks by brand and store.</p>
-            <a class="btn btn-primary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20feed%20and%20weekly%20report">Ask for feed and report</a>
+            <a class="btn btn-secondary" href="mailto:sales@hlpdata.com?subject=US%20luxury%20tracker%3A%20feed%20and%20weekly%20report">Ask for feed and report</a>
           </li>
         </ul>
         <p class="plans-links"><a href="downloads/us-luxury-daily-tracker-sample.xlsx" download>Sample workbook (XLSX)</a> <a href="downloads/us-luxury-daily-tracker-data-dictionary.pdf">Data dictionary (PDF)</a> <a href="downloads/us-luxury-holiday-markdowns-2026.pdf">Holiday markdown study (PDF)</a> <a href="api/luxury-tracker.json" download>Bergdorf totals (JSON)</a> <a href="api/luxury-stores.json" download>Three-store totals (JSON)</a> <a href="custom-data.html">Another retailer</a></p>
