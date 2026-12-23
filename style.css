@@ -437,6 +437,13 @@ code, pre {
   .menu-ready .mobile-menu[data-open="true"] { display: block; }
 }
 
+/* Collapse the menu before script.js runs, so the page does not jump up when it does.
+   Without scripting the open menu above stays. */
+@media (max-width: 860px) and (scripting: enabled) {
+  .site-header:not(.menu-ready) .menu-button { display: inline-flex; }
+  .site-header:not(.menu-ready) .mobile-menu { display: none; }
+}
+
 /* ==========================================================================
    Buttons & Links (One unified button system, sharp radius, tactile press)
    ========================================================================== */
