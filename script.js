@@ -393,10 +393,10 @@
     const title = document.getElementById('formStatusTitle');
     const text = document.getElementById('formStatusText');
     if (sent) {
-      title.textContent = 'Request received';
+      title.textContent = box.dataset.sentTitle || 'Request received';
       text.textContent = (/^HLP-[0-9A-F]{6}$/.test(sent) ? 'Your reference is ' + sent + '. ' : '') +
-        'We reply by email to the address you gave, usually with questions or a quote.';
-      hlpTrack('generate_lead', { page: window.location.pathname, method: 'custom_form' });
+        (box.dataset.sentText || 'We reply by email to the address you gave, usually with questions or a quote.');
+      hlpTrack('generate_lead', { page: window.location.pathname, method: box.dataset.method || 'custom_form' });
     } else {
       box.classList.add('is-error');
       title.textContent = 'Your request was not sent';

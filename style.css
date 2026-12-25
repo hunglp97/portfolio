@@ -2414,3 +2414,8 @@ textarea { min-height: 112px; resize: vertical; }
 /* Four plans: two by two on tablets, one row on wide screens */
 @media (min-width: 640px) { .plans.plans-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1120px) { .plans.plans-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .plans-4 > li { padding: 24px; } }
+
+/* Reseller report: "brand + category" labels need more room than a brand name */
+@media (min-width: 640px) {
+  .bars.is-long li { grid-template-columns: 200px minmax(0, 1fr) auto; }
+}
