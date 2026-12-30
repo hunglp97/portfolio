@@ -5,27 +5,27 @@
     "schema": "size-level",
     "currency": "USD",
     "first_date": "2026-10-22",
-    "latest_date": "2026-12-29",
-    "ref_30d_date": "2026-11-29",
-    "days_tracked": 69,
-    "total_sku_observations": 8866545,
-    "latest_products": 39247,
-    "latest_skus": 185123,
-    "latest_markdown_products": 7420,
-    "latest_markdown_pct": 18.91,
-    "markdown_delta_30d_pp": 3.36,
-    "markdown_delta_30d_matched_products": 15345,
+    "latest_date": "2026-12-30",
+    "ref_30d_date": "2026-11-30",
+    "days_tracked": 70,
+    "total_sku_observations": 9052675,
+    "latest_products": 39448,
+    "latest_skus": 186130,
+    "latest_markdown_products": 7481,
+    "latest_markdown_pct": 18.96,
+    "markdown_delta_30d_pp": 3.35,
+    "markdown_delta_30d_matched_products": 15372,
     "latest_avg_discount_pct": 44.7,
-    "latest_in_stock_pct": 63.54,
+    "latest_in_stock_pct": 63.5,
     "qty_filled_pct": 96.5,
     "price_cuts_7d": 5284,
-    "price_hikes_7d": 2278,
-    "stockouts_7d": 9423,
-    "restocks_7d": 3118,
-    "sellout_rate_7d_pct": 5.8,
-    "sellout_sizes_compared": 120817,
-    "new_products_7d": 1880,
-    "brands_tracked": 1080,
+    "price_hikes_7d": 2277,
+    "stockouts_7d": 9290,
+    "restocks_7d": 3218,
+    "sellout_rate_7d_pct": 5.9,
+    "sellout_sizes_compared": 121275,
+    "new_products_7d": 1846,
+    "brands_tracked": 1085,
     "missing_dates": [],
     "coverage_changes": [
       {
@@ -49,7 +49,7 @@
         "products_after": 40972
       }
     ],
-    "generated_at_utc": "2026-12-29T06:00:25Z"
+    "generated_at_utc": "2026-12-30T06:00:30Z"
   },
   "same_product_markdown": [
     {
@@ -257,72 +257,76 @@
     },
     {
       "start": "2026-12-14",
-      "end": "2026-12-29",
-      "products": 35818,
+      "end": "2026-12-30",
+      "products": 35640,
       "points": [
         {
           "date": "2026-12-14",
-          "markdown_pct": 14.7
+          "markdown_pct": 14.58
         },
         {
           "date": "2026-12-15",
-          "markdown_pct": 15.09
+          "markdown_pct": 14.97
         },
         {
           "date": "2026-12-16",
-          "markdown_pct": 15.08
+          "markdown_pct": 14.96
         },
         {
           "date": "2026-12-17",
-          "markdown_pct": 15.08
+          "markdown_pct": 14.96
         },
         {
           "date": "2026-12-18",
-          "markdown_pct": 15.23
+          "markdown_pct": 15.12
         },
         {
           "date": "2026-12-19",
-          "markdown_pct": 15.23
+          "markdown_pct": 15.11
         },
         {
           "date": "2026-12-20",
-          "markdown_pct": 15.23
+          "markdown_pct": 15.11
         },
         {
           "date": "2026-12-21",
-          "markdown_pct": 15.23
+          "markdown_pct": 15.11
         },
         {
           "date": "2026-12-22",
-          "markdown_pct": 15.21
+          "markdown_pct": 15.09
         },
         {
           "date": "2026-12-23",
-          "markdown_pct": 15.21
+          "markdown_pct": 15.09
         },
         {
           "date": "2026-12-24",
-          "markdown_pct": 16.56
+          "markdown_pct": 16.44
         },
         {
           "date": "2026-12-25",
-          "markdown_pct": 16.58
+          "markdown_pct": 16.46
         },
         {
           "date": "2026-12-26",
-          "markdown_pct": 16.58
+          "markdown_pct": 16.46
         },
         {
           "date": "2026-12-27",
-          "markdown_pct": 18.78
+          "markdown_pct": 18.61
         },
         {
           "date": "2026-12-28",
-          "markdown_pct": 18.78
+          "markdown_pct": 18.61
         },
         {
           "date": "2026-12-29",
-          "markdown_pct": 18.79
+          "markdown_pct": 18.61
+        },
+        {
+          "date": "2026-12-30",
+          "markdown_pct": 18.61
         }
       ]
     }
@@ -330,107 +334,107 @@
   "price_bands": [
     {
       "label": "Under $250",
-      "products": 8629,
-      "share_pct": 12.5
+      "products": 8672,
+      "share_pct": 12.6
     },
     {
       "label": "$250 to $499",
-      "products": 7328,
-      "share_pct": 23.2
+      "products": 7366,
+      "share_pct": 23.3
     },
     {
       "label": "$500 to $999",
-      "products": 8190,
+      "products": 8256,
       "share_pct": 24.4
     },
     {
       "label": "$1,000 to $2,499",
-      "products": 8078,
-      "share_pct": 22.5
+      "products": 8125,
+      "share_pct": 22.6
     },
     {
       "label": "$2,500 to $4,999",
-      "products": 4042,
-      "share_pct": 16.3
+      "products": 4055,
+      "share_pct": 16.4
     },
     {
       "label": "$5,000 and up",
-      "products": 2980,
-      "share_pct": 5.3
+      "products": 2974,
+      "share_pct": 5.4
     }
   ],
   "discount_depth": [
     {
       "label": "Under 20% off",
-      "products": 24,
+      "products": 25,
       "share_pct": 0.3
     },
     {
       "label": "20 to 29% off",
-      "products": 185,
+      "products": 187,
       "share_pct": 2.5
     },
     {
       "label": "30 to 39% off",
-      "products": 1562,
-      "share_pct": 21.1
+      "products": 1566,
+      "share_pct": 20.9
     },
     {
       "label": "40 to 49% off",
-      "products": 3108,
-      "share_pct": 41.9
+      "products": 3118,
+      "share_pct": 41.7
     },
     {
       "label": "50 to 59% off",
-      "products": 684,
-      "share_pct": 9.2
+      "products": 701,
+      "share_pct": 9.4
     },
     {
       "label": "60% off or more",
-      "products": 1857,
-      "share_pct": 25.0
+      "products": 1884,
+      "share_pct": 25.2
     }
   ],
   "sellout_leaders_7d": [
     {
       "brand": "Alexandre Birman",
-      "sizes": 484,
-      "sellout_rate_pct": 20.0
+      "sizes": 477,
+      "sellout_rate_pct": 20.3
     },
     {
       "brand": "Brunello Cucinelli",
-      "sizes": 2620,
-      "sellout_rate_pct": 17.9
+      "sizes": 2640,
+      "sellout_rate_pct": 18.6
+    },
+    {
+      "brand": "Bergdorf Goodman",
+      "sizes": 569,
+      "sellout_rate_pct": 17.2
     },
     {
       "brand": "Gabriela Hearst",
-      "sizes": 649,
-      "sellout_rate_pct": 15.4
+      "sizes": 670,
+      "sellout_rate_pct": 15.1
     },
     {
-      "brand": "Maison Margiela",
-      "sizes": 302,
-      "sellout_rate_pct": 14.2
+      "brand": "McQueen",
+      "sizes": 564,
+      "sellout_rate_pct": 14.7
     },
     {
       "brand": "Valentino Garavani",
-      "sizes": 2324,
-      "sellout_rate_pct": 13.9
+      "sizes": 2377,
+      "sellout_rate_pct": 14.6
     },
     {
       "brand": "Gianvito Rossi",
-      "sizes": 1977,
-      "sellout_rate_pct": 13.4
+      "sizes": 1982,
+      "sellout_rate_pct": 13.6
     },
     {
       "brand": "Molo",
-      "sizes": 416,
-      "sellout_rate_pct": 12.3
-    },
-    {
-      "brand": "Hanro",
-      "sizes": 368,
-      "sellout_rate_pct": 11.4
+      "sizes": 429,
+      "sellout_rate_pct": 12.4
     }
   ],
   "price_cut_leaders_7d": [
@@ -1502,53 +1506,68 @@
       "price_hikes": 2256,
       "stockouts": 651,
       "restocks": 572
+    },
+    {
+      "date": "2026-12-30",
+      "products": 39448,
+      "skus": 186130,
+      "markdown_products": 7481,
+      "markdown_pct": 18.96,
+      "avg_discount_pct": 44.7,
+      "in_stock_pct": 63.5,
+      "new_products": 546,
+      "removed_products": 345,
+      "price_cuts": 0,
+      "price_hikes": 0,
+      "stockouts": 1037,
+      "restocks": 1123
     }
   ],
   "departments": [
     {
       "department": "Women",
-      "products": 18410,
-      "skus": 123335,
+      "products": 18610,
+      "skus": 124023,
       "markdown_pct": 30.2,
       "markdown_delta_30d_pp": 4.1,
       "avg_discount_pct": 47.2,
       "median_price_usd": 750,
-      "in_stock_pct": 61.4
+      "in_stock_pct": 61.2
     },
     {
       "department": "Men",
-      "products": 5782,
-      "skus": 35003,
-      "markdown_pct": 15.9,
+      "products": 5776,
+      "skus": 35273,
+      "markdown_pct": 15.8,
       "markdown_delta_30d_pp": 8.4,
-      "avg_discount_pct": 36.9,
-      "median_price_usd": 832,
-      "in_stock_pct": 55.1
+      "avg_discount_pct": 36.8,
+      "median_price_usd": 840,
+      "in_stock_pct": 55.6
     },
     {
       "department": "Home",
-      "products": 5430,
-      "skus": 6224,
-      "markdown_pct": 8.6,
+      "products": 5417,
+      "skus": 6211,
+      "markdown_pct": 8.4,
       "markdown_delta_30d_pp": 2.2,
-      "avg_discount_pct": 39.9,
-      "median_price_usd": 237,
+      "avg_discount_pct": 39.8,
+      "median_price_usd": 235,
       "in_stock_pct": 97.4
     },
     {
       "department": "Jewelry",
-      "products": 4397,
-      "skus": 7842,
-      "markdown_pct": 2.9,
+      "products": 4406,
+      "skus": 7856,
+      "markdown_pct": 3.1,
       "markdown_delta_30d_pp": 0.5,
-      "avg_discount_pct": 31.7,
+      "avg_discount_pct": 32.8,
       "median_price_usd": 3200,
       "in_stock_pct": 83.1
     },
     {
       "department": "Beauty",
-      "products": 3888,
-      "skus": 5987,
+      "products": 3887,
+      "skus": 5992,
       "markdown_pct": 0.1,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 50.1,
@@ -1557,170 +1576,170 @@
     },
     {
       "department": "Kids",
-      "products": 1337,
-      "skus": 6729,
-      "markdown_pct": 26.1,
+      "products": 1349,
+      "skus": 6772,
+      "markdown_pct": 25.8,
       "markdown_delta_30d_pp": 0.9,
       "avg_discount_pct": 36.3,
       "median_price_usd": 91,
-      "in_stock_pct": 60.4
+      "in_stock_pct": 60.6
     }
   ],
   "brands": [
     {
       "brand": "Prada",
-      "products": 889,
-      "skus": 5469,
+      "products": 891,
+      "skus": 5470,
       "markdown_pct": 0.0,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 0.0,
       "median_price_usd": 2150,
-      "in_stock_pct": 63.0,
-      "sellout_rate_7d_pct": 1.4,
-      "stockouts_7d": 70,
-      "restocks_7d": 54,
-      "new_products_30d": 70,
+      "in_stock_pct": 63.2,
+      "sellout_rate_7d_pct": 1.1,
+      "stockouts_7d": 60,
+      "restocks_7d": 44,
+      "new_products_30d": 73,
       "price_cuts_30d": 49
     },
     {
       "brand": "TOM FORD",
-      "products": 804,
-      "skus": 3479,
-      "markdown_pct": 6.2,
+      "products": 814,
+      "skus": 3523,
+      "markdown_pct": 7.0,
       "markdown_delta_30d_pp": 1.4,
-      "avg_discount_pct": 49.1,
+      "avg_discount_pct": 49.5,
       "median_price_usd": 595,
-      "in_stock_pct": 61.3,
-      "sellout_rate_7d_pct": 3.5,
-      "stockouts_7d": 109,
-      "restocks_7d": 43,
-      "new_products_30d": 155,
+      "in_stock_pct": 60.9,
+      "sellout_rate_7d_pct": 3.9,
+      "stockouts_7d": 117,
+      "restocks_7d": 36,
+      "new_products_30d": 167,
       "price_cuts_30d": 109
     },
     {
       "brand": "Moncler",
-      "products": 657,
-      "skus": 3613,
+      "products": 656,
+      "skus": 3588,
       "markdown_pct": 0.5,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 33.3,
-      "median_price_usd": 870,
-      "in_stock_pct": 61.2,
-      "sellout_rate_7d_pct": 4.9,
-      "stockouts_7d": 123,
-      "restocks_7d": 37,
-      "new_products_30d": 70,
+      "median_price_usd": 855,
+      "in_stock_pct": 60.1,
+      "sellout_rate_7d_pct": 4.7,
+      "stockouts_7d": 122,
+      "restocks_7d": 47,
+      "new_products_30d": 75,
       "price_cuts_30d": 63
     },
     {
       "brand": "LOEWE",
-      "products": 643,
-      "skus": 2033,
+      "products": 650,
+      "skus": 2067,
       "markdown_pct": 12.8,
       "markdown_delta_30d_pp": 2.4,
-      "avg_discount_pct": 41.2,
+      "avg_discount_pct": 40.8,
       "median_price_usd": 990,
-      "in_stock_pct": 72.8,
-      "sellout_rate_7d_pct": 4.8,
-      "stockouts_7d": 123,
-      "restocks_7d": 33,
-      "new_products_30d": 99,
+      "in_stock_pct": 74.1,
+      "sellout_rate_7d_pct": 2.9,
+      "stockouts_7d": 89,
+      "restocks_7d": 62,
+      "new_products_30d": 110,
       "price_cuts_30d": 41
     },
     {
       "brand": "Brunello Cucinelli",
-      "products": 587,
-      "skus": 4271,
-      "markdown_pct": 44.1,
-      "markdown_delta_30d_pp": 38.3,
-      "avg_discount_pct": 36.7,
-      "median_price_usd": 1600,
-      "in_stock_pct": 51.9,
-      "sellout_rate_7d_pct": 17.9,
-      "stockouts_7d": 540,
-      "restocks_7d": 71,
-      "new_products_30d": 78,
+      "products": 593,
+      "skus": 4301,
+      "markdown_pct": 43.8,
+      "markdown_delta_30d_pp": 37.7,
+      "avg_discount_pct": 37.0,
+      "median_price_usd": 1590,
+      "in_stock_pct": 51.3,
+      "sellout_rate_7d_pct": 18.6,
+      "stockouts_7d": 558,
+      "restocks_7d": 59,
+      "new_products_30d": 86,
       "price_cuts_30d": 253
     },
     {
       "brand": "Sydney Evan",
-      "products": 567,
-      "skus": 627,
+      "products": 568,
+      "skus": 628,
       "markdown_pct": 0.0,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 0.0,
       "median_price_usd": 1575,
-      "in_stock_pct": 93.1,
+      "in_stock_pct": 93.2,
       "sellout_rate_7d_pct": 0.0,
       "stockouts_7d": 0,
       "restocks_7d": 0,
-      "new_products_30d": 23,
+      "new_products_30d": 24,
       "price_cuts_30d": 0
     },
     {
       "brand": "Bottega Veneta",
-      "products": 518,
-      "skus": 1968,
+      "products": 523,
+      "skus": 1984,
       "markdown_pct": 0.2,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 50.0,
       "median_price_usd": 1500,
-      "in_stock_pct": 67.0,
-      "sellout_rate_7d_pct": 2.5,
-      "stockouts_7d": 40,
-      "restocks_7d": 12,
-      "new_products_30d": 73,
+      "in_stock_pct": 67.8,
+      "sellout_rate_7d_pct": 1.3,
+      "stockouts_7d": 19,
+      "restocks_7d": 30,
+      "new_products_30d": 78,
       "price_cuts_30d": 9
     },
     {
       "brand": "Giorgio Armani",
-      "products": 517,
-      "skus": 3654,
-      "markdown_pct": 23.8,
+      "products": 515,
+      "skus": 3635,
+      "markdown_pct": 23.7,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 40.3,
       "median_price_usd": 1797,
-      "in_stock_pct": 45.8,
-      "sellout_rate_7d_pct": 1.9,
-      "stockouts_7d": 42,
-      "restocks_7d": 40,
+      "in_stock_pct": 45.9,
+      "sellout_rate_7d_pct": 2.1,
+      "stockouts_7d": 45,
+      "restocks_7d": 34,
       "new_products_30d": 43,
       "price_cuts_30d": 14
     },
     {
       "brand": "Valentino Garavani",
-      "products": 487,
-      "skus": 3866,
-      "markdown_pct": 23.0,
+      "products": 497,
+      "skus": 3957,
+      "markdown_pct": 23.7,
       "markdown_delta_30d_pp": 1.4,
       "avg_discount_pct": 53.7,
       "median_price_usd": 1590,
-      "in_stock_pct": 55.6,
-      "sellout_rate_7d_pct": 13.9,
-      "stockouts_7d": 509,
-      "restocks_7d": 95,
-      "new_products_30d": 133,
+      "in_stock_pct": 55.9,
+      "sellout_rate_7d_pct": 14.6,
+      "stockouts_7d": 493,
+      "restocks_7d": 138,
+      "new_products_30d": 148,
       "price_cuts_30d": 192
     },
     {
       "brand": "Saint Laurent",
-      "products": 481,
-      "skus": 1616,
+      "products": 486,
+      "skus": 1650,
       "markdown_pct": 1.0,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 37.0,
-      "median_price_usd": 1420,
-      "in_stock_pct": 59.5,
-      "sellout_rate_7d_pct": 4.1,
-      "stockouts_7d": 46,
-      "restocks_7d": 20,
-      "new_products_30d": 79,
+      "median_price_usd": 1400,
+      "in_stock_pct": 60.1,
+      "sellout_rate_7d_pct": 3.1,
+      "stockouts_7d": 33,
+      "restocks_7d": 46,
+      "new_products_30d": 89,
       "price_cuts_30d": 34
     },
     {
       "brand": "L'Objet",
-      "products": 395,
-      "skus": 453,
+      "products": 396,
+      "skus": 454,
       "markdown_pct": 0.0,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 0.0,
@@ -1729,73 +1748,103 @@
       "sellout_rate_7d_pct": 0.0,
       "stockouts_7d": 0,
       "restocks_7d": 0,
-      "new_products_30d": 16,
+      "new_products_30d": 17,
       "price_cuts_30d": 0
     },
     {
       "brand": "Chloe",
-      "products": 363,
-      "skus": 1714,
-      "markdown_pct": 22.6,
+      "products": 373,
+      "skus": 1732,
+      "markdown_pct": 23.3,
       "markdown_delta_30d_pp": 0.0,
-      "avg_discount_pct": 49.8,
-      "median_price_usd": 1350,
-      "in_stock_pct": 58.3,
-      "sellout_rate_7d_pct": 10.4,
-      "stockouts_7d": 147,
-      "restocks_7d": 57,
-      "new_products_30d": 73,
+      "avg_discount_pct": 49.6,
+      "median_price_usd": 1328,
+      "in_stock_pct": 58.8,
+      "sellout_rate_7d_pct": 10.2,
+      "stockouts_7d": 137,
+      "restocks_7d": 42,
+      "new_products_30d": 82,
       "price_cuts_30d": 123
     },
     {
       "brand": "ZEGNA",
-      "products": 328,
-      "skus": 2132,
+      "products": 327,
+      "skus": 2131,
       "markdown_pct": 11.3,
       "markdown_delta_30d_pp": 19.9,
       "avg_discount_pct": 30.9,
       "median_price_usd": 990,
-      "in_stock_pct": 49.9,
-      "sellout_rate_7d_pct": 2.1,
-      "stockouts_7d": 32,
-      "restocks_7d": 25,
+      "in_stock_pct": 49.6,
+      "sellout_rate_7d_pct": 2.4,
+      "stockouts_7d": 35,
+      "restocks_7d": 24,
       "new_products_30d": 32,
       "price_cuts_30d": 59
     },
     {
       "brand": "Akris",
-      "products": 323,
-      "skus": 1943,
-      "markdown_pct": 24.8,
+      "products": 325,
+      "skus": 1951,
+      "markdown_pct": 25.2,
       "markdown_delta_30d_pp": 1.0,
-      "avg_discount_pct": 47.5,
-      "median_price_usd": 2090,
-      "in_stock_pct": 53.2,
-      "sellout_rate_7d_pct": 4.3,
-      "stockouts_7d": 53,
-      "restocks_7d": 19,
-      "new_products_30d": 43,
+      "avg_discount_pct": 47.6,
+      "median_price_usd": 2030,
+      "in_stock_pct": 52.8,
+      "sellout_rate_7d_pct": 4.9,
+      "stockouts_7d": 61,
+      "restocks_7d": 16,
+      "new_products_30d": 45,
       "price_cuts_30d": 83
     },
     {
+      "brand": "The Row",
+      "products": 315,
+      "skus": 2628,
+      "markdown_pct": 17.5,
+      "markdown_delta_30d_pp": 0.9,
+      "avg_discount_pct": 51.9,
+      "median_price_usd": 1290,
+      "in_stock_pct": 43.7,
+      "sellout_rate_7d_pct": 7.4,
+      "stockouts_7d": 111,
+      "restocks_7d": 75,
+      "new_products_30d": 107,
+      "price_cuts_30d": 61
+    },
+    {
       "brand": "Vince",
-      "products": 312,
-      "skus": 2604,
-      "markdown_pct": 42.0,
-      "markdown_delta_30d_pp": 4.5,
+      "products": 311,
+      "skus": 2592,
+      "markdown_pct": 41.8,
+      "markdown_delta_30d_pp": 4.6,
       "avg_discount_pct": 49.4,
-      "median_price_usd": 278,
-      "in_stock_pct": 67.2,
+      "median_price_usd": 279,
+      "in_stock_pct": 67.6,
       "sellout_rate_7d_pct": 4.8,
-      "stockouts_7d": 119,
-      "restocks_7d": 48,
-      "new_products_30d": 74,
+      "stockouts_7d": 121,
+      "restocks_7d": 41,
+      "new_products_30d": 77,
       "price_cuts_30d": 123
     },
     {
+      "brand": "FERRAGAMO",
+      "products": 308,
+      "skus": 2020,
+      "markdown_pct": 12.0,
+      "markdown_delta_30d_pp": 0.7,
+      "avg_discount_pct": 45.3,
+      "median_price_usd": 576,
+      "in_stock_pct": 50.0,
+      "sellout_rate_7d_pct": 8.5,
+      "stockouts_7d": 129,
+      "restocks_7d": 24,
+      "new_products_30d": 79,
+      "price_cuts_30d": 49
+    },
+    {
       "brand": "Ginori 1735",
-      "products": 309,
-      "skus": 309,
+      "products": 306,
+      "skus": 306,
       "markdown_pct": 0.0,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 0.0,
@@ -1808,139 +1857,109 @@
       "price_cuts_30d": 0
     },
     {
-      "brand": "FERRAGAMO",
-      "products": 303,
-      "skus": 1933,
-      "markdown_pct": 10.6,
-      "markdown_delta_30d_pp": 0.0,
-      "avg_discount_pct": 46.7,
-      "median_price_usd": 572,
-      "in_stock_pct": 51.7,
-      "sellout_rate_7d_pct": 8.0,
-      "stockouts_7d": 127,
-      "restocks_7d": 36,
-      "new_products_30d": 69,
-      "price_cuts_30d": 49
-    },
-    {
-      "brand": "The Row",
-      "products": 300,
-      "skus": 2506,
-      "markdown_pct": 17.7,
-      "markdown_delta_30d_pp": 0.9,
-      "avg_discount_pct": 52.5,
-      "median_price_usd": 1255,
-      "in_stock_pct": 42.7,
-      "sellout_rate_7d_pct": 9.1,
-      "stockouts_7d": 137,
-      "restocks_7d": 64,
-      "new_products_30d": 86,
-      "price_cuts_30d": 61
-    },
-    {
       "brand": "Christian Louboutin",
-      "products": 296,
-      "skus": 4105,
+      "products": 304,
+      "skus": 4248,
       "markdown_pct": 1.0,
       "markdown_delta_30d_pp": 0.0,
       "avg_discount_pct": 46.7,
       "median_price_usd": 1095,
-      "in_stock_pct": 63.5,
-      "sellout_rate_7d_pct": 2.5,
-      "stockouts_7d": 94,
-      "restocks_7d": 84,
-      "new_products_30d": 49,
+      "in_stock_pct": 65.9,
+      "sellout_rate_7d_pct": 1.8,
+      "stockouts_7d": 77,
+      "restocks_7d": 236,
+      "new_products_30d": 57,
       "price_cuts_30d": 18
     },
     {
       "brand": "FRAME",
       "products": 293,
-      "skus": 2269,
+      "skus": 2272,
       "markdown_pct": 43.7,
       "markdown_delta_30d_pp": 0.0,
-      "avg_discount_pct": 43.7,
+      "avg_discount_pct": 43.8,
       "median_price_usd": 291,
-      "in_stock_pct": 63.3,
-      "sellout_rate_7d_pct": 6.5,
-      "stockouts_7d": 128,
-      "restocks_7d": 44,
-      "new_products_30d": 88,
+      "in_stock_pct": 63.6,
+      "sellout_rate_7d_pct": 6.9,
+      "stockouts_7d": 132,
+      "restocks_7d": 47,
+      "new_products_30d": 92,
       "price_cuts_30d": 97
     },
     {
       "brand": "SIMKHAI",
-      "products": 285,
-      "skus": 1666,
-      "markdown_pct": 44.2,
-      "markdown_delta_30d_pp": 2.4,
-      "avg_discount_pct": 55.4,
-      "median_price_usd": 373,
-      "in_stock_pct": 70.9,
-      "sellout_rate_7d_pct": 10.4,
-      "stockouts_7d": 150,
-      "restocks_7d": 45,
-      "new_products_30d": 72,
+      "products": 290,
+      "skus": 1680,
+      "markdown_pct": 44.8,
+      "markdown_delta_30d_pp": 2.5,
+      "avg_discount_pct": 55.7,
+      "median_price_usd": 369,
+      "in_stock_pct": 70.7,
+      "sellout_rate_7d_pct": 11.3,
+      "stockouts_7d": 159,
+      "restocks_7d": 43,
+      "new_products_30d": 79,
       "price_cuts_30d": 144
     },
     {
-      "brand": "Balenciaga",
-      "products": 278,
-      "skus": 1041,
-      "markdown_pct": 17.3,
-      "markdown_delta_30d_pp": 0.0,
-      "avg_discount_pct": 52.4,
-      "median_price_usd": 1562,
-      "in_stock_pct": 66.6,
-      "sellout_rate_7d_pct": 9.0,
-      "stockouts_7d": 84,
-      "restocks_7d": 11,
+      "brand": "Ulla Johnson",
+      "products": 280,
+      "skus": 1787,
+      "markdown_pct": 46.4,
+      "markdown_delta_30d_pp": 5.3,
+      "avg_discount_pct": 52.7,
+      "median_price_usd": 490,
+      "in_stock_pct": 70.3,
+      "sellout_rate_7d_pct": 7.8,
+      "stockouts_7d": 117,
+      "restocks_7d": 37,
       "new_products_30d": 66,
+      "price_cuts_30d": 93
+    },
+    {
+      "brand": "Manolo Blahnik",
+      "products": 278,
+      "skus": 4454,
+      "markdown_pct": 26.6,
+      "markdown_delta_30d_pp": 2.5,
+      "avg_discount_pct": 53.4,
+      "median_price_usd": 985,
+      "in_stock_pct": 65.0,
+      "sellout_rate_7d_pct": 12.2,
+      "stockouts_7d": 531,
+      "restocks_7d": 118,
+      "new_products_30d": 45,
+      "price_cuts_30d": 140
+    },
+    {
+      "brand": "Balenciaga",
+      "products": 277,
+      "skus": 1043,
+      "markdown_pct": 16.6,
+      "markdown_delta_30d_pp": 0.0,
+      "avg_discount_pct": 52.7,
+      "median_price_usd": 1534,
+      "in_stock_pct": 68.3,
+      "sellout_rate_7d_pct": 5.3,
+      "stockouts_7d": 57,
+      "restocks_7d": 28,
+      "new_products_30d": 70,
       "price_cuts_30d": 97
     },
     {
       "brand": "L'AGENCE",
-      "products": 271,
-      "skus": 2287,
-      "markdown_pct": 41.3,
-      "markdown_delta_30d_pp": -4.1,
-      "avg_discount_pct": 47.1,
-      "median_price_usd": 285,
-      "in_stock_pct": 65.3,
-      "sellout_rate_7d_pct": 7.4,
-      "stockouts_7d": 149,
-      "restocks_7d": 57,
-      "new_products_30d": 77,
+      "products": 274,
+      "skus": 2306,
+      "markdown_pct": 40.5,
+      "markdown_delta_30d_pp": -4.0,
+      "avg_discount_pct": 47.3,
+      "median_price_usd": 280,
+      "in_stock_pct": 65.6,
+      "sellout_rate_7d_pct": 8.2,
+      "stockouts_7d": 153,
+      "restocks_7d": 49,
+      "new_products_30d": 83,
       "price_cuts_30d": 102
-    },
-    {
-      "brand": "Manolo Blahnik",
-      "products": 270,
-      "skus": 4340,
-      "markdown_pct": 24.4,
-      "markdown_delta_30d_pp": 2.5,
-      "avg_discount_pct": 52.8,
-      "median_price_usd": 995,
-      "in_stock_pct": 66.0,
-      "sellout_rate_7d_pct": 10.4,
-      "stockouts_7d": 521,
-      "restocks_7d": 103,
-      "new_products_30d": 35,
-      "price_cuts_30d": 140
-    },
-    {
-      "brand": "Michael Aram",
-      "products": 269,
-      "skus": 269,
-      "markdown_pct": 0.0,
-      "markdown_delta_30d_pp": 0.0,
-      "avg_discount_pct": 0.0,
-      "median_price_usd": 205,
-      "in_stock_pct": 100.0,
-      "sellout_rate_7d_pct": 0.0,
-      "stockouts_7d": 0,
-      "restocks_7d": 0,
-      "new_products_30d": 41,
-      "price_cuts_30d": 0
     }
   ],
   "recent_price_cuts": [
