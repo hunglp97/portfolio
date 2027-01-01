@@ -1,51 +1,51 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "currency": "USD",
  "stores": [
   {
    "store": "bergdorf",
    "name": "Bergdorf Goodman",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "first_date": "2026-10-22",
-   "days": 71,
-   "products": 45699,
-   "sizes": 186282,
+   "days": 72,
+   "products": 45698,
+   "sizes": 186329,
    "brands": 1086,
-   "markdown_pct": 16.9,
+   "markdown_pct": 16.8,
    "in_stock_pct": 63.5,
-   "price_cuts_7d": 1567,
-   "sizes_gone_7d": 7440,
-   "sizes_back_7d": 3079
+   "price_cuts_7d": 1548,
+   "sizes_gone_7d": 6409,
+   "sizes_back_7d": 3190
   },
   {
    "store": "24s",
    "name": "24S",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "first_date": "2026-12-20",
-   "days": 12,
-   "products": 6735,
-   "sizes": 17892,
+   "days": 13,
+   "products": 6715,
+   "sizes": 17851,
    "brands": 95,
-   "markdown_pct": 16.6,
+   "markdown_pct": 16.5,
    "in_stock_pct": 60.9,
-   "price_cuts_7d": 6,
-   "sizes_gone_7d": 297,
-   "sizes_back_7d": 163
+   "price_cuts_7d": 7,
+   "sizes_gone_7d": 305,
+   "sizes_back_7d": 140
   },
   {
    "store": "shopbop",
    "name": "Shopbop",
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "first_date": "2026-12-08",
-   "days": 24,
-   "products": 4027,
-   "sizes": 24441,
+   "days": 25,
+   "products": 4041,
+   "sizes": 24466,
    "brands": 40,
-   "markdown_pct": 34.6,
-   "in_stock_pct": 60.1,
-   "price_cuts_7d": 434,
-   "sizes_gone_7d": 2467,
-   "sizes_back_7d": 838
+   "markdown_pct": 34.8,
+   "in_stock_pct": 60.4,
+   "price_cuts_7d": 433,
+   "sizes_gone_7d": 2477,
+   "sizes_back_7d": 753
   }
  ],
  "pairs": {
@@ -58,18 +58,18 @@
     {
      "key": "therow",
      "brand": "The Row",
-     "a_pct": 17.2,
+     "a_pct": 17.8,
      "b_pct": 84.4,
-     "a_products": 294,
+     "a_products": 296,
      "b_products": 100
     },
     {
      "key": "chloe",
      "brand": "Chloé",
-     "a_pct": 21.9,
+     "a_pct": 21.7,
      "b_pct": 86.5,
-     "a_products": 416,
-     "b_products": 312
+     "a_products": 419,
+     "b_products": 310
     },
     {
      "key": "courreges",
@@ -82,41 +82,41 @@
     {
      "key": "givenchy",
      "brand": "Givenchy",
-     "a_pct": 14.6,
-     "b_pct": 47.1,
-     "a_products": 162,
+     "a_pct": 13.5,
+     "b_pct": 46.9,
+     "a_products": 160,
      "b_products": 55
     },
     {
      "key": "khaite",
      "brand": "Khaite",
-     "a_pct": 13.4,
-     "b_pct": 39.0,
-     "a_products": 233,
+     "a_pct": 14.6,
+     "b_pct": 39.1,
+     "a_products": 236,
      "b_products": 64
     },
     {
      "key": "twp",
      "brand": "TWP",
-     "a_pct": 37.1,
-     "b_pct": 60.4,
-     "a_products": 143,
-     "b_products": 51
+     "a_pct": 36.7,
+     "b_pct": 61.2,
+     "a_products": 142,
+     "b_products": 52
     },
     {
      "key": "loewe",
      "brand": "Loewe",
      "a_pct": 14.0,
-     "b_pct": 29.2,
-     "a_products": 537,
-     "b_products": 255
+     "b_pct": 28.7,
+     "a_products": 534,
+     "b_products": 254
     },
     {
      "key": "eres",
      "brand": "ERES",
      "a_pct": 0.0,
      "b_pct": 3.0,
-     "a_products": 43,
+     "a_products": 44,
      "b_products": 66
     },
     {
@@ -125,7 +125,7 @@
      "a_pct": 0.0,
      "b_pct": 0.0,
      "a_products": 29,
-     "b_products": 83
+     "b_products": 82
     },
     {
      "key": "miumiu",
@@ -154,25 +154,25 @@
     {
      "key": "burberry",
      "brand": "Burberry",
-     "a_pct": 11.3,
-     "b_pct": 8.2,
-     "a_products": 124,
-     "b_products": 70
+     "a_pct": 10.4,
+     "b_pct": 6.0,
+     "a_products": 125,
+     "b_products": 68
     },
     {
      "key": "toteme",
      "brand": "Toteme",
-     "a_pct": 22.9,
-     "b_pct": 16.9,
+     "a_pct": 22.3,
+     "b_pct": 17.5,
      "a_products": 231,
-     "b_products": 103
+     "b_products": 100
     },
     {
      "key": "maxmara",
      "brand": "Max Mara",
-     "a_pct": 44.6,
-     "b_pct": 29.1,
-     "a_products": 101,
+     "a_pct": 44.1,
+     "b_pct": 29.2,
+     "a_products": 102,
      "b_products": 274
     },
     {
@@ -184,27 +184,27 @@
      "b_products": 23
     },
     {
-     "key": "victoriabeckham",
-     "brand": "Victoria Beckham",
-     "a_pct": 63.0,
-     "b_pct": 37.8,
-     "a_products": 29,
-     "b_products": 57
-    },
-    {
      "key": "lisayang",
      "brand": "Lisa Yang",
-     "a_pct": 51.4,
-     "b_pct": 25.0,
-     "a_products": 48,
-     "b_products": 46
+     "a_pct": 50.0,
+     "b_pct": 26.7,
+     "a_products": 47,
+     "b_products": 47
+    },
+    {
+     "key": "victoriabeckham",
+     "brand": "Victoria Beckham",
+     "a_pct": 60.0,
+     "b_pct": 35.7,
+     "a_products": 27,
+     "b_products": 54
     },
     {
      "key": "balmain",
      "brand": "Balmain",
-     "a_pct": 27.7,
+     "a_pct": 28.1,
      "b_pct": 0.0,
-     "a_products": 68,
+     "a_products": 67,
      "b_products": 58
     },
     {
@@ -218,9 +218,9 @@
     {
      "key": "yvessalomon",
      "brand": "Yves Salomon",
-     "a_pct": 38.1,
+     "a_pct": 40.0,
      "b_pct": 3.3,
-     "a_products": 21,
+     "a_products": 20,
      "b_products": 47
     }
    ]
@@ -240,51 +240,51 @@
      "b_products": 40
     },
     {
-     "key": "balmain",
-     "brand": "Balmain",
-     "a_pct": 27.7,
-     "b_pct": 53.6,
-     "a_products": 68,
-     "b_products": 31
-    },
-    {
      "key": "ragbone",
      "brand": "rag & bone",
      "a_pct": 15.1,
-     "b_pct": 39.2,
+     "b_pct": 40.4,
      "a_products": 58,
-     "b_products": 218
+     "b_products": 221
+    },
+    {
+     "key": "balmain",
+     "brand": "Balmain",
+     "a_pct": 28.1,
+     "b_pct": 50.0,
+     "a_products": 67,
+     "b_products": 29
     },
     {
      "key": "aliceolivia",
      "brand": "ALICE + OLIVIA",
-     "a_pct": 40.2,
-     "b_pct": 58.6,
-     "a_products": 169,
-     "b_products": 99
+     "a_pct": 40.5,
+     "b_pct": 57.7,
+     "a_products": 168,
+     "b_products": 97
     },
     {
      "key": "burberry",
      "brand": "Burberry",
-     "a_pct": 11.3,
-     "b_pct": 27.6,
-     "a_products": 124,
+     "a_pct": 10.4,
+     "b_pct": 27.4,
+     "a_products": 125,
      "b_products": 118
     },
     {
      "key": "ramybrook",
      "brand": "Ramy Brook",
-     "a_pct": 35.5,
-     "b_pct": 50.6,
+     "a_pct": 36.1,
+     "b_pct": 50.0,
      "a_products": 156,
-     "b_products": 89
+     "b_products": 88
     },
     {
      "key": "loefflerrandall",
      "brand": "Loeffler Randall",
-     "a_pct": 8.1,
-     "b_pct": 19.0,
-     "a_products": 74,
+     "a_pct": 6.9,
+     "b_pct": 18.9,
+     "a_products": 72,
      "b_products": 138
     },
     {
@@ -292,112 +292,112 @@
      "brand": "Jil Sander",
      "a_pct": 82.8,
      "b_pct": 91.7,
-     "a_products": 37,
+     "a_products": 38,
      "b_products": 37
     },
     {
      "key": "cinqasept",
      "brand": "Cinq à Sept",
-     "a_pct": 39.0,
+     "a_pct": 39.5,
      "b_pct": 47.9,
-     "a_products": 295,
-     "b_products": 105
-    },
-    {
-     "key": "alc",
-     "brand": "A.L.C.",
-     "a_pct": 58.6,
-     "b_pct": 58.7,
-     "a_products": 222,
-     "b_products": 199
+     "a_products": 296,
+     "b_products": 103
     },
     {
      "key": "proenzaschouler",
      "brand": "Proenza Schouler",
-     "a_pct": 48.4,
-     "b_pct": 48.5,
-     "a_products": 186,
-     "b_products": 53
+     "a_pct": 48.7,
+     "b_pct": 49.7,
+     "a_products": 187,
+     "b_products": 52
     },
     {
      "key": "ullajohnson",
      "brand": "Ulla Johnson",
-     "a_pct": 45.0,
-     "b_pct": 44.8,
-     "a_products": 292,
-     "b_products": 278
+     "a_pct": 45.2,
+     "b_pct": 45.1,
+     "a_products": 293,
+     "b_products": 281
+    },
+    {
+     "key": "alc",
+     "brand": "A.L.C.",
+     "a_pct": 59.0,
+     "b_pct": 58.7,
+     "a_products": 222,
+     "b_products": 201
     },
     {
      "key": "loveshackfancy",
      "brand": "LoveShackFancy",
      "a_pct": 46.0,
-     "b_pct": 44.5,
+     "b_pct": 44.9,
      "a_products": 125,
-     "b_products": 165
+     "b_products": 167
     },
     {
      "key": "veronicabeard",
      "brand": "Veronica Beard",
-     "a_pct": 47.8,
-     "b_pct": 43.7,
-     "a_products": 275,
-     "b_products": 240
+     "a_pct": 48.0,
+     "b_pct": 44.6,
+     "a_products": 276,
+     "b_products": 239
     },
     {
      "key": "lagence",
      "brand": "L'AGENCE",
-     "a_pct": 37.7,
-     "b_pct": 31.6,
-     "a_products": 302,
-     "b_products": 214
+     "a_pct": 36.8,
+     "b_pct": 32.0,
+     "a_products": 301,
+     "b_products": 215
     },
     {
      "key": "frame",
      "brand": "FRAME",
      "a_pct": 52.6,
-     "b_pct": 43.4,
+     "b_pct": 44.3,
      "a_products": 214,
-     "b_products": 180
+     "b_products": 181
     },
     {
      "key": "stuartweitzman",
      "brand": "Stuart Weitzman",
-     "a_pct": 46.0,
+     "a_pct": 45.5,
      "b_pct": 33.3,
-     "a_products": 115,
+     "a_products": 114,
      "b_products": 33
     },
     {
      "key": "twp",
      "brand": "TWP",
-     "a_pct": 37.1,
-     "b_pct": 18.7,
-     "a_products": 143,
-     "b_products": 129
+     "a_pct": 36.7,
+     "b_pct": 18.1,
+     "a_products": 142,
+     "b_products": 128
     },
     {
      "key": "nililotan",
      "brand": "Nili Lotan",
      "a_pct": 37.8,
-     "b_pct": 18.6,
+     "b_pct": 17.3,
      "a_products": 130,
      "b_products": 160
     },
     {
      "key": "simkhai",
      "brand": "SIMKHAI",
-     "a_pct": 47.1,
-     "b_pct": 24.9,
-     "a_products": 314,
-     "b_products": 261
+     "a_pct": 46.6,
+     "b_pct": 25.2,
+     "a_products": 315,
+     "b_products": 263
     },
     {
      "key": "victoriabeckham",
      "brand": "Victoria Beckham",
-     "a_pct": 63.0,
-     "b_pct": 35.3,
-     "a_products": 29,
-     "b_products": 60
+     "a_pct": 60.0,
+     "b_pct": 34.6,
+     "a_products": 27,
+     "b_products": 61
     },
     {
      "key": "stellamccartney",
@@ -410,20 +410,15 @@
     {
      "key": "lisayang",
      "brand": "Lisa Yang",
-     "a_pct": 41.3,
-     "b_pct": 4.2,
-     "a_products": 48,
-     "b_products": 72
+     "a_pct": 40.0,
+     "b_pct": 4.4,
+     "a_products": 47,
+     "b_products": 70
     }
    ]
   }
  },
  "price_cut_calendar": [
-  {
-   "date": "2026-12-11",
-   "bergdorf": 1,
-   "shopbop": 3
-  },
   {
    "date": "2026-12-12",
    "bergdorf": 0,
@@ -523,6 +518,11 @@
    "date": "2026-12-31",
    "bergdorf": 0,
    "shopbop": 2
+  },
+  {
+   "date": "2027-01-01",
+   "bergdorf": 0,
+   "shopbop": 0
   }
  ]
 }
