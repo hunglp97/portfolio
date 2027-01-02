@@ -6,13 +6,15 @@
 
   // ------------------------------------------------------------------
   // Funnel measurement: begin_checkout, file_download, generate_lead.
-  // Sent to Umami (cookieless) once its script has loaded, otherwise dropped.
+  // Sent to Umami (cookieless). Its script is async: an event from before it has loaded waits for the
+  // page's load event, and is dropped when Umami is blocked.
   // No form content or email address is ever sent. Capture phase so the
   // Payhip overlay script cannot swallow the click first.
   // ------------------------------------------------------------------
   function hlpTrack(name, params) {
     try {
       if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, params || {});
+      else if (document.readyState !== 'complete') window.addEventListener('load', function () { hlpTrack(name, params); }, { once: true });
     } catch (e) { /* measurement must never break the page */ }
   }
   window.hlpTrack = hlpTrack;
@@ -27,10 +29,13 @@
     if (!el) return;
     const href = el.getAttribute('href') || '';
     const page = window.location.pathname;
-    if (el.classList.contains('payhip-buy-button') || /payhip\.com/i.test(href)) {
+    const plan = /^https:\/\/api\.hlpdata\.com\/buy\/([a-z_]+)/.exec(href);
+    if (plan) {
+      hlpTrack('begin_checkout', { item_id: plan[1], page: page });
+    } else if (el.classList.contains('payhip-buy-button') || /payhip\.com/i.test(href)) {
       const m = /payhip\.com\/b\/([A-Za-z0-9]+)/i.exec(href);
       hlpTrack('begin_checkout', { item_id: (m && m[1]) || el.getAttribute('data-product') || '', page: page });
-    } else if (el.tagName === 'A' && (el.hasAttribute('download') || /\.csv$/i.test(href.split('#')[0].split('?')[0]))) {
+    } else if (el.tagName === 'A' && (el.hasAttribute('download') || /\.(csv|xlsx|pdf)$/i.test(href.split('#')[0].split('?')[0]))) {
       hlpTrack('file_download', { file_name: fileNameOf(href) || el.getAttribute('download') || '' });
     } else if (/^mailto:/i.test(href)) {
       hlpTrack('generate_lead', { page: page });
