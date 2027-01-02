@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>API and data delivery | HLP Data</title>
-  <meta name="description" content="How API access and scheduled S3 delivery work for HLP Data custom feeds: authentication, endpoints, pagination and checksummed file delivery.">
+  <title>Connect the luxury price feed: files, code and free sample | HLP Data</title>
+  <meta name="description" content="Read daily luxury prices, discounts and stock by size from Bergdorf Goodman, 24S and Shopbop in your own product. Free sample feed, Python code and fixed file addresses.">
   <link rel="canonical" href="https://hlpdata.com/api.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hlpdata.com/api.html">
   <meta property="og:site_name" content="HLP Data">
-  <meta property="og:title" content="API and data delivery | HLP Data">
-  <meta property="og:description" content="API access and scheduled S3 delivery for HLP Data custom feeds.">
+  <meta property="og:title" content="Connect the luxury price feed: files, code and free sample | HLP Data">
+  <meta property="og:description" content="Read daily luxury prices, discounts and stock by size from Bergdorf Goodman, 24S and Shopbop in your own product. Free sample feed, Python code and fixed file addresses.">
   <meta property="og:image" content="https://hlpdata.com/og-image.png">
   <!-- site:assets -->
   <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
@@ -58,63 +58,86 @@
     <nav class="container breadcrumb" aria-label="Breadcrumb">
       <ol>
         <li><a href="index.html">Home</a></li>
-        <li aria-current="page">API</li>
+        <li aria-current="page">Connect the feed</li>
       </ol>
     </nav>
     <div class="container">
       <header class="page-head">
-        <h1>API and data delivery</h1>
-        <p class="lead">The datasets in the catalog are one-off CSV downloads. API access and recurring delivery come with a custom feed; this page describes how that access works once it is set up for you.</p>
+        <h1>Connect the luxury feed to your product</h1>
+        <p class="lead">Daily prices, discounts and stock by size from Bergdorf Goodman, 24S and Shopbop, at fixed web addresses your code can read. Made for price-data providers, shopping apps and AI tools. Test with the free sample first: the paid feed uses the same file names and columns.</p>
         <div class="status-line">
-          <p>Base URL <code>https://api.hlpdata.com/v1</code>. Keys are issued per custom feed.</p>
-          <a class="btn btn-primary btn-sm" href="mailto:sales@hlpdata.com?subject=API%20access">Request API access</a>
+          <p>Free sample <code>https://hlpdata.com/samples/luxury-feed</code></p>
+          <a class="btn btn-primary btn-sm" href="luxury-tracker.html#plans">See plans, from $29</a>
         </div>
       </header>
 
       <article class="prose">
-        <h2 id="authentication">Authentication</h2>
-        <p>Every request carries your API key in the <code>Authorization</code> header with the Bearer scheme.</p>
-        <pre class="code"><code>Authorization: Bearer hlp_live_xxxxxxxxxxxxxxxxxxxxxxxx
-Accept: application/json</code></pre>
+        <h2 id="example">Try it now</h2>
+        <p>This Python code finds every size that became cheaper at Bergdorf Goodman between the two newest files. It runs on the sample as it is.</p>
+        <pre class="code"><code id="example-code">import io
+import pandas as pd
+import requests
 
-        <h2 id="endpoints">Endpoints</h2>
-        <p>Responses are JSON in the same schema as the dataset files.</p>
+FEED = <span class="s">"https://hlpdata.com/samples/luxury-feed"</span>
+<span class="c"># With a paid plan: FEED = "https://api.hlpdata.com/feed/YOUR_KEY"</span>
+
+def read(name):
+    answer = requests.get(f<span class="s">"{FEED}/{name}"</span>, timeout=120)
+    answer.raise_for_status()
+    return pd.read_csv(io.BytesIO(answer.content), compression=<span class="s">"gzip"</span>)
+
+days = requests.get(f<span class="s">"{FEED}/index.json"</span>, timeout=60).json()[<span class="s">"days"</span>]
+dates = sorted(d[<span class="s">"date"</span>] for d in days if d[<span class="s">"store"</span>] == <span class="s">"bergdorf"</span>)
+old, new = (read(f<span class="s">"bergdorf_{date}.csv.gz"</span>) for date in dates[-2:])
+
+<span class="c"># One size of one colour. Shopbop has no such code:</span>
+<span class="c"># use product_code + color_info + size_info there.</span>
+sku = <span class="s">"additional_code_2"</span>
+both = new.merge(old[[sku, <span class="s">"price"</span>]], on=sku, suffixes=(<span class="s">""</span>, <span class="s">"_before"</span>))
+cuts = both[both[<span class="s">"price"</span>] &lt; both[<span class="s">"price_before"</span>]]
+show = [<span class="s">"brand"</span>, <span class="s">"product_title"</span>, <span class="s">"size_info"</span>, <span class="s">"price_before"</span>, <span class="s">"price"</span>]
+print(cuts[show].head(10).to_string(index=False))</code></pre>
+        <p>The sample holds five brands on 23 and 24 December 2026. It does not change, so use it to test code, not to follow prices. A trial starts with one file per store, so this comparison works from the second day.</p>
+
+        <h2 id="endpoints">Addresses</h2>
+        <p>Add these to the sample address, or to the private address you get after payment. STORE is <code>bergdorf</code>, <code>24s</code> or <code>shopbop</code>.</p>
         <div>
           <div class="endpoint">
-            <p class="endpoint-line"><span class="method">GET</span><span class="path">/v1/datasets</span><span class="what">Catalog index</span></p>
-            <p>Metadata for each dataset in your feed: latest collection date, record count and schema definition.</p>
+            <p class="endpoint-line"><span class="method">GET</span><span class="path">/STORE_latest.csv.gz</span><span class="what">Newest file</span></p>
+            <p>The address never changes. One row is one size and colour of one product: original price, current price, discount label, availability, and the stock level where the store publishes it.</p>
           </div>
           <div class="endpoint">
-            <p class="endpoint-line"><span class="method">GET</span><span class="path">/v1/datasets/:id/records</span><span class="what">Paginated records</span></p>
-            <p>Filtered, paginated records. Supports <code>limit</code> (default 100, maximum 1000), <code>offset</code>, <code>observed_after</code> and field filters.</p>
+            <p class="endpoint-line"><span class="method">GET</span><span class="path">/STORE_YYYY-MM-DD.csv.gz</span><span class="what">One day</span></p>
+            <p>Any day your plan covers. Paid plans can also have Parquet: the same name ending in <code>.parquet</code>.</p>
           </div>
           <div class="endpoint">
-            <p class="endpoint-line"><span class="method">GET</span><span class="path">/v1/datasets/:id/latest-export</span><span class="what">Full file</span></p>
-            <p>A short-lived pre-signed link to the latest complete snapshot as CSV or Parquet.</p>
+            <p class="endpoint-line"><span class="method">GET</span><span class="path">/index.json</span><span class="what">List of files</span></p>
+            <p>Every file you can read, with its date, number of rows, size and SHA-256. Check it to see whether a new day has arrived.</p>
+          </div>
+          <div class="endpoint">
+            <p class="endpoint-line"><span class="method">GET</span><span class="path">/dictionary.csv</span><span class="what">Columns</span></p>
+            <p>What each of the 22 columns means.</p>
           </div>
         </div>
+        <p>Open the sample: <a href="samples/luxury-feed/index.json">index.json</a>, <a href="samples/luxury-feed/dictionary.csv">dictionary.csv</a>, <a href="samples/luxury-feed/bergdorf_latest.csv.gz">bergdorf_latest.csv.gz</a>, <a href="samples/luxury-feed/24s_latest.csv.gz">24s_latest.csv.gz</a>, <a href="samples/luxury-feed/shopbop_latest.csv.gz">shopbop_latest.csv.gz</a>.</p>
 
-        <h2 id="example">Example</h2>
-        <p>Reading records into a Polars data frame in Python:</p>
-        <pre class="code"><code>import requests
-import polars as pl
-
-<span class="c"># Authenticated request</span>
-headers = {<span class="s">"Authorization"</span>: <span class="s">"Bearer hlp_live_YOUR_KEY"</span>}
-res = requests.get(<span class="s">"https://api.hlpdata.com/v1/datasets/continente-pt/records?limit=1000"</span>, headers=headers)
-df = pl.DataFrame(res.json()[<span class="s">"data"</span>])
-
-<span class="c"># Look at shelf prices and discounts</span>
-print(df.select([<span class="s">"product_title"</span>, <span class="s">"price"</span>, <span class="s">"full_price"</span>]))</code></pre>
-
-        <h2 id="s3-delivery">Scheduled delivery to your S3 bucket</h2>
-        <p>For large files (500,000 rows and up) a push to your own bucket avoids API rate limits and HTTP timeouts.</p>
+        <h2 id="key">Your key</h2>
         <ul>
-          <li>Files land at <code>s3://your-bucket/hlpdata/&lt;DATASET&gt;/&lt;DATE&gt;/data_file.csv</code>.</li>
-          <li>Each delivery is confirmed by an <code>approved.txt</code> receipt handshake.</li>
-          <li>SHA-256 checksums and a UTF-8 byte-order check come with every file.</li>
+          <li>The private address contains your key. There is no header to set. Keep it on your server and inside your team; if it leaks, write to us and we replace it.</li>
+          <li>New files are usually ready by 17:00 UTC. A day that fails our checks is held back until it is right, so read <code>index.json</code> instead of assuming a date.</li>
+          <li>Some default clients, such as <code>urllib</code> or <code>pandas.read_csv</code> with a web address, can be refused with error 403. Use <code>requests</code> as above, or send your own <code>User-Agent</code>.</li>
         </ul>
-        <p><a class="link-arrow" href="custom-data.html">Set up a custom feed with S3 delivery</a></p>
+
+        <h2 id="licence">Showing the data to your customers</h2>
+        <p>The listed plans are for use inside your team. To show the data in your own product, or to pass it on through your API, you need a separate licence. <a href="mailto:sales@hlpdata.com?subject=US%20luxury%20feed%3A%20licence%20for%20our%20product">Tell us what your users would see</a> and we send a price.</p>
+
+        <h2 id="s3-delivery">Delivery to your Amazon S3 bucket</h2>
+        <p>With the trial or a monthly plan we can also send each new file to your bucket, as <code>STORE/DATE/FILE</code> under the folder you choose. Write to <a href="mailto:sales@hlpdata.com?subject=US%20luxury%20feed%3A%20S3%20delivery">sales@hlpdata.com</a> with the bucket name and region.</p>
+
+        <h2 id="query">Search by brand or product, and MCP</h2>
+        <p>Today the feed is files. A search API and an MCP server for AI assistants are not open yet; we build them around the first customers' questions. <a href="mailto:sales@hlpdata.com?subject=US%20luxury%20feed%3A%20API%20or%20MCP%20access">Tell us what you would ask the data</a>.</p>
+
+        <p><a class="link-arrow" href="custom-data.html">Need another retailer? Ask for a custom feed</a></p>
       </article>
     </div>
   </main>

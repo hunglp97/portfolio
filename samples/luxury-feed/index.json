@@ -1,0 +1,98 @@
+{
+ "feed": "US luxury daily tracker",
+ "company": "Free sample: five brands, two days",
+ "first_date": "2026-12-23",
+ "last_date": "2026-12-24",
+ "days": [
+  {
+   "store": "bergdorf",
+   "retailer": "Bergdorf Goodman",
+   "date": "2026-12-24",
+   "rows": 1500,
+   "products": 395,
+   "brands": 5,
+   "notes": [],
+   "files": {
+    "bergdorf_2026-12-24.csv.gz": {
+     "bytes": 37882,
+     "sha256": "85c311a37d0c972e103a5255f3749cfbada17679b6de85b047c491164fc8e1bc"
+    }
+   }
+  },
+  {
+   "store": "shopbop",
+   "retailer": "Shopbop",
+   "date": "2026-12-24",
+   "rows": 596,
+   "products": 123,
+   "brands": 2,
+   "notes": [],
+   "files": {
+    "shopbop_2026-12-24.csv.gz": {
+     "bytes": 6633,
+     "sha256": "8bf3efd3134495f2916a1044107fca5a2baa22fe9b0b0999d5a3ac10e15070f2"
+    }
+   }
+  },
+  {
+   "store": "24s",
+   "retailer": "24S",
+   "date": "2026-12-24",
+   "rows": 993,
+   "products": 267,
+   "brands": 4,
+   "notes": [],
+   "files": {
+    "24s_2026-12-24.csv.gz": {
+     "bytes": 20191,
+     "sha256": "8c711c68aad6816c9768ec712e51798e044c7948762e802dc0a0184723df9616"
+    }
+   }
+  },
+  {
+   "store": "bergdorf",
+   "retailer": "Bergdorf Goodman",
+   "date": "2026-12-23",
+   "rows": 1500,
+   "products": 395,
+   "brands": 5,
+   "notes": [],
+   "files": {
+    "bergdorf_2026-12-23.csv.gz": {
+     "bytes": 37894,
+     "sha256": "6120c663bad69113f0524d65bbfaf6622bcaedb90b7e9d5aa457a84b5c3915bf"
+    }
+   }
+  },
+  {
+   "store": "shopbop",
+   "retailer": "Shopbop",
+   "date": "2026-12-23",
+   "rows": 596,
+   "products": 123,
+   "brands": 2,
+   "notes": [],
+   "files": {
+    "shopbop_2026-12-23.csv.gz": {
+     "bytes": 6639,
+     "sha256": "4e6f294b78aa6c52599cfbbae97bc661b5abfcb71d2fd24e686b74acd8323654"
+    }
+   }
+  },
+  {
+   "store": "24s",
+   "retailer": "24S",
+   "date": "2026-12-23",
+   "rows": 993,
+   "products": 267,
+   "brands": 4,
+   "notes": [],
+   "files": {
+    "24s_2026-12-23.csv.gz": {
+     "bytes": 20131,
+     "sha256": "64f7378bba6e0417c049f704a90cd2f941d753b59281c05e6ef62edcd15b1b96"
+    }
+   }
+  }
+ ]
+}

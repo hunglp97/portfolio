@@ -1,0 +1,23 @@
+column,meaning
+website_name,Retailer
+competence_date,Date of the file
+country_code,Country
+currency_code,Currency
+product_code,Retailer product id. Use it to group sizes and colours
+additional_code_1,Retailer item or model code
+additional_code_2,Retailer SKU id (Shopbop publishes none: use product_code + color_info + size_info)
+additional_code_3,"Second code: SKU id at Bergdorf Goodman, HS code at 24S"
+brand,Brand as shown
+product_title,Product name
+category1,First category level
+category2,Second category level
+color_info,Colour as shown
+size_info,Size as shown. Blank for one-size items
+full_price,Original price
+price,Current selling price
+promotion_type,Discount label. Blank if none
+in_stock,"1 = can be bought, 0 = shown but not available"
+quantity,Stock level published by the site. Blank when the site gives none (always at Shopbop)
+delivery,Delivery or pickup note
+itemurl,Product page
+category3,Third category level (24S)
